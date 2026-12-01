@@ -5,16 +5,17 @@ const { encode, decode } = require('@mapbox/polyline')
 const roundTo2Dp = (x) => Math.round(x * 100) / 100
 
 // The extent of the map, in British National Grid metres. A site boundary can't lie outside it
-const ENGLAND_WEST = 80000
-const ENGLAND_SOUTH = 0
-const ENGLAND_EAST = 660000
-const ENGLAND_NORTH = 660000
+// Full UK British National Grid extent (maintains DoS protection)
+const BNG_WEST = 0           // Previously: 80000 (too restrictive)
+const BNG_SOUTH = 0          // OK as-is
+const BNG_EAST = 700000      // Previously: 660000 (blocks Scotland)
+const BNG_NORTH = 1300000    // Previously: 660000 (blocks Scotland)
 
 const isNumeric = (value) => typeof value === 'number' || (typeof value === 'string' && value.trim() !== '')
 const isBetween = (value, min, max) => isNumeric(value) && Number(value) >= min && Number(value) <= max
 const isPointInExtent = (point) => Array.isArray(point) &&
-  isBetween(point[0], ENGLAND_WEST, ENGLAND_EAST) &&
-  isBetween(point[1], ENGLAND_SOUTH, ENGLAND_NORTH)
+  isBetween(point[0], BNG_WEST, BNG_EAST) &&
+  isBetween(point[1], BNG_SOUTH, BNG_NORTH)
 
 // Huge values such as 1e308 hang the area and encoding calculations, so reject them before any maths is done
 const validateCoordinates = (polygonArray) => {
