@@ -7,7 +7,8 @@ const {
   encodePolygon,
   checkParamsForPolygon,
   getExtents,
-  getDimensions
+  getDimensions,
+  validatePolygon
 } = require('../../../server/services/shape-utils')
 const zeroAreaPolygons = require('./__mocks__/zeroAreaPolygons')
 const { encode } = require('@mapbox/polyline')
@@ -169,6 +170,27 @@ describe('shape-utils - coordinate validation', () => {
     // Currently this would fail with the old England-only bounds (max north: 660,000)
     const northernPolygon = '[[300000,1200000],[310000,1200000],[310000,1250000],[300000,1250000],[300000,1200000]]'
     expect(() => checkParamsForPolygon({ polygon: northernPolygon, encode: false })).not.toThrow()
+  })
+})
+
+describe('shape-utils - polygon vertex count validation', () => {
+  it('accepts a polygon with the maximum allowed vertices (500)', () => {
+    // Create a polygon with exactly 500 vertices (499 unique + 1 closing = 500 total)
+    const vertices = Array.from({ length: 499 }, (_, i) => [300000 + i, 500000 + (i % 100)])
+    vertices.push(vertices[0]) // Close the polygon
+    expect(() => validatePolygon(vertices)).not.toThrow()
+  })
+
+  it('rejects a polygon with more than 500 vertices', () => {
+    const vertices = Array.from({ length: 500 }, (_, i) => [300000 + i, 500000 + (i % 100)])
+    vertices.push(vertices[0]) // Close the polygon
+    expect(() => validatePolygon(vertices)).toThrow()
+  })
+
+  it('accepts a typical UK polygon with normal vertex count', () => {
+    // Test a standard polygon (5 vertices for rectangle)
+    const polygon = '[[300000,500000],[310000,500000],[310000,510000],[300000,510000],[300000,500000]]'
+    expect(() => checkParamsForPolygon({ polygon, encode: false })).not.toThrow()
   })
 })
 

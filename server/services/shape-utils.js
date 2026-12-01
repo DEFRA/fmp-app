@@ -5,11 +5,11 @@ const { encode, decode } = require('@mapbox/polyline')
 const roundTo2Dp = (x) => Math.round(x * 100) / 100
 
 // The extent of the map, in British National Grid metres. A site boundary can't lie outside it
-// Full UK British National Grid extent (maintains DoS protection)
-const BNG_WEST = 0           // Previously: 80000 (too restrictive)
-const BNG_SOUTH = 0          // OK as-is
-const BNG_EAST = 700000      // Previously: 660000 (blocks Scotland)
-const BNG_NORTH = 1300000    // Previously: 660000 (blocks Scotland)
+// Full UK British National Grid extent
+const BNG_WEST = 0
+const BNG_SOUTH = 0
+const BNG_EAST = 700000
+const BNG_NORTH = 1300000
 
 const isNumeric = (value) => typeof value === 'number' || (typeof value === 'string' && value.trim() !== '')
 const isBetween = (value, min, max) => isNumeric(value) && Number(value) >= min && Number(value) <= max
@@ -111,7 +111,6 @@ const decodePolygonToArray = (polygonString) => {
     return decode(polygonString)
   }
   const errorMsg = `Error - unhandled polygon array ${polygonString}`
-  console.log(errorMsg)
   throw new Error(errorMsg)
 }
 
@@ -123,6 +122,11 @@ const decodePolygon = (polygonString) => {
 
 const validatePolygon = (polygonArray) => {
   validateCoordinates(polygonArray)
+  // must not exceed the maximum number of vertices (done on client side but additional server side validation as well)
+  const MAX_POLYGON_VERTICES = 500
+  if (polygonArray.length > MAX_POLYGON_VERTICES) {
+    throw new Error(`Polygon must have no more than ${MAX_POLYGON_VERTICES} vertices`)
+  }
   // must have at least 4 points
   if (polygonArray.length < 4) {
     throw new Error('Polygon must have a length of at least 4')
@@ -198,5 +202,6 @@ module.exports = {
   encodePolygon,
   checkParamsForPolygon,
   getExtents,
-  getDimensions
+  getDimensions,
+  validatePolygon
 }
