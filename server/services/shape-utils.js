@@ -5,16 +5,17 @@ const { encode, decode } = require('@mapbox/polyline')
 const roundTo2Dp = (x) => Math.round(x * 100) / 100
 
 // The extent of the map, in British National Grid metres. A site boundary can't lie outside it
-const ENGLAND_WEST = 80000
-const ENGLAND_SOUTH = 0
-const ENGLAND_EAST = 660000
-const ENGLAND_NORTH = 660000
+// Full UK British National Grid extent
+const BNG_WEST = 0
+const BNG_SOUTH = 0
+const BNG_EAST = 700000
+const BNG_NORTH = 1300000
 
 const isNumeric = (value) => typeof value === 'number' || (typeof value === 'string' && value.trim() !== '')
 const isBetween = (value, min, max) => isNumeric(value) && Number(value) >= min && Number(value) <= max
 const isPointInExtent = (point) => Array.isArray(point) &&
-  isBetween(point[0], ENGLAND_WEST, ENGLAND_EAST) &&
-  isBetween(point[1], ENGLAND_SOUTH, ENGLAND_NORTH)
+  isBetween(point[0], BNG_WEST, BNG_EAST) &&
+  isBetween(point[1], BNG_SOUTH, BNG_NORTH)
 
 // Huge values such as 1e308 hang the area and encoding calculations, so reject them before any maths is done
 const validateCoordinates = (polygonArray) => {
@@ -110,7 +111,6 @@ const decodePolygonToArray = (polygonString) => {
     return decode(polygonString)
   }
   const errorMsg = `Error - unhandled polygon array ${polygonString}`
-  console.log(errorMsg)
   throw new Error(errorMsg)
 }
 
@@ -122,6 +122,11 @@ const decodePolygon = (polygonString) => {
 
 const validatePolygon = (polygonArray) => {
   validateCoordinates(polygonArray)
+  // must not exceed the maximum number of vertices (done on client side but additional server side validation as well)
+  const MAX_POLYGON_VERTICES = 500
+  if (polygonArray.length > MAX_POLYGON_VERTICES) {
+    throw new Error(`Polygon must have no more than ${MAX_POLYGON_VERTICES} vertices`)
+  }
   // must have at least 4 points
   if (polygonArray.length < 4) {
     throw new Error('Polygon must have a length of at least 4')
@@ -197,5 +202,6 @@ module.exports = {
   encodePolygon,
   checkParamsForPolygon,
   getExtents,
-  getDimensions
+  getDimensions,
+  validatePolygon
 }

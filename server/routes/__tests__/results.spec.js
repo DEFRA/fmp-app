@@ -38,7 +38,24 @@ It is useful as we need to test the nunjuck logic.
 */
 describe('Results page', () => {
   beforeEach(() => {
+    getProductOnePause.mockReturnValue({ dateWithinPausePeriod: null, pauseP1DownloadTo: null })
     isPolygonInEnglandSpy.mockResolvedValue(true)
+    // Add default mocks so tests don't interfere with each other
+    getPsoContactsByPolygon.mockResolvedValue({
+      isEngland: true,
+      EmailAddress: 'emdenquiries@environment-agency.gov.uk',
+      AreaName: 'East Midlands',
+      useAutomatedService: true,
+      LocalAuthorities: 'Derbyshire Dales'
+    })
+    getFloodDataByPolygon.mockResolvedValue({
+      floodZone: '1',
+      surfaceWater: { riskBandOdds: null }
+    })
+  })
+
+  afterEach(() => {
+    jest.clearAllMocks()
   })
 
   it('should redirect to England only page if polygon is outside England', async () => {
@@ -150,7 +167,7 @@ describe('Results page', () => {
       })
 
       it('should show FZ1 title, zone 1 relevant text (no FRA) when <1ha drawn with Surface Water bullet point', async () => {
-        getAreaInHectaresSpy.mockReturnValue(100)
+        getAreaInHectaresSpy.mockReturnValue(0.8)
         getPsoContactsByPolygon.mockResolvedValue({
           isEngland: true,
           EmailAddress: 'emdenquiries@environment-agency.gov.uk',
