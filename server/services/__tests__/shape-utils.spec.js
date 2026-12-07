@@ -176,8 +176,15 @@ describe('shape-utils - coordinate validation', () => {
 
 describe('shape-utils - polygon vertex count validation', () => {
   it('accepts a polygon with the maximum allowed vertices (500)', () => {
-    // Create a polygon with exactly 500 vertices (499 unique + 1 closing = 500 total)
-    const vertices = Array.from({ length: 499 }, (_, i) => [300000 + i, 500000 + (i % 100)])
+    // Create a valid circular/spiral polygon with 500 vertices (499 unique + 1 closing)
+    const vertices = Array.from({ length: 499 }, (_, i) => {
+      const angle = (i / 499) * Math.PI * 2
+      const radius = 1000
+      return [
+        Math.round(300000 + radius * Math.cos(angle)),
+        Math.round(500000 + radius * Math.sin(angle))
+      ]
+    })
     vertices.push(vertices[0]) // Close the polygon
     expect(() => validatePolygon(vertices)).not.toThrow()
   })
