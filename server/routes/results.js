@@ -45,7 +45,7 @@ module.exports = [
     path: '/results',
     options: {
       description: 'Results Page',
-      // timeout: { server: 10000 },
+      timeout: { server: 10000 },
       handler: async (request, h) => {
         const { polygon, encodedPolygon } = checkParamsForPolygon(request.query)
         const [contactData, floodData] = await Promise.all([

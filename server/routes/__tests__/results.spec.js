@@ -56,6 +56,7 @@ describe('Results page', () => {
 
   afterEach(() => {
     jest.clearAllMocks()
+    jest.restoreAllMocks()
   })
 
   it('should redirect to England only page if polygon is outside England', async () => {
@@ -104,19 +105,24 @@ describe('Results page', () => {
 
   describe('pause P1 download', () => {
     it('should pass pause P1 download data to the view', async () => {
+      const originalDateNow = Date.now
       Date.now = jest.fn(() => 1764258880000)
-      getProductOnePause.mockReturnValueOnce({ dateWithinPausePeriod: true, pauseP1DownloadTo: '5.38pm on Thursday 27 November 2025' })
-      getPsoContactsByPolygon.mockResolvedValue({ LocalAuthorities: 'Derbyshire Dales', isEngland: false })
-      getFloodDataByPolygon.mockResolvedValue({})
-      const response = await submitGetRequest({ url: `${url}?${getUniquePolygonQuery()}` })
-      const pageContent = response.payload
-      expect(pageContent).toContain('You will be able to use the service from 5.38pm on Thursday 27 November 2025.')
+      try {
+        getProductOnePause.mockReturnValueOnce({ dateWithinPausePeriod: true, pauseP1DownloadTo: '5.38pm on Thursday 27 November 2025' })
+        getPsoContactsByPolygon.mockResolvedValue({ LocalAuthorities: 'Derbyshire Dales', isEngland: true })
+        getFloodDataByPolygon.mockResolvedValue({})
+        const response = await submitGetRequest({ url: `${url}?${getUniquePolygonQuery()}` })
+        const pageContent = response.payload
+        expect(pageContent).toContain('You will be able to use the service from 5.38pm on Thursday 27 November 2025.')
+      } finally {
+        Date.now = originalDateNow
+      }
     })
   })
 
   describe('On Public', () => {
     beforeAll(() => { config.appType = 'public' })
-    beforeEach(() => { getProductOnePause.mockReturnValueOnce({ dateWithinPausePeriod: false, pauseP1DownloadTo: null }) })
+    beforeEach(() => { getProductOnePause.mockReturnValue({ dateWithinPausePeriod: false, pauseP1DownloadTo: null }) })
     afterAll(() => { config.appType = 'internal' })
 
     describe('Flood zone 1', () => {
@@ -720,7 +726,7 @@ describe('Results page', () => {
 
   describe('On Internal', () => {
     beforeAll(() => { config.appType = 'internal' })
-    beforeEach(() => { getProductOnePause.mockReturnValueOnce({ payload: { pauseP1DownloadFrom: null, pauseP1DownloadTo: null } }) })
+    beforeEach(() => { getProductOnePause.mockReturnValue({ payload: { pauseP1DownloadFrom: null, pauseP1DownloadTo: null } }) })
     it('should show the "Order flood risk data" for opted out areas on internal', async () => {
       getPsoContactsByPolygon.mockResolvedValue({
         isEngland: true,
