@@ -7,7 +7,8 @@ const {
   encodePolygon,
   checkParamsForPolygon,
   getExtents,
-  getDimensions
+  getDimensions,
+  validatePolygon
 } = require('../../../server/services/shape-utils')
 const zeroAreaPolygons = require('./__mocks__/zeroAreaPolygons')
 const { encode } = require('@mapbox/polyline')
@@ -121,10 +122,10 @@ describe('shape-utils - coordinate validation', () => {
 
   it.each([
     ['1e308', ring([300000, 1e308], [1e308, 1e308])],
-    ['a coordinate west of England', ring([79999, 300000], [300010, 300010])],
-    ['a coordinate east of England', ring([660001, 300000], [300010, 300010])],
-    ['a coordinate south of England', ring([300000, -1], [300010, 300010])],
-    ['a coordinate north of England', ring([300000, 660001], [300010, 300010])],
+    ['a coordinate west of UK extent', ring([-1, 300000], [300010, 300010])],
+    ['a coordinate east of UK extent', ring([700001, 300000], [300010, 300010])],
+    ['a coordinate south of UK extent', ring([300000, -1], [300010, 300010])],
+    ['a coordinate north of UK extent', ring([300000, 1300001], [300010, 300010])],
     ['a non-numeric coordinate', ring([300000, 'abc'], [300010, 300010])],
     ['an empty string coordinate', ring([300000, ''], [300010, 300010])],
     ['a null coordinate', ring([300000, null], [300010, 300010])],
@@ -134,8 +135,8 @@ describe('shape-utils - coordinate validation', () => {
     expect(() => checkParamsForPolygon({ polygon })).toThrow('Polygon coordinates must be numbers within the map extent')
   })
 
-  it('checkParamsForPolygon accepts numeric strings and points on the England extent edge', () => {
-    const polygon = '[[80000,0],["660000",0],[660000,660000],[80000,660000],[80000,0]]'
+  it('checkParamsForPolygon accepts numeric strings and points on the UK extent edge', () => {
+    const polygon = '[[0,0],["700000",0],[700000,1300000],[0,1300000],[0,0]]'
     expect(checkParamsForPolygon({ polygon, encode: false }).polygon).toBe(polygon)
   })
 
@@ -147,6 +148,49 @@ describe('shape-utils - coordinate validation', () => {
   it('rejects an encoded polygon whose decoded coordinates are out of range', () => {
     const encodedPolygon = encode([[0, 0], [0, 99999999], [99999999, 99999999], [0, 0]])
     expect(() => checkParamsForPolygon({ encodedPolygon })).toThrow('Polygon coordinates must be numbers within the map extent')
+  })
+
+  it('accepts a valid Scottish polygon with coordinates within the full UK British National Grid extent', () => {
+    // Real Scottish coordinates (central Scotland/Edinburgh area)
+    // Easting: 320000-330000, Northing: 670000-680000
+    // This tests that the validation supports the full UK extent (0-700000, 0-1300000)
+    // Previously this would fail with current England-only bounds (80000-660000, 0-660000)
+    const scottishPolygon = '[[320000,670000],[330000,670000],[330000,680000],[320000,680000],[320000,670000]]'
+    expect(checkParamsForPolygon({ polygon: scottishPolygon, encode: false }).polygon).toBe(scottishPolygon)
+  })
+
+  it('accepts a valid Scottish polygon passed as array', () => {
+    // Test Scottish polygon in array format (not string)
+    const scottishPolygon = [[325000, 675000], [335000, 675000], [335000, 685000], [325000, 685000], [325000, 675000]]
+    expect(() => checkParamsForPolygon({ polygon: scottishPolygon, encode: false })).not.toThrow()
+  })
+
+  it('accepts coordinates at the far northern edge of the UK grid extent', () => {
+    // Test coordinates near the maximum northing (1,300,000)
+    // Currently this would fail with the old England-only bounds (max north: 660,000)
+    const northernPolygon = '[[300000,1200000],[310000,1200000],[310000,1250000],[300000,1250000],[300000,1200000]]'
+    expect(() => checkParamsForPolygon({ polygon: northernPolygon, encode: false })).not.toThrow()
+  })
+})
+
+describe('shape-utils - polygon vertex count validation', () => {
+  it('accepts a polygon with the maximum allowed vertices (500)', () => {
+    // Create a polygon with exactly 500 vertices (499 unique + 1 closing = 500 total)
+    const vertices = Array.from({ length: 499 }, (_, i) => [300000 + i, 500000 + (i % 100)])
+    vertices.push(vertices[0]) // Close the polygon
+    expect(() => validatePolygon(vertices)).not.toThrow()
+  })
+
+  it('rejects a polygon with more than 500 vertices', () => {
+    const vertices = Array.from({ length: 500 }, (_, i) => [300000 + i, 500000 + (i % 100)])
+    vertices.push(vertices[0]) // Close the polygon
+    expect(() => validatePolygon(vertices)).toThrow()
+  })
+
+  it('accepts a typical UK polygon with normal vertex count', () => {
+    // Test a standard polygon (5 vertices for rectangle)
+    const polygon = '[[300000,500000],[310000,500000],[310000,510000],[300000,510000],[300000,500000]]'
+    expect(() => checkParamsForPolygon({ polygon, encode: false })).not.toThrow()
   })
 })
 
