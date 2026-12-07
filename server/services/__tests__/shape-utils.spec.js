@@ -7,7 +7,8 @@ const {
   encodePolygon,
   checkParamsForPolygon,
   getExtents,
-  getDimensions
+  getDimensions,
+  isSimplePolygon
 } = require('../../../server/services/shape-utils')
 const zeroAreaPolygons = require('./__mocks__/zeroAreaPolygons')
 const { encode } = require('@mapbox/polyline')
@@ -147,6 +148,20 @@ describe('shape-utils - coordinate validation', () => {
   it('rejects an encoded polygon whose decoded coordinates are out of range', () => {
     const encodedPolygon = encode([[0, 0], [0, 99999999], [99999999, 99999999], [0, 0]])
     expect(() => checkParamsForPolygon({ encodedPolygon })).toThrow('Polygon coordinates must be numbers within the map extent')
+  })
+})
+
+describe('shape-utils - non-simple polygon validation (CVE: unvalidated site boundary)', () => {
+  // Self-looping polygon (sub-loop traced inside northern half)
+  const subLoop = JSON.stringify([[348100, 311300], [348500, 311300], [348500, 311700], [348100, 311700], [348120, 311520], [348480, 311520], [348480, 311680], [348120, 311680], [348100, 311300]])
+  it('should reject a self-looping polygon', () => {
+    expect(() => checkParamsForPolygon({ polygon: subLoop })).toThrow('Polygon geometry is invalid')
+  })
+
+  it('should return false when polygon is invalid or causes an error', () => {
+    // Test with invalid polygon that might cause an error in Turf processing
+    const invalidPolygon = null
+    expect(isSimplePolygon(invalidPolygon)).toBe(false)
   })
 })
 

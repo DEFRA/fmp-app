@@ -1,5 +1,5 @@
 const getAreaPolygon = require('area-polygon')
-const { polygon: TurfPolygon, centroid } = require('@turf/turf')
+const { polygon: TurfPolygon, centroid, booleanValid, polygon, kinks } = require('@turf/turf')
 const { encode, decode } = require('@mapbox/polyline')
 
 const roundTo2Dp = (x) => Math.round(x * 100) / 100
@@ -15,6 +15,21 @@ const isBetween = (value, min, max) => isNumeric(value) && Number(value) >= min 
 const isPointInExtent = (point) => Array.isArray(point) &&
   isBetween(point[0], ENGLAND_WEST, ENGLAND_EAST) &&
   isBetween(point[1], ENGLAND_SOUTH, ENGLAND_NORTH)
+const isSimplePolygon = (polygonArray) => {
+  try {
+    const turfPolygon = polygon([polygonArray])
+    // Check if polygon has any self-intersecting points (kinks)
+    const selfIntersections = kinks(turfPolygon)
+
+    // If there are any kinks, the polygon is not simple
+    if (selfIntersections.features && selfIntersections.features.length > 0) {
+      return false
+    }
+    return booleanValid(turfPolygon)
+  } catch (e) {
+    return false
+  }
+}
 
 // Huge values such as 1e308 hang the area and encoding calculations, so reject them before any maths is done
 const validateCoordinates = (polygonArray) => {
@@ -132,6 +147,11 @@ const validatePolygon = (polygonArray) => {
   if (first[0] !== last[0] || first[1] !== last[1]) {
     throw new Error('First and last coordinates should match')
   }
+
+  // Validate that the polygon is simple (non-self-intersecting)
+  if (!isSimplePolygon(polygonArray)) {
+    throw new Error('Polygon geometry is invalid - site boundary must not self-intersect, overlap, or retrace itself')
+  }
 }
 
 const encodePolygon = (polygonArray) => {
@@ -152,7 +172,9 @@ const encodeQueryPolygonIfRequired = (queryObject) => {
 // call like this: checkParamsForPolygon({...request.query, encode: false}) if you don't require an encodedPolygon
 const checkParamsForPolygon = (queryObject) => {
   if (queryObject.polygon) {
-    validateCoordinates(polygonToArray(queryObject.polygon))
+    const polygonArray = polygonToArray(queryObject.polygon)
+    validateCoordinates(polygonArray)
+    validatePolygon(polygonArray)
   }
   const encodedPolygon = encodeQueryPolygonIfRequired(queryObject)
   const polygon = queryObject.polygon ? queryObject.polygon : decodePolygon(encodedPolygon)
@@ -197,5 +219,6 @@ module.exports = {
   encodePolygon,
   checkParamsForPolygon,
   getExtents,
-  getDimensions
+  getDimensions,
+  isSimplePolygon
 }
