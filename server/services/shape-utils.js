@@ -27,6 +27,9 @@ const isSimplePolygon = (polygonArray) => {
     }
     return booleanValid(turfPolygon)
   } catch (e) {
+    // If Turf throws an error processing the polygon, treat it as invalid geometry
+    // Log for debugging but don't expose internal errors to the user
+    console.debug('Polygon validation error:', e.message)
     return false
   }
 }
