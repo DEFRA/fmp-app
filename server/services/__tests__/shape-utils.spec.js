@@ -8,6 +8,7 @@ const {
   checkParamsForPolygon,
   getExtents,
   getDimensions,
+  isSimplePolygon,
   validatePolygon
 } = require('../../../server/services/shape-utils')
 const zeroAreaPolygons = require('./__mocks__/zeroAreaPolygons')
@@ -175,8 +176,15 @@ describe('shape-utils - coordinate validation', () => {
 
 describe('shape-utils - polygon vertex count validation', () => {
   it('accepts a polygon with the maximum allowed vertices (500)', () => {
-    // Create a polygon with exactly 500 vertices (499 unique + 1 closing = 500 total)
-    const vertices = Array.from({ length: 499 }, (_, i) => [300000 + i, 500000 + (i % 100)])
+    // Create a valid circular/spiral polygon with 500 vertices (499 unique + 1 closing)
+    const vertices = Array.from({ length: 499 }, (_, i) => {
+      const angle = (i / 499) * Math.PI * 2
+      const radius = 1000
+      return [
+        Math.round(300000 + radius * Math.cos(angle)),
+        Math.round(500000 + radius * Math.sin(angle))
+      ]
+    })
     vertices.push(vertices[0]) // Close the polygon
     expect(() => validatePolygon(vertices)).not.toThrow()
   })
@@ -191,6 +199,20 @@ describe('shape-utils - polygon vertex count validation', () => {
     // Test a standard polygon (5 vertices for rectangle)
     const polygon = '[[300000,500000],[310000,500000],[310000,510000],[300000,510000],[300000,500000]]'
     expect(() => checkParamsForPolygon({ polygon, encode: false })).not.toThrow()
+  })
+})
+
+describe('shape-utils - non-simple polygon validation (CVE: unvalidated site boundary)', () => {
+  // Self-looping polygon (sub-loop traced inside northern half)
+  const subLoop = JSON.stringify([[348100, 311300], [348500, 311300], [348500, 311700], [348100, 311700], [348120, 311520], [348480, 311520], [348480, 311680], [348120, 311680], [348100, 311300]])
+  it('should reject a self-looping polygon', () => {
+    expect(() => checkParamsForPolygon({ polygon: subLoop })).toThrow('Polygon geometry is invalid')
+  })
+
+  it('should return false when polygon is invalid or causes an error', () => {
+    // Test with invalid polygon that might cause an error in Turf processing
+    const invalidPolygon = null
+    expect(isSimplePolygon(invalidPolygon)).toBe(false)
   })
 })
 

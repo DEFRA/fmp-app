@@ -72,6 +72,24 @@ describe('Results page', () => {
     expect(response.headers.location).toEqual('/england-only')
   })
 
+  it('should call isPolygonInEngland when LocalAuthorities exist but isEngland is not set', async () => {
+    const polygonSpy = jest.spyOn(require('../../services/is-england'), 'isPolygonInEngland')
+    polygonSpy.mockResolvedValueOnce(true)
+
+    getPsoContactsByPolygon.mockResolvedValueOnce({
+      isEngland: false,  // Not set to true
+      LocalAuthorities: 'Derbyshire Dales',  // But LocalAuthorities exists
+      EmailAddress: '',
+      AreaName: ''
+    })
+    getFloodDataByPolygon.mockResolvedValue({ floodZone: '1' })
+    getProductOnePause.mockReturnValueOnce({ dateWithinPausePeriod: null })
+
+    await submitGetRequest({ url: `${url}?${getUniquePolygonQuery()}` })
+
+    expect(polygonSpy).toHaveBeenCalled()
+  })
+
   // Checking to ensure both standard polygons and encoded polygons work in query params.
   it.each(queryParams)('should return page if query includes %s', async (desc, queryParam) => {
     getProductOnePause.mockReturnValueOnce({ dateWithinPausePeriod: null, pauseP1DownloadTo: null })
