@@ -1,5 +1,5 @@
 import { showMap, convertToImage } from './static-map.js'
-import { getDefraMapConfig } from './map/tokens.js'
+import { FmpMap } from '@defra/fmp-map'
 import VectorTileLayer from '@arcgis/core/layers/VectorTileLayer.js'
 import axios from 'axios'
 import '@arcgis/core/assets.js'
@@ -19,7 +19,7 @@ const addLayerToMap = (view, layerName) => {
 }
 
 const showMapAsImage = async (polygonArray) => {
-  await getDefraMapConfig().then((defraMapConfig) => {
+  await FmpMap.getDefraMapConfig().then((defraMapConfig) => {
     layerNameSuffix = defraMapConfig.layerNameSuffix
     agolVectorTileUrl = defraMapConfig.agolVectorTileUrl
   })
