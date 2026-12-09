@@ -2,6 +2,7 @@ const Boom = require('@hapi/boom')
 const Joi = require('joi')
 const { getProduct1 } = require('../services/eaMaps/getProduct1')
 const { formatUKDateTimeToMinute } = require('@defra/fmp-utilities/dates')
+const { getFloodZones } = require('../services/agol/getFloodZones')
 const {
   getCentreOfPolygon,
   checkParamsForPolygon
@@ -19,8 +20,10 @@ module.exports = [{
   options: {
     description: 'Get Product 1 PDF',
     handler: async (request, h) => {
-      const { scale = SCALE_2500, reference, floodZone, encodedPolygon } = request.params
+      const { scale = SCALE_2500, reference, encodedPolygon } = request.params
       const { polygon } = checkParamsForPolygon({ encodedPolygon })
+      const { floodZone } = await getFloodZones({ geometryType: 'esriGeometryPolygon', polygon })
+      console.log('floodZone:', floodZone)
       const coordinates = getCentreOfPolygon(polygon)
       const location = `${Math.round(coordinates.x)}/${Math.round(coordinates.y)}`
       const isRiskAdminArea = request.query.isRiskAdminArea === 'true'
