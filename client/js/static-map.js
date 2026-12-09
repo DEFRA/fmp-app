@@ -1,4 +1,4 @@
-import Map from '@arcgis/core/Map'
+import ArcGisMap from '@arcgis/core/Map'
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
 import { whenOnce } from '@arcgis/core/core/reactiveUtils.js'
 import {
@@ -13,7 +13,7 @@ const showMap = async (polygonArray) => {
   const graphicsLayer = new GraphicsLayer({ id: 'boundary', title: 'Site Boundary' })
   graphicsLayer.add(createBoundaryGraphic(polygonArray))
 
-  const myMap = new Map({
+  const myMap = new ArcGisMap({
     layers: [baseMapLayer, graphicsLayer]
   })
 
