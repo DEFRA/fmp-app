@@ -341,8 +341,7 @@ data-module="govuk-service-navigation"
         Download a flood map for this location
       </h3>
 
-      
-<details class="govuk-details govuk-!-margin-bottom-1" data-module="govuk-details"
+      <details class="govuk-details govuk-!-margin-bottom-1" data-module="govuk-details"
   data-journey-click="Flood-Zone-Results:DETAIL-CLICK:Add-A-Reference">
   <summary class="govuk-details__summary">
     <span class="govuk-details__summary-text">
@@ -906,8 +905,7 @@ data-module="govuk-service-navigation"
         Download a flood map for this location
       </h3>
 
-      
-<details class="govuk-details govuk-!-margin-bottom-1" data-module="govuk-details"
+      <details class="govuk-details govuk-!-margin-bottom-1" data-module="govuk-details"
   data-journey-click="Flood-Zone-Results:DETAIL-CLICK:Add-A-Reference">
   <summary class="govuk-details__summary">
     <span class="govuk-details__summary-text">
