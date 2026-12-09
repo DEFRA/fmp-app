@@ -3,6 +3,9 @@ const { config } = require('../../config')
 exports.plugin = {
   name: 'register-cookie',
   register: (server, _options) => {
+    if (!config.proxyPrivateKey) {
+      throw new Error('proxyPrivateKey environment variable is required for secure cookie signing')
+    }
     // Cookie used to store a successful p4 request to stop duplication
     server.state('p4Request', {
       ttl: null, // ttl is session
@@ -19,9 +22,10 @@ exports.plugin = {
       ttl: null, // ttl is session
       isSecure: config.siteUrl.startsWith('https'),
       path: '/',
-      isSameSite: false,
+      isSameSite: 'Strict',
       isHttpOnly: true,
-      encoding: 'base64json',
+      encoding: 'iron',
+      password: config.proxyPrivateKey,
       clearInvalid: true,
       strictHeader: true
     })

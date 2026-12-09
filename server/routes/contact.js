@@ -3,6 +3,7 @@ const constants = require('../constants')
 const { validateContactData } = require('./validateContactData')
 const { checkParamsForPolygon } = require('../services/shape-utils')
 const { isOverMaxArea } = require('../services/is-over-max-area')
+const { isSafeRedirect } = require('../common/utils/is-safe-redirect')
 
 module.exports = [
   {
@@ -16,11 +17,24 @@ module.exports = [
           return h.redirect(`${constants.routes.RESULTS}?encodedPolygon=${encodedPolygon}`)
         }
         const backLinkUrl =
-          request.headers.referer?.indexOf('/next-steps') > -1 ? `/next-steps?encodedPolygon=${encodedPolygon}` : `/results?encodedPolygon=${encodedPolygon}`
+          request.headers.referer?.indexOf('/next-steps') > -1
+            ? `/next-steps?encodedPolygon=${encodedPolygon}`
+            : `/results?encodedPolygon=${encodedPolygon}`
+
+        // Validate that backLinkUrl is safe (relative path only, no javascript: or external hosts)
+        if (!isSafeRedirect(backLinkUrl)) {
+          backLinkUrl = `/results?encodedPolygon=${encodedPolygon}` // Safe default
+        }
+
+        const customerDetails = request.state.p4Customer ? {
+          fullName: request.state.p4Customer.fullName,
+          recipientemail: request.state.p4Customer.recipientemail
+        } : {}
+
         return h.view(constants.views.CONTACT, {
           encodedPolygon,
           polygon,
-          ...request.state.p4Customer,
+          ...customerDetails,
           backLinkUrl
         })
       },
@@ -52,7 +66,8 @@ module.exports = [
             errorSummary,
             polygon,
             encodedPolygon,
-            ...request.payload
+            fullName: request.payload.fullName,
+            recipientemail: request.payload.recipientemail
           })
         }
         // Store name and email in cookie

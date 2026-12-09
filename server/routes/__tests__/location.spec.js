@@ -574,4 +574,27 @@ describe('location route', () => {
     const response = await submitPostRequest(options)
     expect(response.headers.location).toEqual('/england-only?easting=123456&northing=123456')
   })
+
+  it('Should ignore injected bodyAttributes field in POST payload', async () => {
+    const options = {
+      url: constants.routes.LOCATION,
+      payload: {
+        crumb: 'test-crumb',
+        findby: 'placeOrPostcode',
+        placeOrPostcode: '', // Empty to trigger validation error
+        bodyAttributes: ' onload="alert(\'INJECTED\')"',
+        assetPath: 'https://attacker.example/x',
+        serviceName: 'ZZATTACKZZ'
+      }
+    }
+    const response = await submitPostRequestExpectHandledError(options, 'Enter a real place name or postcode')
+
+    // The injected fields should NOT appear in the response
+    expect(response.result).not.toContain('onload=')
+    expect(response.result).not.toContain('attacker.example')
+    expect(response.result).not.toContain('ZZATTACKZZ')
+
+    // But the legitimate error should still be shown
+    expect(response.result).toContain('Enter a real place name or postcode')
+  })
 })
