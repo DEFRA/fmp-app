@@ -1,4 +1,3 @@
-// import esriConfig from '@arcgis/core/config.js'
 import { FmpMap } from '@defra/fmp-map'
 import Map from '@arcgis/core/Map'
 import MapView from '@arcgis/core/views/MapView'
@@ -9,13 +8,8 @@ import Extent from '@arcgis/core/geometry/Extent'
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
 import Graphic from '@arcgis/core/Graphic'
 import ScaleBar from '@arcgis/core/widgets/ScaleBar'
-// import { getOsToken, getEsriToken } from './map/tokens'
 import { polygon, centroid, bbox } from '@turf/turf'
 import { whenOnce } from '@arcgis/core/core/reactiveUtils.js'
-// // import urlUtils from '@arcgis/core/core/urlUtils.js'
-// // import urlUtils doesn't work here, urlUtils is undefined for some reason
-// // but require does work, so we use that instead and let the transpiler sort things out
-// const urlUtils = require('@arcgis/core/core/urlUtils.js')
 const spatialReference = 27700
 
 const buffBoundingBox = (bBox) => {
@@ -42,19 +36,7 @@ const getCentreAndExtents = (polygonArray) => {
 
 const showMap = async (polygonArray, useProxy = false) => {
   const { fmpProxyUrl } = await FmpMap.getDefraMapConfig()
-  // const esriToken = await getEsriToken()
-  // esriConfig.apiKey = esriToken
-  // esriConfig.request.interceptors.push({
-  //   urls: 'https://api.os.uk/maps/raster/v1/wmts',
-  //   before: async params => {
-  //     const osToken = (await getOsToken()).token
-  //     params.requestOptions.headers = {
-  //       Authorization: 'Bearer ' + osToken
-  //     }
-  //   }
-  // })
 
-  // TODO get this url from config
   const baseMapLayer = new WMTSLayer({
     url: `${fmpProxyUrl}/os-raster-tiles`,
     serviceMode: 'KVP',
@@ -94,7 +76,7 @@ const showMap = async (polygonArray, useProxy = false) => {
           {
             type: 'CIMSolidStroke',
             enable: true,
-            width: 3,
+            width: 2,
             color: [212, 53, 28, 255]
           },
           {
