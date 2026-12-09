@@ -150,13 +150,11 @@ describe('check-your-details', () => {
 
       const graphicInstance = mockGraphicConstructor.mock.instances[0]
       expect(mockGraphicsLayerAdd).toHaveBeenCalledWith(graphicInstance)
-      // symbol is reassigned to a thicker solid line after being added to the layer
-      expect(graphicInstance.symbol).toEqual({
-        type: 'simple-line',
-        color: '#d4351c',
-        width: '3px',
-        style: 'solid'
-      })
+      const strokes = mockGraphicConstructor.mock.calls[0][0].symbol.data.symbol.symbolLayers
+      expect(strokes.map(({ width, color }) => ({ width, color }))).toEqual([
+        { width: 2, color: [212, 53, 28, 255] },
+        { width: 4, color: [255, 255, 255, 255] }
+      ])
 
       expect(mockMapConstructor).toHaveBeenCalled()
     })

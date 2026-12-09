@@ -1,6 +1,7 @@
 import { showMap, convertToImage } from './static-map.js'
 import VectorTileLayer from '@arcgis/core/layers/VectorTileLayer.js'
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer.js'
+import { createStackedLineSymbol } from './map-helpers.js'
 import axios from 'axios'
 import '@arcgis/core/assets.js'
 
@@ -22,34 +23,10 @@ const addFeatureLayerToMap = (view, url, id) => {
     opacity: 0.75,
     renderer: {
       type: 'simple',
-      // CIM symbol layers are drawn in reverse order: the first entry is on top
-      symbol: {
-        type: 'cim',
-        data: {
-          type: 'CIMSymbolReference',
-          symbol: {
-            type: 'CIMLineSymbol',
-            symbolLayers: [
-              {
-                type: 'CIMSolidStroke',
-                enable: true,
-                capStyle: 'Butt',
-                joinStyle: 'Round',
-                width: 3,
-                color: [18, 57, 61, 255]
-              },
-              {
-                type: 'CIMSolidStroke',
-                enable: true,
-                capStyle: 'Butt',
-                joinStyle: 'Round',
-                width: 5,
-                color: [255, 255, 255, 255]
-              }
-            ]
-          }
-        }
-      }
+      symbol: createStackedLineSymbol([
+        { width: 3, color: [18, 57, 61, 255], capStyle: 'Butt', joinStyle: 'Round' },
+        { width: 5, color: [255, 255, 255, 255], capStyle: 'Butt', joinStyle: 'Round' }
+      ])
     },
 
     visible: true
