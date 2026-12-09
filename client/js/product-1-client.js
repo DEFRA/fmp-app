@@ -22,10 +22,33 @@ const addFeatureLayerToMap = (view, url, id) => {
     opacity: 0.75,
     renderer: {
       type: 'simple',
+      // CIM symbol layers are drawn in reverse order: the first entry is on top
       symbol: {
-        type: 'simple-line',
-        width: '3px',
-        color: '#12393d',
+        type: 'cim',
+        data: {
+          type: 'CIMSymbolReference',
+          symbol: {
+            type: 'CIMLineSymbol',
+            symbolLayers: [
+              {
+                type: 'CIMSolidStroke',
+                enable: true,
+                capStyle: 'Butt',
+                joinStyle: 'Round',
+                width: 3,
+                color: [18, 57, 61, 255]
+              },
+              {
+                type: 'CIMSolidStroke',
+                enable: true,
+                capStyle: 'Butt',
+                joinStyle: 'Round',
+                width: 5,
+                color: [255, 255, 255, 255]
+              }
+            ]
+          }
+        }
       }
     },
 

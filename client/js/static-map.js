@@ -83,11 +83,29 @@ const showMap = async (polygonArray, useProxy = false) => {
     }
   })
   graphicsLayer.add(polygonGraphic)
+  // CIM symbol layers are drawn in reverse order: the first entry is on top
   polygonGraphic.symbol = {
-    type: 'simple-line', // autocasts as new SimpleLineSymbol()
-    color: '#d4351c',
-    width: '3px',
-    style: 'solid'
+    type: 'cim',
+    data: {
+      type: 'CIMSymbolReference',
+      symbol: {
+        type: 'CIMLineSymbol',
+        symbolLayers: [
+          {
+            type: 'CIMSolidStroke',
+            enable: true,
+            width: 3,
+            color: [212, 53, 28, 255]
+          },
+          {
+            type: 'CIMSolidStroke',
+            enable: true,
+            width: 4,
+            color: [255, 255, 255, 255]
+          }
+        ]
+      }
+    }
   }
 
   const { center, extent } = getCentreAndExtents(polygonArray)
