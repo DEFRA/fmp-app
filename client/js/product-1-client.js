@@ -24,8 +24,8 @@ const addFeatureLayerToMap = (view, url, id) => {
     renderer: {
       type: 'simple',
       symbol: createStackedLineSymbol([
-        { width: 3, color: [18, 57, 61, 255], capStyle: 'Butt', joinStyle: 'Round' },
-        { width: 5, color: [255, 255, 255, 255], capStyle: 'Butt', joinStyle: 'Round' }
+        { width: 3, color: [18, 57, 61, 255], capStyle: 'Butt', joinStyle: 'Round' }, // NOSONAR
+        { width: 5, color: [255, 255, 255, 255], capStyle: 'Butt', joinStyle: 'Round' } // NOSONAR
       ])
     },
 
@@ -36,25 +36,17 @@ const addFeatureLayerToMap = (view, url, id) => {
 }
 
 const showMapAsImage = async (polygonArray) => {
-  let view
   try {
-    view = await showMap(polygonArray, true)
-      .then((view) => addVectorTileLayerToMap(view, '/proxy/esri-tiles/flood-zones', 'flood-zones'))
-      .then((view) => addFeatureLayerToMap(view, '/proxy/esri-service/main-rivers/FeatureServer', 'main-rivers'))
-      .then((view) => { // Move the polygon to the top
-        view.map.reorder(view.map.allLayers.items[1], view.map.allLayers.items.length - 1)
-        return view
-      })
-      .then(convertToImage)
-      .then((view) => {
-        // Destroy the map to free up resources
-        view.map.destroy()
-        // Remove the map's container element
-        document.getElementById('map--result').remove()
-      }).catch((error) => {
-        console.log(error)
-      })
-    return view
+    const view = await showMap(polygonArray)
+    addVectorTileLayerToMap(view, '/proxy/esri-tiles/flood-zones', 'flood-zones')
+    addFeatureLayerToMap(view, '/proxy/esri-service/main-rivers/FeatureServer', 'main-rivers')
+    // Move the polygon to the top
+    view.map.reorder(view.map.allLayers.items[1], view.map.allLayers.items.length - 1)
+    await convertToImage(view)
+    // Destroy the map to free up resources
+    view.map.destroy()
+    // Remove the map's container element
+    document.getElementById('map--result').remove()
   } catch (error) {
     console.log(error)
   }

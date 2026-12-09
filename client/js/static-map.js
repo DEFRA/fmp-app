@@ -8,7 +8,7 @@ import {
   removeMapAccessibilityAttributes
 } from './map-helpers.js'
 
-const showMap = async (polygonArray, useProxy = false) => {
+const showMap = async (polygonArray) => {
   const baseMapLayer = await createBaseMapLayer()
   const graphicsLayer = new GraphicsLayer({ id: 'boundary', title: 'Site Boundary' })
   graphicsLayer.add(createBoundaryGraphic(polygonArray))
