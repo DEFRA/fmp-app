@@ -1,15 +1,16 @@
 import { showMap, convertToImage } from './static-map.js'
-import { FmpMap } from '@defra/fmp-map'
+// import { FmpMap } from '@defra/fmp-map'
 import VectorTileLayer from '@arcgis/core/layers/VectorTileLayer.js'
+import FeatureLayer from '@arcgis/core/layers/FeatureLayer.js'
 import axios from 'axios'
 import '@arcgis/core/assets.js'
 
-let layerNameSuffix, agolVectorTileUrl
+// let agolVectorTileUrl
 
-const addLayerToMap = (view, layerName) => {
-  const url = `${agolVectorTileUrl}/${layerName + layerNameSuffix}/VectorTileServer`
+const addVectorTileLayerToMap = (view, url, id) => {
+  // const url = `${agolVectorTileUrl}/${layerPath}`
   const vectorTileLayer = new VectorTileLayer({
-    id: layerName,
+    id,
     url,
     opacity: 0.75,
     visible: true
@@ -18,15 +19,27 @@ const addLayerToMap = (view, layerName) => {
   return view
 }
 
-const showMapAsImage = async (polygonArray) => {
-  await FmpMap.getDefraMapConfig().then((defraMapConfig) => {
-    layerNameSuffix = defraMapConfig.layerNameSuffix
-    agolVectorTileUrl = defraMapConfig.agolVectorTileUrl
+const addFeatureLayerToMap = (view, url, id) => {
+  // const url = `${agolVectorTileUrl}/${layerPath}`
+  const featureLayer = new FeatureLayer({
+    id,
+    url,
+    opacity: 0.75,
+    visible: true
   })
+  view.map.layers.add(featureLayer)
+  return view
+}
+
+const showMapAsImage = async (polygonArray) => {
+  // await FmpMap.getDefraMapConfig().then((defraMapConfig) => {
+  //   agolVectorTileUrl = defraMapConfig.agolVectorTileUrl
+  // })
   let view
   try {
     view = await showMap(polygonArray, true)
-      .then((view) => addLayerToMap(view, 'Flood_Zones_2_and_3_Rivers_and_Sea'))
+      .then((view) => addVectorTileLayerToMap(view, '/proxy/esri-tiles/flood-zones', 'flood-zones'))
+      .then((view) => addFeatureLayerToMap(view, '/proxy/esri-service/main-rivers/FeatureServer', 'main-rivers'))
       .then((view) => { // Move the polygon to the top
         view.map.reorder(view.map.allLayers.items[1], view.map.allLayers.items.length - 1)
         return view
@@ -57,7 +70,7 @@ const getPdf = async () => {
   formData.append('files[]', new File([html], 'index.html', { type: 'text/html' }))
   formData.append('files[]', new File([applicationCss], 'application.css', { type: 'text/css' }))
   formData.append('files[]', new File([checkYourDetailsCss], 'check-your-details.css', { type: 'text/css' }))
-  const gotenburgUrl = '/gotenburg'
+  const gotenburgUrl = '/proxy/gotenburg'
   doAxiosPost(gotenburgUrl, formData, headers)
 }
 
