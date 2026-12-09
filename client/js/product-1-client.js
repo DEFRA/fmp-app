@@ -1,14 +1,10 @@
 import { showMap, convertToImage } from './static-map.js'
-// import { FmpMap } from '@defra/fmp-map'
 import VectorTileLayer from '@arcgis/core/layers/VectorTileLayer.js'
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer.js'
 import axios from 'axios'
 import '@arcgis/core/assets.js'
 
-// let agolVectorTileUrl
-
 const addVectorTileLayerToMap = (view, url, id) => {
-  // const url = `${agolVectorTileUrl}/${layerPath}`
   const vectorTileLayer = new VectorTileLayer({
     id,
     url,
@@ -20,11 +16,19 @@ const addVectorTileLayerToMap = (view, url, id) => {
 }
 
 const addFeatureLayerToMap = (view, url, id) => {
-  // const url = `${agolVectorTileUrl}/${layerPath}`
   const featureLayer = new FeatureLayer({
     id,
     url,
     opacity: 0.75,
+    renderer: {
+      type: 'simple',
+      symbol: {
+        type: 'simple-line',
+        width: '3px',
+        color: '#12393d',
+      }
+    },
+
     visible: true
   })
   view.map.layers.add(featureLayer)
@@ -32,9 +36,6 @@ const addFeatureLayerToMap = (view, url, id) => {
 }
 
 const showMapAsImage = async (polygonArray) => {
-  // await FmpMap.getDefraMapConfig().then((defraMapConfig) => {
-  //   agolVectorTileUrl = defraMapConfig.agolVectorTileUrl
-  // })
   let view
   try {
     view = await showMap(polygonArray, true)
