@@ -25,6 +25,8 @@ const showMap = async (polygonArray) => {
         removeMapAccessibilityAttributes()
       }
     })
+  }).catch(() => {
+    // Intentionally ignored: the accessibility tweak is best-effort and the map still works without it
   })
 
   return view

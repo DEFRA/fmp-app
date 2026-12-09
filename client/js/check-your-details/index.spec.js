@@ -259,6 +259,20 @@ describe('check-your-details', () => {
       expect(mapSurface.hasAttribute('role')).toBe(false)
     })
 
+    it('should still return the view, without logging, if the layer view cannot be obtained', async () => {
+      const { showMap } = loadModule()
+      const logSpy = jest.spyOn(console, 'log')
+      mockMapViewInstance.whenLayerView = jest.fn().mockRejectedValue(new Error('layer view failed'))
+
+      const view = await showMap(polygonArray)
+      await new Promise((resolve) => setImmediate(resolve))
+
+      expect(view).toBeDefined()
+      expect(mockReactiveWatch).not.toHaveBeenCalled()
+      expect(logSpy).not.toHaveBeenCalled()
+      logSpy.mockRestore()
+    })
+
     it('should add a scale bar to the view', async () => {
       const { showMap } = loadModule()
 
