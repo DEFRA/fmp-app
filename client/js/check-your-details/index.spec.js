@@ -13,6 +13,8 @@ jest.mock('@arcgis/core/geometry/Extent', () => mockArcgisCoreMocks.Extent)
 jest.mock('@arcgis/core/layers/GraphicsLayer', () => mockArcgisCoreMocks.GraphicsLayer)
 jest.mock('@arcgis/core/Graphic', () => mockArcgisCoreMocks.Graphic)
 jest.mock('@arcgis/core/widgets/ScaleBar', () => mockArcgisCoreMocks.ScaleBar)
+const mockReactiveWatch = jest.fn()
+jest.mock('@arcgis/core/core/reactiveUtils.js', () => ({ watch: mockReactiveWatch }))
 jest.mock('@defra/fmp-map', () => ({
   FmpMap: {
     getDefraMapConfig: jest.fn().mockResolvedValue({ fmpProxyUrl: 'http://localhost:3005' })
@@ -237,8 +239,8 @@ describe('check-your-details', () => {
       mapSurface.setAttribute('role', 'application')
       document.body.appendChild(mapSurface)
 
-      const mockWatch = jest.fn()
-      mockMapViewInstance.whenLayerView = jest.fn().mockResolvedValue({ watch: mockWatch })
+      const lyrView = { updating: true }
+      mockMapViewInstance.whenLayerView = jest.fn().mockResolvedValue(lyrView)
 
       await showMap(polygonArray)
       // allow the whenLayerView promise chain to resolve
@@ -246,7 +248,8 @@ describe('check-your-details', () => {
       await Promise.resolve()
 
       expect(mockMapViewInstance.whenLayerView).toHaveBeenCalled()
-      const watchCallback = mockWatch.mock.calls[0][1]
+      const [getter, watchCallback] = mockReactiveWatch.mock.calls[0]
+      expect(getter()).toBe(true)
 
       watchCallback(true)
       expect(mapSurface.hasAttribute('tabindex')).toBe(true)

@@ -1,5 +1,6 @@
 import Map from '@arcgis/core/Map'
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
+import { watch } from '@arcgis/core/core/reactiveUtils.js'
 import {
   createBaseMapLayer,
   createBoundaryGraphic,
@@ -19,7 +20,7 @@ const showMap = async (polygonArray) => {
   const view = createMapView(myMap, polygonArray, { actionMap: { mouseWheel: 'none' } })
 
   view.whenLayerView(graphicsLayer).then((lyrView) => {
-    lyrView.watch('updating', (val) => {
+    watch(() => lyrView.updating, (val) => {
       if (!val) {
         removeMapAccessibilityAttributes()
       }
