@@ -1,4 +1,5 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
@@ -27,8 +28,8 @@
           <h1 class="govuk-heading-l">
             Flood map for planning
           </h1>
-          <input type="button" role="button" value="Print this page" onClick="window.print()" class="govuk-button govuk-!-margin-top-7 govuk-!-margin-bottom-8 no-print">
-          <input type="button" role="button" value="Download PDF" onClick="window.getPdf()" class="govuk-button govuk-!-margin-top-7 govuk-!-margin-bottom-8 no-print">
+          <button type="button" id="print-button" class="govuk-button govuk-!-margin-top-7 govuk-!-margin-bottom-8 no-print" data-module="govuk-button">Print this page</button>
+          <button type="button" id="download-pdf-button" class="govuk-button govuk-!-margin-top-7 govuk-!-margin-bottom-8 no-print" data-module="govuk-button">Download PDF</button>
         </div>
       </div>
       <!-- Parameters -->
@@ -140,7 +141,7 @@
       <div  class="govuk-grid-row ">
         <div class="govuk-grid-column-full">
           <figure id="map-container" class="map-container product-1-map govuk-!-margin-bottom-6">
-            <div id="map--result" class="map--result">
+            <div id="map--result" class="map--result" data-polygon="{{ polygon }}">
               <div id="map" class="map"></div>
             </div>
             <img id="screenshot-image-not-ready" class="screenshot-image"/>
@@ -206,7 +207,10 @@
   <script src="{{ assetPath }}/product-1-client.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      showMapAsImage({{ polygon }})
+      document.getElementById('print-button').addEventListener('click', () => window.print())
+      document.getElementById('download-pdf-button').addEventListener('click', () => window.getPdf())
+      const { polygon } = document.getElementById('map--result').dataset
+      showMapAsImage(JSON.parse(polygon))
     })
   </script>
 </body>

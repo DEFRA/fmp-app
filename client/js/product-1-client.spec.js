@@ -145,6 +145,7 @@ describe('product-1-client', () => {
       await flushPromises()
 
       const html = await readFile(getAppendedFiles()[0])
+      expect(html.startsWith('<!DOCTYPE html>\n<html')).toBe(true)
       expect(html).toContain('<h1>Flood map</h1>')
       expect(html).not.toContain('<script')
       expect(html).toContain('<link rel="stylesheet" href="application.css">')

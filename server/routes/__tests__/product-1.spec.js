@@ -15,7 +15,7 @@ describe('product-1 request', () => {
     expect(response.headers['content-type']).toContain('text/html')
     expect(getFloodZones).toHaveBeenCalledWith({ geometryType: 'esriGeometryPolygon', polygon })
     expect(response.payload).toContain('test')
-    expect(response.payload).toContain(`showMapAsImage(${polygon})`)
+    expect(response.payload).toContain(`data-polygon="${polygon}"`)
   })
 
   it('Should accept a missing reference and scale, and not require isRiskAdminArea', async () => {

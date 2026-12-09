@@ -95,7 +95,8 @@ const getHtmlForConversion = () => {
     element.setAttribute('href', element.getAttribute('href').replace('/assets/', ''))
     return false
   }).forEach((element) => element.remove())
-  return clone.outerHTML
+  // outerHTML excludes the doctype, which Gotenberg needs to render in standards mode
+  return `<!DOCTYPE html>\n${clone.outerHTML}`
 }
 
 const getCss = async (cssFilename) => {
