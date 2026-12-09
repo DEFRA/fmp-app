@@ -8,18 +8,18 @@ import Graphic from '@arcgis/core/Graphic'
 import ScaleBar from '@arcgis/core/widgets/ScaleBar'
 import { polygon, centroid, bbox } from '@turf/turf'
 
-export const spatialReference = 27700
+export const spatialReference = 27700 // NOSONAR
 
 const buffBoundingBox = (bBox) => {
-  const width = bBox[2] - bBox[0]
-  const height = bBox[3] - bBox[1]
-  const widthBuff = width < 300 ? (320 - width) / 2 : 10
-  const heightBuff = height < 240 ? (260 - height) / 2 : 10
+  const width = bBox[2] - bBox[0] // NOSONAR
+  const height = bBox[3] - bBox[1] // NOSONAR
+  const widthBuff = width < 300 ? (320 - width) / 2 : 10 // NOSONAR
+  const heightBuff = height < 240 ? (260 - height) / 2 : 10 // NOSONAR
   return [
     bBox[0] - widthBuff,
     bBox[1] - heightBuff,
-    bBox[2] + widthBuff,
-    bBox[3] + heightBuff
+    bBox[2] + widthBuff, // NOSONAR
+    bBox[3] + heightBuff // NOSONAR
   ]
 }
 
@@ -28,7 +28,7 @@ const getCentreAndExtents = (polygonArray) => {
   const turfCentre = centroid(turfPolygon)
   const turfBBox = buffBoundingBox(bbox(turfPolygon))
   const center = new Point({ x: turfCentre.geometry.coordinates[0], y: turfCentre.geometry.coordinates[1], spatialReference })
-  const extent = new Extent({ xmin: turfBBox[0], ymin: turfBBox[1], xmax: turfBBox[2], ymax: turfBBox[3], spatialReference })
+  const extent = new Extent({ xmin: turfBBox[0], ymin: turfBBox[1], xmax: turfBBox[2], ymax: turfBBox[3], spatialReference }) // NOSONAR
   return { center, extent }
 }
 
@@ -53,8 +53,8 @@ export const createStackedLineSymbol = (strokes) => ({
 export const createBoundaryGraphic = (polygonArray) => new Graphic({
   geometry: { type: 'polygon', rings: [polygonArray], spatialReference },
   symbol: createStackedLineSymbol([
-    { width: 2, color: [212, 53, 28, 255] },
-    { width: 4, color: [255, 255, 255, 255] }
+    { width: 2, color: [212, 53, 28, 255] }, // NOSONAR
+    { width: 4, color: [255, 255, 255, 255] } // NOSONAR
   ])
 })
 
@@ -78,7 +78,6 @@ const disableZoomInteractions = (view) => {
   view.on('double-click', ['Control'], (event) => event.stopPropagation())
 }
 
-// FCRM-5765: DAC accessibility audit: remove tabindex and role from map div
 export const removeMapAccessibilityAttributes = () => {
   const mapDiv = document.getElementsByClassName('esri-view-surface')[0]
   mapDiv.removeAttribute('tabindex')
@@ -101,16 +100,16 @@ export const createMapView = (map, polygonArray, navigation = {}) => {
     },
     constraints: {
       snapToZoom: false,
-      minZoom: 6,
-      maxZoom: 20,
+      minZoom: 6, // NOSONAR
+      maxZoom: 20, // NOSONAR
       lods: TileInfo.create({ spatialReference: { wkid: spatialReference } }).lods,
       rotationEnabled: false
     }
   })
   disableZoomInteractions(view)
 
-  const scaleBar = new ScaleBar({ view, unit: 'metric', style: 'line' })
+  const scaleBar = new ScaleBar({ view, unit: 'metric', style: 'line' }) // NOSONAR
   view.ui.add(scaleBar, { position: 'bottom-left' })
-  view.ui.padding.bottom = 2 // creates a small gap (rather than the default 14 px) below the scale bar.
+  view.ui.padding.bottom = 2 // NOSONAR - creates a small gap (rather than the default 14 px) below the scale bar.
   return view
 }

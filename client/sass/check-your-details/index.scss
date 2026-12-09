@@ -80,6 +80,10 @@
       top: 0;
       left: 0;
     }
+    // Hide the placeholder until the screenshot is loaded, so its alt text isn't drawn over the map
+    #screenshot-image-not-ready {
+      visibility: hidden;
+    }
     .esri-scale-bar {
       position: absolute;
       bottom: 18px;
