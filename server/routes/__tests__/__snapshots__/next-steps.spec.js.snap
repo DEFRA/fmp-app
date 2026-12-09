@@ -350,11 +350,13 @@ data-module="govuk-service-navigation"
     </span>
   </summary>
   <div class="govuk-details__text">
-    <form class="form" id="product-1-form" method="POST" action="product-1">
-      <input type="hidden" name="crumb" value="">
-      <input name="polygon" type="hidden" value="_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?" />
-      <input name="isRiskAdminArea" type="hidden" value="false" />
-      <input name="floodZone" type="hidden" value="3" />
+    <!-- <form class="form" id="product-1-form" method="POST" action="product-1"> -->
+    <form class="form" id="product-1-form" method="POST" action="http://localhost:3000/forms/chromium/convert/url" enctype="multipart/form-data">
+      <!-- <input name="polygon" type="hidden" value="_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?" /> -->
+      <!-- <input name="isRiskAdminArea" type="hidden" value="false" /> -->
+      <!-- <input name="floodZone" type="hidden" value="3" /> -->
+      <input name="waitForSelector" type="hidden" value="#screenshot-image" />
+      <input name="url" type="hidden" value="http://localhost:3001/product-1/_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?/3/Mark/2500" />
 
       <div class="govuk-form-group">
         <h3 class="govuk-label-wrapper">
@@ -368,8 +370,8 @@ data-module="govuk-service-navigation"
             later and should be less than 25 characters.
           </span>
         </p>
-        <input class="govuk-input form-control govuk-input--width-20" id="reference" name="reference" type="text"
-          maxlength="25" aria-describedby="reference-hint" />
+        <!-- <input class="govuk-input form-control govuk-input--width-20" id="reference" name="reference" type="text"
+          maxlength="25" aria-describedby="reference-hint" /> -->
       </div>
 
       <div class="govuk-form-group">
@@ -381,16 +383,21 @@ data-module="govuk-service-navigation"
             Select the scale of the map shown in the report
           </span>
         </p>
-        <select class="govuk-select" id="scale" name="scale" aria-describedby="scale-hint">
+        <!-- <select class="govuk-select" id="scale" name="scale" aria-describedby="scale-hint">
           <option value="2500">1:2500</option>
           <option value="10000">1:10000</option>
           <option value="25000">1:25000</option>
           <option value="50000">1:50000</option>
-        </select>
+        </select> -->
       </div>
     </form>
   </div>
 </details>
+<p class="govuk-body">
+  <a class="govuk-link"
+    href="/product-1/_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?/3/Mark/2500"
+    > View Product one </a>
+</p>
 <button href="#" form="product-1-form" id="product-1-button" type="submit" class="govuk-button govuk-button--secondary"
   draggable="false">
   Download flood map for this location (PDF)
@@ -916,11 +923,13 @@ data-module="govuk-service-navigation"
     </span>
   </summary>
   <div class="govuk-details__text">
-    <form class="form" id="product-1-form" method="POST" action="product-1">
-      <input type="hidden" name="crumb" value="">
-      <input name="polygon" type="hidden" value="_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?" />
-      <input name="isRiskAdminArea" type="hidden" value="false" />
-      <input name="floodZone" type="hidden" value="3" />
+    <!-- <form class="form" id="product-1-form" method="POST" action="product-1"> -->
+    <form class="form" id="product-1-form" method="POST" action="http://localhost:3000/forms/chromium/convert/url" enctype="multipart/form-data">
+      <!-- <input name="polygon" type="hidden" value="_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?" /> -->
+      <!-- <input name="isRiskAdminArea" type="hidden" value="false" /> -->
+      <!-- <input name="floodZone" type="hidden" value="3" /> -->
+      <input name="waitForSelector" type="hidden" value="#screenshot-image" />
+      <input name="url" type="hidden" value="http://localhost:3001/product-1/_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?/3/Mark/2500" />
 
       <div class="govuk-form-group">
         <h3 class="govuk-label-wrapper">
@@ -934,8 +943,8 @@ data-module="govuk-service-navigation"
             later and should be less than 25 characters.
           </span>
         </p>
-        <input class="govuk-input form-control govuk-input--width-20" id="reference" name="reference" type="text"
-          maxlength="25" aria-describedby="reference-hint" />
+        <!-- <input class="govuk-input form-control govuk-input--width-20" id="reference" name="reference" type="text"
+          maxlength="25" aria-describedby="reference-hint" /> -->
       </div>
 
       <div class="govuk-form-group">
@@ -947,16 +956,21 @@ data-module="govuk-service-navigation"
             Select the scale of the map shown in the report
           </span>
         </p>
-        <select class="govuk-select" id="scale" name="scale" aria-describedby="scale-hint">
+        <!-- <select class="govuk-select" id="scale" name="scale" aria-describedby="scale-hint">
           <option value="2500">1:2500</option>
           <option value="10000">1:10000</option>
           <option value="25000">1:25000</option>
           <option value="50000">1:50000</option>
-        </select>
+        </select> -->
       </div>
     </form>
   </div>
 </details>
+<p class="govuk-body">
+  <a class="govuk-link"
+    href="/product-1/_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?/3/Mark/2500"
+    > View Product one </a>
+</p>
 <button href="#" form="product-1-form" id="product-1-button" type="submit" class="govuk-button govuk-button--secondary"
   draggable="false">
   Download flood map for this location (PDF)
