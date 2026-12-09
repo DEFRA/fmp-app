@@ -56,18 +56,15 @@ const getPdf = async () => {
   const html = getHtmlForConversion()
   const applicationCss = await getCss('application.css')
   const checkYourDetailsCss = await getCss('check-your-details.css')
-  const headers = {
-    'Content-Type': 'application/x-www-form-urlencoded'
-  }
   const formData = new FormData()
   formData.append('files[]', new File([html], 'index.html', { type: 'text/html' }))
   formData.append('files[]', new File([applicationCss], 'application.css', { type: 'text/css' }))
   formData.append('files[]', new File([checkYourDetailsCss], 'check-your-details.css', { type: 'text/css' }))
   const gotenburgUrl = '/proxy/gotenburg'
-  await doAxiosPost(gotenburgUrl, formData, headers)
+  await doAxiosPost(gotenburgUrl, formData)
 }
 
-const doAxiosPost = async (gotenburgUrl, formData, headers) => {
+const doAxiosPost = async (gotenburgUrl, formData) => {
   await axios.post(gotenburgUrl, formData, { responseType: 'blob' })
     .then((response) => {
       const url = window.URL.createObjectURL(new Blob([response.data]))

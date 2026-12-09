@@ -210,7 +210,7 @@
       document.getElementById('print-button').addEventListener('click', () => window.print())
       document.getElementById('download-pdf-button').addEventListener('click', () => window.getPdf())
       const { polygon } = document.getElementById('map--result').dataset
-      showMapAsImage(JSON.parse(polygon))
+      window.showMapAsImage(JSON.parse(polygon))
     })
   </script>
 </body>
