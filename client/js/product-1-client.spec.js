@@ -55,7 +55,7 @@ describe('product-1-client', () => {
     it('should add the flood zones and main rivers layers to the map', async () => {
       await showMapAsImage(polygonArray)
 
-      expect(mockShowMap).toHaveBeenCalledWith(polygonArray, true)
+      expect(mockShowMap).toHaveBeenCalledWith(polygonArray)
       expect(mockVectorTileLayer).toHaveBeenCalledWith(expect.objectContaining({
         id: 'flood-zones', url: '/proxy/esri-tiles/flood-zones', opacity: 0.75
       }))

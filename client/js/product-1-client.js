@@ -64,7 +64,7 @@ const getPdf = async () => {
   formData.append('files[]', new File([applicationCss], 'application.css', { type: 'text/css' }))
   formData.append('files[]', new File([checkYourDetailsCss], 'check-your-details.css', { type: 'text/css' }))
   const gotenburgUrl = '/proxy/gotenburg'
-  doAxiosPost(gotenburgUrl, formData, headers)
+  await doAxiosPost(gotenburgUrl, formData, headers)
 }
 
 const doAxiosPost = async (gotenburgUrl, formData, headers) => {
