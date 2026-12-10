@@ -4,7 +4,7 @@ const CatboxMemory = require('@hapi/catbox-memory')
 const { OS_ACCOUNT_NUMBER } = require('./constants')
 const { getCSP, generateNonce } = require('./csp')
 
-async function createServer() {
+async function createServer () {
   // Create the hapi server
   const server = hapi.server({
     port: config.server.port,

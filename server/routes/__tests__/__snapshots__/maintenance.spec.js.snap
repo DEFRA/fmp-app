@@ -33,7 +33,7 @@ exports[`maintenance Should get /maintainence successfully 1`] = `
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -397,8 +397,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==" src="/assets/core.js"></script>
-  <script type="module" nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -441,7 +441,7 @@ exports[`maintenance Should get /maintenance successfully 1`] = `
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -805,8 +805,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==" src="/assets/core.js"></script>
-  <script type="module" nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
