@@ -1,3 +1,5 @@
+const { clientDir, clientFilesDir } = require('../paths')
+
 module.exports = [
   {
     method: 'GET',
@@ -16,9 +18,7 @@ module.exports = [
       handler: {
         directory: {
           path: [
-            'server/public/static',
-            'server/public/build',
-            'server/public/assets',
+            clientDir,
             'node_modules/govuk-frontend/dist/govuk/assets/rebrand',
             'node_modules/nunjucks/browser'
           ]
@@ -33,7 +33,7 @@ module.exports = [
     options: {
       handler: {
         directory: {
-          path: ['server/public/files']
+          path: [clientFilesDir]
         }
       },
       tags: ['files']

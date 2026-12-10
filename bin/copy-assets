@@ -1,13 +1,12 @@
-
 #!/bin/bash
 
-rm -rf server/public/assets
-mkdir -p server/public/assets
-mkdir -p server/public/assets/images
-cp -R client/images/* server/public/assets/images
+# Static (non webpack) assets are copied into the client and server build folders.
+# Run after webpack, as the webpack client build output lives in build/client too.
+mkdir -p build/client/images build/client/files build/server
 
-rm -rf server/public/files
-mkdir -p server/public/files
-cp -R client/files/* server/public/files
+cp -R client/images/* build/client/images
+cp -R client/files/* build/client/files
+cp node_modules/sql.js/dist/sql-wasm.wasm build/client/
 
-cp node_modules/sql.js/dist/sql-wasm.wasm server/public/assets/
+rm -rf build/server/views
+cp -R server/views build/server/views

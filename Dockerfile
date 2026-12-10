@@ -40,15 +40,15 @@ RUN npm pkg set scripts.postinstall="echo no-postinstall" \
 
 USER node
 EXPOSE ${PORT}/tcp
-CMD [ "node", "index.js" ]
+CMD [ "node", "build/server/index.js" ]
 
 FROM base AS production 
 
 # Temporarily disable the postinstall NPM script
 RUN npm pkg set scripts.postinstall="echo no-postinstall" \
 && npm ci --ignore-scripts --omit dev \
-&& npm run build
+&& npm run build:production
 
 USER node
 EXPOSE ${PORT}/tcp
-CMD [ "node", "index.js" ]
+CMD [ "node", "build/server/index.js" ]

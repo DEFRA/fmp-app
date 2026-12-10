@@ -1,6 +1,7 @@
 import MiniCssExtractPlugin from 'mini-css-extract-plugin'
 import path from 'path'
 import webpack from 'webpack'
+import TerserPlugin from 'terser-webpack-plugin'
 import dotenv from 'dotenv'
 
 const __dirname = path.dirname(new URL(import.meta.url).pathname)
@@ -15,7 +16,8 @@ const belongsToMapRuntime = (runtime) => {
   return typeof runtime === 'string' ? runtime === 'map' : [...runtime].includes('map')
 }
 
-export default {
+const clientConfig = (isProduction) => ({
+  name: 'client',
   entry: {
     application: [
       path.join(__dirname, 'client/sass/application.scss')
@@ -38,13 +40,14 @@ export default {
       path.join(__dirname, 'client/js/upload-file/upload-file-client.js')
     ]
   },
-  devtool: 'source-map',
-  mode: 'development',
+  // production is minified without maps, development emits source maps to aid debugging
+  devtool: isProduction ? false : 'source-map',
+  mode: isProduction ? 'production' : 'development',
   output: {
     filename: (pathData) => pathData.chunk.name === 'map' ? 'map/[name].js' : '[name].js',
     // async chunks pulled in by the map entry (e.g. dynamic imports) also land in map/
     chunkFilename: (pathData) => belongsToMapRuntime(pathData.chunk.runtime) ? 'map/[name].js' : '[name].js',
-    path: path.resolve(__dirname, 'server/public/build')
+    path: path.resolve(__dirname, 'build/client')
   },
   optimization: {
     splitChunks: {
@@ -119,4 +122,43 @@ export default {
     maxEntrypointSize: 2048000,
     maxAssetSize: 2048000
   }
+})
+
+// Bundles the hapi server (index.js and ./server) into build/server. Third party packages stay external
+// and are loaded from node_modules at runtime. Views are copied alongside by bin/copy-assets
+const serverConfig = (isProduction) => ({
+  name: 'server',
+  entry: {
+    index: path.join(__dirname, 'index.js')
+  },
+  devtool: isProduction ? false : 'source-map',
+  mode: isProduction ? 'production' : 'development',
+  target: 'node',
+  node: {
+    // keep the runtime __dirname (build/server) so server/paths.js can locate views and client assets
+    __dirname: false
+  },
+  output: {
+    filename: '[name].js',
+    path: path.resolve(__dirname, 'build/server')
+  },
+  externals: [
+    ({ request }, callback) => {
+      const isBareModule = !request.startsWith('.') && !path.isAbsolute(request)
+      return isBareModule ? callback(null, `commonjs ${request}`) : callback()
+    }
+  ],
+  plugins: [
+    new webpack.DefinePlugin({ 'process.env.FMP_BUNDLED': JSON.stringify('true') })
+  ],
+  optimization: {
+    // keep function names so logs and stack traces remain meaningful
+    minimizer: [new TerserPlugin({ terserOptions: { keep_fnames: true } })]
+  },
+  performance: { hints: false }
+})
+
+export default (env, argv) => {
+  const isProduction = argv.mode === 'production'
+  return [clientConfig(isProduction), serverConfig(isProduction)]
 }

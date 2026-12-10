@@ -8,9 +8,11 @@
   },
   "scripts": {
     "start": "node index.js",
+    "start:build": "node build/server/index.js",
     "copy": "sh ./bin/copy-assets",
-    "build:jsAndCss": "webpack",
-    "build": "npm run copy && npm run build:jsAndCss",
+    "build:development": "sh ./bin/clean-build && webpack --mode development && npm run copy",
+    "build:production": "sh ./bin/clean-build && webpack --mode production && npm run copy",
+    "build": "npm run build:development",
     "build-map-only": "sh ./bin/clean-map-build && webpack --config webpack.map-only.mjs",
     "eslint": "eslint",
     "test": "npm run eslint && jest --runInBand --collectCoverage",

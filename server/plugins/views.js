@@ -1,5 +1,6 @@
 const nunjucks = require('nunjucks')
 const { config } = require('../../config')
+const { viewsDir } = require('../paths')
 const pkg = require('../../package.json')
 const { gaAccId, fbAppId, analyticsAccount } = config
 
@@ -29,7 +30,7 @@ module.exports = {
         }
       }
     },
-    path: ['server/views', 'node_modules/govuk-frontend/dist/govuk', 'node_modules/govuk-frontend/dist/govuk/components/'],
+    path: [viewsDir, 'node_modules/govuk-frontend/dist/govuk', 'node_modules/govuk-frontend/dist/govuk/components/'],
     isCached: true,
     context: {
       env: config.env,

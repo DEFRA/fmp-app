@@ -8,6 +8,7 @@ module.exports = [
     ignores: [
       '**/_results_/',
       '**/server/public/',
+      'build/**',
       'e2e/playwright-report/**'
     ]
   }),

@@ -16,6 +16,7 @@ module.exports = async () => {
       'server/**/*.{js,jsx}',
       '*.{js,jsx}',
       '!server/public/**',
+      '!build/**',
       '!**/__tests__/**',
       '!**/*.snap'
     ],
@@ -24,6 +25,7 @@ module.exports = async () => {
       'text'
     ],
     testPathIgnorePatterns: [
+      '<rootDir>/build/',
       '<rootDir>/defra-map/',
       '/e2e/',
       '__mocks__',
@@ -37,6 +39,7 @@ module.exports = async () => {
       '/coverage/',
       '/e2e/',
       '/server/public/',
+      '<rootDir>/build/',
       '/docs/',
       '__tests__',
       '__test-helpers__',
