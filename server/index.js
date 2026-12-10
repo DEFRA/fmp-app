@@ -63,11 +63,32 @@ async function createServer () {
     if (!request.response.isBoom && request.response?.source?.context) {
       request.response.source.context.osAccountNumber = OS_ACCOUNT_NUMBER
       request.response.source.context.currentYear = new Date().getFullYear()
+
+      const nonce = Buffer.from(Math.random().toString()).toString('base64').slice(0, 32)
+      request.response.source.context.cspNonce = nonce
+
+      // Whitelist for allowed script and resource sources in the Content-Security-Policy header
+      // This is added to lower change/prevent inline script injection risks
+      // When adding external scripts, make sure to include the appropriate sources in the CSP header.
+      // old/outdated CSP headers will need to be reviewed and updated/removed accordingly.
+      const csp = [
+        "default-src 'self'",
+        `script-src 'self' 'nonce-${nonce}' 'unsafe-eval' blob: https://*.arcgis.com https://is.arcgis.com https://www.googletagmanager.com`,
+        "worker-src 'self' blob:",
+        "style-src 'self' 'unsafe-inline' https://*.arcgis.com https://is.arcgis.com https://raw.githubusercontent.com",
+        "img-src 'self' data: blob: https:",
+        "font-src 'self'",
+        "connect-src 'self' https://*.arcgis.com https://is.arcgis.com https://raw.githubusercontent.com https://www.googletagmanager.com https://*.analytics.google.com https://stats.g.doubleclick.net",
+        "frame-ancestors 'none'",
+        "base-uri 'self'",
+        "form-action 'self'"
+      ].join('; ')
+
+      request.response.header('Content-Security-Policy', csp)
     }
 
     request.response.header('cache-control', 'no-cache')
     request.response.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload')
-    request.response.header('Content-Security-Policy')
     return h.continue
   })
 
