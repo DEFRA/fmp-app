@@ -131,7 +131,7 @@ window.addEventListener('pageshow', () => {
 document.addEventListener('DOMContentLoaded', () => {
   const polygonValue = document.querySelector('input[name="polygon"]')?.value
   if (polygonValue) {
-    showMap(JSON.parse(polygonValue))
+    showMap(JSON.parse(polygonValue)).catch((err) => console.error('Failed to show map', err))
   }
 })
 
