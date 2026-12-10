@@ -127,8 +127,14 @@ window.addEventListener('pageshow', () => {
   document.querySelector('.order-product-four').disabled = false
 })
 
-// Add these as globals so they can be called from the html page, which will inject the polygon.
-// This approach avoids the need to import this as a module, which limits browser compatibility.
+// The polygon is rendered into a hidden input, so no inline script is needed in the html page.
+document.addEventListener('DOMContentLoaded', () => {
+  const polygonValue = document.querySelector('input[name="polygon"]')?.value
+  if (polygonValue) {
+    showMap(JSON.parse(polygonValue))
+  }
+})
+
 window.showMap = showMap
 // Also export the methods, so they can be used for unit testing
 export { showMap }

@@ -107,9 +107,4 @@
 {% block bodyEnd %}
   {{ super() }}
   <script nonce="{{ cspNonce }}" src="{{ assetPath }}/check-your-details.js"></script>
-  <script nonce="{{ cspNonce }}">
-    document.addEventListener('DOMContentLoaded', () => {
-      showMap({{ polygon | safe }})
-    })
-  </script>
 {% endblock %}
