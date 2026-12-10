@@ -341,8 +341,7 @@ data-module="govuk-service-navigation"
         Download a flood map for this location
       </h3>
 
-      
-<details class="govuk-details govuk-!-margin-bottom-1" data-module="govuk-details"
+      <details class="govuk-details govuk-!-margin-bottom-1" data-module="govuk-details"
   data-journey-click="Flood-Zone-Results:DETAIL-CLICK:Add-A-Reference">
   <summary class="govuk-details__summary">
     <span class="govuk-details__summary-text">
@@ -350,11 +349,10 @@ data-module="govuk-service-navigation"
     </span>
   </summary>
   <div class="govuk-details__text">
-    <form class="form" id="product-1-form" method="POST" action="product-1">
+    <form class="form" id="product-1-form" method="POST" action="/product-1">
       <input type="hidden" name="crumb" value="">
-      <input name="polygon" type="hidden" value="_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?" />
+      <input name="polygon" type="hidden" value="[[309323,301323],[309323,301324],[309324,301324],[309324,301323],[309323,301323]]" />
       <input name="isRiskAdminArea" type="hidden" value="false" />
-      <input name="floodZone" type="hidden" value="3" />
 
       <div class="govuk-form-group">
         <h3 class="govuk-label-wrapper">
@@ -393,15 +391,8 @@ data-module="govuk-service-navigation"
 </details>
 <button href="#" form="product-1-form" id="product-1-button" type="submit" class="govuk-button govuk-button--secondary"
   draggable="false">
-  Download flood map for this location (PDF)
+  View or download a flood map for this location
 </button>
-<div id="downloadP1Failed" class="govuk-warning-text hidden">
-  <span class="govuk-warning-text__icon flood-risk-changed-icon" aria-hidden="true">!</span>
-  <p class="govuk-warning-text__text">
-    Sorry, we were unable to generate the flood map you requested. Try again later. It could take up to 24 hours for
-    this to be resolved.
-  </p>
-</div>
 
 
       <h3 class="govuk-heading-m">
@@ -552,14 +543,11 @@ data-module="govuk-service-navigation"
 
 
     
-  
   <script nonce="" src="/assets/core.js"></script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
-
-  <script src="/assets/product-1-spinner.js"></script>
 
   </body>
 </html>
@@ -907,8 +895,7 @@ data-module="govuk-service-navigation"
         Download a flood map for this location
       </h3>
 
-      
-<details class="govuk-details govuk-!-margin-bottom-1" data-module="govuk-details"
+      <details class="govuk-details govuk-!-margin-bottom-1" data-module="govuk-details"
   data-journey-click="Flood-Zone-Results:DETAIL-CLICK:Add-A-Reference">
   <summary class="govuk-details__summary">
     <span class="govuk-details__summary-text">
@@ -916,11 +903,10 @@ data-module="govuk-service-navigation"
     </span>
   </summary>
   <div class="govuk-details__text">
-    <form class="form" id="product-1-form" method="POST" action="product-1">
+    <form class="form" id="product-1-form" method="POST" action="/product-1">
       <input type="hidden" name="crumb" value="">
-      <input name="polygon" type="hidden" value="_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?" />
+      <input name="polygon" type="hidden" value="[[309323,301323],[309323,301324],[309324,301324],[309324,301323],[309323,301323]]" />
       <input name="isRiskAdminArea" type="hidden" value="false" />
-      <input name="floodZone" type="hidden" value="3" />
 
       <div class="govuk-form-group">
         <h3 class="govuk-label-wrapper">
@@ -959,15 +945,8 @@ data-module="govuk-service-navigation"
 </details>
 <button href="#" form="product-1-form" id="product-1-button" type="submit" class="govuk-button govuk-button--secondary"
   draggable="false">
-  Download flood map for this location (PDF)
+  View or download a flood map for this location
 </button>
-<div id="downloadP1Failed" class="govuk-warning-text hidden">
-  <span class="govuk-warning-text__icon flood-risk-changed-icon" aria-hidden="true">!</span>
-  <p class="govuk-warning-text__text">
-    Sorry, we were unable to generate the flood map you requested. Try again later. It could take up to 24 hours for
-    this to be resolved.
-  </p>
-</div>
 
 
       <h3 class="govuk-heading-m">
@@ -1123,14 +1102,11 @@ data-module="govuk-service-navigation"
 
 
     
-  
   <script nonce="" src="/assets/core.js"></script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
-
-  <script src="/assets/product-1-spinner.js"></script>
 
   </body>
 </html>

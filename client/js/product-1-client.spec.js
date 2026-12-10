@@ -1,0 +1,178 @@
+const mockShowMap = jest.fn()
+const mockConvertToImage = jest.fn()
+jest.mock('./static-map.js', () => ({ showMap: mockShowMap, convertToImage: mockConvertToImage }))
+const mockVectorTileLayer = jest.fn()
+jest.mock('@arcgis/core/layers/VectorTileLayer.js', () => ({ __esModule: true, default: mockVectorTileLayer }))
+const mockFeatureLayer = jest.fn()
+jest.mock('@arcgis/core/layers/FeatureLayer.js', () => ({ __esModule: true, default: mockFeatureLayer }))
+const mockCreateStackedLineSymbol = jest.fn()
+jest.mock('./map-helpers.js', () => ({ createStackedLineSymbol: mockCreateStackedLineSymbol }))
+jest.mock('@arcgis/core/assets.js', () => ({}))
+jest.mock('axios', () => ({ post: jest.fn() }))
+
+const axios = require('axios')
+const { showMapAsImage, getPdf } = require('./product-1-client.js')
+
+const flushPromises = () => new Promise((resolve) => setImmediate(resolve))
+
+const readFile = (file) => new Promise((resolve) => {
+  const reader = new window.FileReader()
+  reader.onload = () => resolve(reader.result)
+  reader.readAsText(file)
+})
+
+describe('product-1-client', () => {
+  beforeEach(() => {
+    jest.spyOn(console, 'log').mockImplementation(() => {})
+  })
+
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
+  describe('showMapAsImage', () => {
+    const polygonArray = [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]
+    let view
+
+    beforeEach(() => {
+      document.body.innerHTML = '<div id="map--result"></div>'
+      const boundaryLayer = { id: 'boundary' }
+      view = {
+        map: {
+          layers: { add: jest.fn() },
+          allLayers: { items: [{ id: 'base' }, boundaryLayer, { id: 'flood-zones' }, { id: 'main-rivers' }] },
+          reorder: jest.fn(),
+          destroy: jest.fn()
+        }
+      }
+      mockShowMap.mockResolvedValue(view)
+      mockConvertToImage.mockImplementation(async (v) => v)
+      mockVectorTileLayer.mockImplementation(function (args) { Object.assign(this, args) })
+      mockFeatureLayer.mockImplementation(function (args) { Object.assign(this, args) })
+      mockCreateStackedLineSymbol.mockReturnValue('stacked-line-symbol')
+    })
+
+    it('should add the flood zones and main rivers layers to the map', async () => {
+      await showMapAsImage(polygonArray)
+
+      expect(mockShowMap).toHaveBeenCalledWith(polygonArray)
+      expect(mockVectorTileLayer).toHaveBeenCalledWith(expect.objectContaining({
+        id: 'flood-zones', url: '/proxy/esri-tiles/flood-zones', opacity: 0.75
+      }))
+      expect(mockFeatureLayer).toHaveBeenCalledWith(expect.objectContaining({
+        id: 'main-rivers',
+        url: '/proxy/esri-service/main-rivers/FeatureServer',
+        renderer: { type: 'simple', symbol: 'stacked-line-symbol' }
+      }))
+      expect(view.map.layers.add).toHaveBeenCalledWith(mockVectorTileLayer.mock.instances[0])
+      expect(view.map.layers.add).toHaveBeenCalledWith(mockFeatureLayer.mock.instances[0])
+    })
+
+    it('should draw main rivers as a dark line over a wider white line', async () => {
+      await showMapAsImage(polygonArray)
+
+      expect(mockCreateStackedLineSymbol).toHaveBeenCalledWith([
+        { width: 3, color: [18, 57, 61, 255], capStyle: 'Butt', joinStyle: 'Round' },
+        { width: 5, color: [255, 255, 255, 255], capStyle: 'Butt', joinStyle: 'Round' }
+      ])
+    })
+
+    it('should move the boundary to the top, convert the map to an image, then destroy the map', async () => {
+      const boundaryLayer = view.map.allLayers.items[1]
+
+      await showMapAsImage(polygonArray)
+
+      expect(view.map.reorder).toHaveBeenCalledWith(boundaryLayer, 3)
+      expect(mockConvertToImage).toHaveBeenCalledWith(view)
+      expect(view.map.destroy).toHaveBeenCalled()
+      expect(document.getElementById('map--result')).toBeNull()
+    })
+
+    it('should log, and not throw, if the map cannot be created', async () => {
+      const error = new Error('map failed')
+      mockShowMap.mockRejectedValue(error)
+
+      await expect(showMapAsImage(polygonArray)).resolves.toBeUndefined()
+
+      expect(console.log).toHaveBeenCalledWith(error)
+      expect(mockConvertToImage).not.toHaveBeenCalled()
+    })
+
+    it('should log, and not throw, if showMap throws synchronously', async () => {
+      const error = new Error('sync failure')
+      mockShowMap.mockImplementation(() => { throw error })
+
+      await expect(showMapAsImage(polygonArray)).resolves.toBeUndefined()
+
+      expect(console.log).toHaveBeenCalledWith(error)
+    })
+  })
+
+  describe('getPdf', () => {
+    let appendSpy
+    let clickSpy
+
+    beforeEach(() => {
+      document.head.innerHTML = `
+        <link rel="stylesheet" href="/assets/application.css">
+        <link rel="stylesheet" href="/node_modules/govuk-frontend/all.css">
+        <link rel="icon" href="/assets/favicon.ico">
+        <script src="/assets/product-1-client.js"></script>
+      `
+      document.body.innerHTML = '<h1>Flood map</h1><script>window.showMapAsImage()</script>'
+      globalThis.fetch = jest.fn((url) => Promise.resolve({ text: () => Promise.resolve(`css from ${url}`) }))
+      window.URL.createObjectURL = jest.fn(() => 'blob:pdf-url')
+      axios.post.mockResolvedValue({ data: 'pdf-bytes' })
+      appendSpy = jest.spyOn(window.FormData.prototype, 'append')
+      clickSpy = jest.spyOn(window.HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    })
+
+    const getAppendedFiles = () => appendSpy.mock.calls.map(([, file]) => file)
+
+    it('should send the page html and css to gotenberg', async () => {
+      await getPdf()
+      await flushPromises()
+
+      expect(globalThis.fetch).toHaveBeenCalledWith('/assets/application.css', { method: 'GET', cache: 'force-cache' })
+      expect(globalThis.fetch).toHaveBeenCalledWith('/assets/check-your-details.css', { method: 'GET', cache: 'force-cache' })
+      expect(getAppendedFiles().map((file) => file.name)).toEqual(['index.html', 'application.css', 'check-your-details.css'])
+      expect(await readFile(getAppendedFiles()[1])).toBe('css from /assets/application.css')
+      expect(axios.post).toHaveBeenCalledWith('/proxy/gotenburg', expect.any(window.FormData), { responseType: 'blob' })
+    })
+
+    it('should strip scripts and non-local stylesheets, and flatten stylesheet paths for gotenberg', async () => {
+      await getPdf()
+      await flushPromises()
+
+      const html = await readFile(getAppendedFiles()[0])
+      expect(html.startsWith('<!DOCTYPE html>\n<html')).toBe(true)
+      expect(html).toContain('<h1>Flood map</h1>')
+      expect(html).not.toContain('<script')
+      expect(html).toContain('<link rel="stylesheet" href="application.css">')
+      expect(html).not.toContain('node_modules')
+      expect(html).not.toContain('favicon')
+      // the live page is left untouched
+      expect(document.querySelectorAll('script')).toHaveLength(2)
+    })
+
+    it('should download the returned pdf', async () => {
+      await getPdf()
+      await flushPromises()
+
+      expect(window.URL.createObjectURL).toHaveBeenCalledWith(expect.any(window.Blob))
+      const link = clickSpy.mock.instances[0]
+      expect(link.href).toBe('blob:pdf-url')
+      expect(link.getAttribute('download')).toBe('file.pdf')
+    })
+
+    it('should log the error message if the pdf request fails', async () => {
+      axios.post.mockRejectedValue(new Error('gotenberg unavailable'))
+
+      await getPdf()
+      await flushPromises()
+
+      expect(console.log).toHaveBeenCalledWith('gotenberg unavailable')
+      expect(clickSpy).not.toHaveBeenCalled()
+    })
+  })
+})

@@ -1,7 +1,5 @@
 const { config } = require('../../config')
 const constants = require('../constants')
-const pauseP1URL = config.functionAppUrl + '/product-one-config'
-const { getProductOnePause } = require('../services/getProductOnePause')
 const isEnglandService = require('../services/is-england')
 const {
   getAreaInHectares,
@@ -55,11 +53,10 @@ module.exports = [
         if (!await isInEngland(contactData, polygon)) {
           return h.redirect(`${constants.routes.ENGLAND_ONLY}`)
         }
-        const pauseP1Data = await getProductOnePause(pauseP1URL)
         const showOrderProduct4Button = config.appType === 'internal' || contactData.useAutomatedService === true
         enhanceFloodData(floodData, polygon)
         const over300Hectares = floodData.areaInHectares > constants.maxAreaInHectares
-        return h.view('results', { floodData, contactData, showOrderProduct4Button, encodedPolygon, polygon, pauseP1Data, over300Hectares })
+        return h.view('results', { floodData, contactData, showOrderProduct4Button, encodedPolygon, polygon, over300Hectares })
       }
     }
   }

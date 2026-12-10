@@ -31,8 +31,8 @@ export default {
     core: [
       path.join(__dirname, 'client/js/core.js')
     ],
-    'product-1-spinner': [
-      path.join(__dirname, 'client/js/modules/product-1-spinner.js')
+    'product-1-client': [
+      path.join(__dirname, 'client/js/product-1-client.js')
     ],
     'upload-shape-file': [
       path.join(__dirname, 'client/js/upload-file/upload-file-client.js')
