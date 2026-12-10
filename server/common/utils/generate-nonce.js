@@ -1,4 +1,4 @@
-const { randomBytes } = require('crypto')
+const { randomBytes } = require('node:crypto')
 
 const generateNonce = () => {
   return randomBytes(16).toString('base64')
