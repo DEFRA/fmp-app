@@ -15,12 +15,14 @@ module.exports = [
         if (isOverMaxArea(polygon)) {
           return h.redirect(`${constants.routes.RESULTS}?encodedPolygon=${encodedPolygon}`)
         }
-        const backLinkUrl =
-          request.headers.referer?.indexOf('/next-steps') > -1 ? `/next-steps?encodedPolygon=${encodedPolygon}` : `/results?encodedPolygon=${encodedPolygon}`
+        const backLinkUrl = request.headers.referer?.indexOf('/next-steps') > -1 ? `/next-steps?encodedPolygon=${encodedPolygon}` : `/results?encodedPolygon=${encodedPolygon}`
+
+        const customerDetails = request.state.p4Customer ? { fullName: request.state.p4Customer.fullName, recipientemail: request.state.p4Customer.recipientemail } : {}
+
         return h.view(constants.views.CONTACT, {
           encodedPolygon,
           polygon,
-          ...request.state.p4Customer,
+          ...customerDetails,
           backLinkUrl
         })
       },
@@ -52,7 +54,8 @@ module.exports = [
             errorSummary,
             polygon,
             encodedPolygon,
-            ...request.payload
+            fullName: request.payload.fullName,
+            recipientemail: request.payload.recipientemail
           })
         }
         // Store name and email in cookie

@@ -10,7 +10,7 @@
 
 {% block bodyStart %}
   {{ super() }}
-  <script>
+  <script nonce="{{ cspNonce }}">
     document.body.classList.add('im-js-hidden')
   </script>
 {% endblock %}
@@ -55,7 +55,7 @@
     <div class="flood-map-target" id="map"></div>
   </main>
 
-  <script src="{{ assetPath }}/map/map.js"></script>
+  <script nonce="{{ cspNonce }}" src="{{ assetPath }}/map/map.js"></script>
 
 {% endblock %}
 {% endblock %}

@@ -1,10 +1,15 @@
 jest.mock('../config/environment')
+jest.mock('../server/common/utils/generate-nonce', () => ({
+  generateNonce: jest.fn(() => 'MTIzNDU2Nzg5MDEyMzQ1Ng==')
+}))
+
 const CONSOLE_ERROR = console.error
 const CONSOLE_LOG = console.log
 const DEV_NULL_LOG = () => {}
 
 beforeEach(async () => {
   jest.resetAllMocks()
+
   if (process.env.NOLOG) {
     console.log = DEV_NULL_LOG
     console.error = DEV_NULL_LOG

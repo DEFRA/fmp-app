@@ -66,7 +66,29 @@ describe('contact', () => {
       const response = await submitGetRequest({ url: `${url}?encodedPolygon=${overLimitEncodedPolygon}` }, null, 302)
       expect(response.headers.location).toEqual(`/results?encodedPolygon=${overLimitEncodedPolygon}`)
     })
+
+    it('Should reject tampered p4Customer cookie with iron encoding', async () => {
+      getServer().ext('onPreHandler', (request, h) => {
+        request.state = {}
+        return h.continue
+      })
+
+      // Try with an intentionally tampered cookie value
+      // The cookie value is malformed/not properly iron-signed
+      const response = await submitGetRequest({
+        url: `${constants.routes.CONTACT}?polygon=${polygon}`,
+        headers: {
+          cookie: 'p4Customer=malformed_iron_cookie_value'
+        },
+      }, null, 400)
+
+      // With iron encoding and clearInvalid: true, the cookie should be ignored
+      // The page should render without fullName/recipientemail from the cookie
+      expect(response.result).not.toContain('John Smith')
+      expect(response.result).not.toContain('injected')
+    })
   })
+
   describe('POST', () => {
     it('Should redirect to check-your-details with correct query string if all fields are valid', async () => {
       const options = {

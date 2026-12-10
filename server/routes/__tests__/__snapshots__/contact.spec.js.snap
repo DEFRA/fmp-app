@@ -270,8 +270,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -790,8 +790,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -1310,8 +1310,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -1830,8 +1830,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -2350,8 +2350,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -2874,8 +2874,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -3398,8 +3398,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -3956,8 +3956,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -4514,8 +4514,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -5072,8 +5072,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -5630,8 +5630,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -6188,8 +6188,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -6746,8 +6746,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script src="/assets/core.js"></script>
-  <script type="module">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
