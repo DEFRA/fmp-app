@@ -1,0 +1,38 @@
+name: GOTENBERG
+
+on:
+  workflow_dispatch:
+
+env:
+  REPOSITORY: flood_map_planning/gotenberg
+  GOTENBERG_IMAGE: gotenberg/gotenberg:9
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
+        with:
+          aws-region: ${{ secrets.AWS_ENV_REGION }}
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ENV_ACCOUNT }}:role/${{ secrets.AWS_ENV_ROLE }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+
+      # run_number increments on every run of this workflow.
+      # Default branch gives gotenberg-9.1, gotenberg-9.2, ...; any other branch gives gotenberg-9.pre-1, ...
+      - name: Pull, tag and push Gotenberg image
+        env:
+          TAG_SUFFIX: ${{ github.ref_name == github.event.repository.default_branch && '' || 'pre-' }}
+          TARGET_BASE: ${{ steps.login-ecr.outputs.registry }}/${{ env.REPOSITORY }}
+        run: |
+          TARGET="$TARGET_BASE:gotenberg-9.${TAG_SUFFIX}${{ github.run_number }}"
+          docker pull "$GOTENBERG_IMAGE"
+          docker tag "$GOTENBERG_IMAGE" "$TARGET"
+          docker push "$TARGET"
+          echo "### Pushed image **$TARGET**" >> "$GITHUB_STEP_SUMMARY"
