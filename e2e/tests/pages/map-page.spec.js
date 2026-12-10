@@ -38,16 +38,16 @@ test.describe('Map page', () => {
   })
 
   test('updates key panel when enabling map feature switches', async ({ mapSteps }) => {
-    await mapSteps.expectKeyPanelVisible()
+    await mapSteps.expectPanelVisible(pages.map.keyPanel)
     for (const element of pages.map.mapFeatureSwitches) {
       await mapSteps.assertSwitchUpdatesKey(element)
     }
   })
 
   test('dismisses key panel', async ({ mapSteps }) => {
-    await mapSteps.expectKeyPanelVisible()
-    await mapSteps.dismissKeyPanel()
-    await mapSteps.expectKeyPanelHidden()
+    await mapSteps.expectPanelVisible(pages.map.keyPanel)
+    await mapSteps.dismissPanel(pages.map.keyPanel)
+    await mapSteps.expectPanelHidden(pages.map.keyPanel)
   })
 
   test('navigates to map help page', async ({ mapSteps }) => {
