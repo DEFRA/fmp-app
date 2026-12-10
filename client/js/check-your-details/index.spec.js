@@ -13,6 +13,8 @@ jest.mock('@arcgis/core/geometry/Extent', () => mockArcgisCoreMocks.Extent)
 jest.mock('@arcgis/core/layers/GraphicsLayer', () => mockArcgisCoreMocks.GraphicsLayer)
 jest.mock('@arcgis/core/Graphic', () => mockArcgisCoreMocks.Graphic)
 jest.mock('@arcgis/core/widgets/ScaleBar', () => mockArcgisCoreMocks.ScaleBar)
+const mockReactiveWatch = jest.fn()
+jest.mock('@arcgis/core/core/reactiveUtils.js', () => ({ watch: mockReactiveWatch }))
 jest.mock('@defra/fmp-map', () => ({
   FmpMap: {
     getDefraMapConfig: jest.fn().mockResolvedValue({ fmpProxyUrl: 'http://localhost:3005' })
@@ -150,13 +152,11 @@ describe('check-your-details', () => {
 
       const graphicInstance = mockGraphicConstructor.mock.instances[0]
       expect(mockGraphicsLayerAdd).toHaveBeenCalledWith(graphicInstance)
-      // symbol is reassigned to a thicker solid line after being added to the layer
-      expect(graphicInstance.symbol).toEqual({
-        type: 'simple-line',
-        color: '#d4351c',
-        width: '3px',
-        style: 'solid'
-      })
+      const strokes = mockGraphicConstructor.mock.calls[0][0].symbol.data.symbol.symbolLayers
+      expect(strokes.map(({ width, color }) => ({ width, color }))).toEqual([
+        { width: 2, color: [212, 53, 28, 255] },
+        { width: 4, color: [255, 255, 255, 255] }
+      ])
 
       expect(mockMapConstructor).toHaveBeenCalled()
     })
@@ -239,8 +239,8 @@ describe('check-your-details', () => {
       mapSurface.setAttribute('role', 'application')
       document.body.appendChild(mapSurface)
 
-      const mockWatch = jest.fn()
-      mockMapViewInstance.whenLayerView = jest.fn().mockResolvedValue({ watch: mockWatch })
+      const lyrView = { updating: true }
+      mockMapViewInstance.whenLayerView = jest.fn().mockResolvedValue(lyrView)
 
       await showMap(polygonArray)
       // allow the whenLayerView promise chain to resolve
@@ -248,7 +248,8 @@ describe('check-your-details', () => {
       await Promise.resolve()
 
       expect(mockMapViewInstance.whenLayerView).toHaveBeenCalled()
-      const watchCallback = mockWatch.mock.calls[0][1]
+      const [getter, watchCallback] = mockReactiveWatch.mock.calls[0]
+      expect(getter()).toBe(true)
 
       watchCallback(true)
       expect(mapSurface.hasAttribute('tabindex')).toBe(true)
@@ -256,6 +257,20 @@ describe('check-your-details', () => {
       watchCallback(false)
       expect(mapSurface.hasAttribute('tabindex')).toBe(false)
       expect(mapSurface.hasAttribute('role')).toBe(false)
+    })
+
+    it('should still return the view, without logging, if the layer view cannot be obtained', async () => {
+      const { showMap } = loadModule()
+      const logSpy = jest.spyOn(console, 'log')
+      mockMapViewInstance.whenLayerView = jest.fn().mockRejectedValue(new Error('layer view failed'))
+
+      const view = await showMap(polygonArray)
+      await new Promise((resolve) => setImmediate(resolve))
+
+      expect(view).toBeDefined()
+      expect(mockReactiveWatch).not.toHaveBeenCalled()
+      expect(logSpy).not.toHaveBeenCalled()
+      logSpy.mockRestore()
     })
 
     it('should add a scale bar to the view', async () => {

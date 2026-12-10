@@ -1,16 +1,3 @@
-{% if pauseP1Data.dateWithinPausePeriod %}
-<div id="downloadP1Unavailable" class="govuk-warning-text">
-  <span class="govuk-warning-text__icon flood-risk-changed-icon">!</span>
-  <p class="govuk-warning-text__text">
-    Sorry, the download a flood map service is undergoing updates.
-    {% if pauseP1Data.pauseP1DownloadTo %}
-    You will be able to use the service from {{pauseP1Data.pauseP1DownloadTo}}.
-    {% else %}
-    You will be able to use the service later.
-    {% endif %}
-  </p>
-</div>
-{% else %}
 <details class="govuk-details govuk-!-margin-bottom-1" data-module="govuk-details"
   data-journey-click="Flood-Zone-Results:DETAIL-CLICK:Add-A-Reference">
   <summary class="govuk-details__summary">
@@ -19,11 +6,10 @@
     </span>
   </summary>
   <div class="govuk-details__text">
-    <form class="form" id="product-1-form" method="POST" action="product-1">
+    <form class="form" id="product-1-form" method="POST" action="/product-1">
       <input type="hidden" name="crumb" value="{{ crumb }}">
-      <input name="polygon" type="hidden" value="{{ encodedPolygon }}" />
-      <input name="isRiskAdminArea" type="hidden" value="{{ floodData.isRiskAdminArea }}" />
-      <input name="floodZone" type="hidden" value="{{ floodData.floodZone }}" />
+      <input name="polygon" type="hidden" value="{{ polygon }}" />
+      <input name="isRiskAdminArea" type="hidden" value="{{ 'true' if floodData.isRiskAdminArea else 'false' }}" />
 
       <div class="govuk-form-group">
         <h3 class="govuk-label-wrapper">
@@ -62,13 +48,5 @@
 </details>
 <button href="#" form="product-1-form" id="product-1-button" type="submit" class="govuk-button govuk-button--secondary"
   draggable="false">
-  Download flood map for this location (PDF)
+  View or download a flood map for this location
 </button>
-<div id="downloadP1Failed" class="govuk-warning-text hidden">
-  <span class="govuk-warning-text__icon flood-risk-changed-icon" aria-hidden="true">!</span>
-  <p class="govuk-warning-text__text">
-    Sorry, we were unable to generate the flood map you requested. Try again later. It could take up to 24 hours for
-    this to be resolved.
-  </p>
-</div>
-{% endif %}
