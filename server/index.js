@@ -1,4 +1,5 @@
 const hapi = require('@hapi/hapi')
+const { generateNonce } = require('./common/utils/generate-nonce')
 const { config } = require('./../config')
 const CatboxMemory = require('@hapi/catbox-memory')
 const { OS_ACCOUNT_NUMBER } = require('./constants')
@@ -64,7 +65,7 @@ async function createServer () {
       request.response.source.context.osAccountNumber = OS_ACCOUNT_NUMBER
       request.response.source.context.currentYear = new Date().getFullYear()
 
-      const nonce = Buffer.from(Math.random().toString()).toString('base64').slice(0, 32)
+      const nonce = generateNonce()
       request.response.source.context.cspNonce = nonce
 
       // Whitelist for allowed script and resource sources in the Content-Security-Policy header

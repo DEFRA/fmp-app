@@ -33,7 +33,7 @@ exports[`contact GET Should error if no polygon is present 1`] = `
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
 
@@ -270,8 +270,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -314,7 +314,7 @@ exports[`contact GET Should get contact page if encoded polygon query is present
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -790,8 +790,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -834,7 +834,7 @@ exports[`contact GET Should get contact page if encoded polygon query is present
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -1310,8 +1310,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -1354,7 +1354,7 @@ exports[`contact GET Should get contact page if polygon query is present, with a
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -1830,8 +1830,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -1874,7 +1874,7 @@ exports[`contact GET Should get contact page if polygon query is present, with a
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -2350,8 +2350,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -2394,7 +2394,7 @@ exports[`contact GET Should get contact page with user name and email if cookie 
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -2874,8 +2874,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -2918,7 +2918,7 @@ exports[`contact GET Should get contact page with user name and email if cookie 
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -3398,8 +3398,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -3442,7 +3442,7 @@ exports[`contact POST Should return contact view with error message if blank ema
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -3956,8 +3956,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -4000,7 +4000,7 @@ exports[`contact POST Should return contact view with error message if blank nam
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -4514,8 +4514,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -4558,7 +4558,7 @@ exports[`contact POST Should return contact view with error message if email con
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -5072,8 +5072,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -5116,7 +5116,7 @@ exports[`contact POST Should return contact view with error message if fullname 
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -5630,8 +5630,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -5674,7 +5674,7 @@ exports[`contact POST Should return contact view with error message if invalid e
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -6188,8 +6188,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -6232,7 +6232,7 @@ exports[`contact POST Should return contact view with error message if name cont
     
   </head>
   <body class="govuk-template__body">
-    <script nonce="MC41">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -6746,8 +6746,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="MC41" src="/assets/core.js"></script>
-  <script type="module" nonce="MC41">
+  <script nonce="" src="/assets/core.js"></script>
+  <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>

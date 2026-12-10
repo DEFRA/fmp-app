@@ -1,12 +1,14 @@
 jest.mock('../config/environment')
+jest.mock('../server/common/utils/generate-nonce', () => ({
+  generateNonce: jest.fn(() => 'MTIzNDU2Nzg5MDEyMzQ1Ng==')
+}))
+
 const CONSOLE_ERROR = console.error
 const CONSOLE_LOG = console.log
 const DEV_NULL_LOG = () => {}
 
 beforeEach(async () => {
   jest.resetAllMocks()
-  // Needed so snapshots do not break every test run
-  jest.spyOn(Math, 'random').mockReturnValue(0.5)
 
   if (process.env.NOLOG) {
     console.log = DEV_NULL_LOG
@@ -15,7 +17,6 @@ beforeEach(async () => {
 })
 
 afterEach(async () => {
-  jest.restoreAllMocks()
   console.log = CONSOLE_LOG
   console.error = CONSOLE_ERROR
 })
