@@ -1,120 +1,34 @@
-import Map from '@arcgis/core/Map'
-import MapView from '@arcgis/core/views/MapView'
-import WMTSLayer from '@arcgis/core/layers/WMTSLayer'
-import TileInfo from '@arcgis/core/layers/support/TileInfo'
-import Point from '@arcgis/core/geometry/Point'
-import Extent from '@arcgis/core/geometry/Extent'
+import ArcGisMap from '@arcgis/core/Map'
 import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer'
-import Graphic from '@arcgis/core/Graphic'
-import ScaleBar from '@arcgis/core/widgets/ScaleBar'
-import { polygon, centroid, bbox } from '@turf/turf'
-import { FmpMap } from '@defra/fmp-map'
-
-const spatialReference = 27700
-
-const buffBoundingBox = (bBox) => {
-  const width = bBox[2] - bBox[0]
-  const height = bBox[3] - bBox[1]
-  const widthBuff = width < 300 ? (320 - width) / 2 : 10
-  const heightBuff = height < 240 ? (260 - height) / 2 : 10
-  return [
-    bBox[0] - widthBuff,
-    bBox[1] - heightBuff,
-    bBox[2] + widthBuff,
-    bBox[3] + heightBuff
-  ]
-}
-
-const getCentreAndExtents = (polygonArray) => {
-  const turfPolygon = polygon([polygonArray])
-  const turfCentre = centroid(turfPolygon)
-  const turfBBox = buffBoundingBox(bbox(turfPolygon))
-  const center = new Point({ x: turfCentre.geometry.coordinates[0], y: turfCentre.geometry.coordinates[1], spatialReference })
-  const extent = new Extent({ xmin: turfBBox[0], ymin: turfBBox[1], xmax: turfBBox[2], ymax: turfBBox[3], spatialReference })
-  return { center, extent }
-}
+import { watch } from '@arcgis/core/core/reactiveUtils.js'
+import {
+  createBaseMapLayer,
+  createBoundaryGraphic,
+  createMapView,
+  removeMapAccessibilityAttributes
+} from '../map-helpers.js'
 
 const showMap = async (polygonArray) => {
-  const { fmpProxyUrl } = await FmpMap.getDefraMapConfig()
-
-  const baseMapLayer = new WMTSLayer({
-    url: `${fmpProxyUrl}/os-raster-tiles`,
-    serviceMode: 'KVP',
-    activeLayer: {
-      id: 'Outdoor_27700'
-    }
-  })
-
+  const baseMapLayer = await createBaseMapLayer()
   const graphicsLayer = new GraphicsLayer()
+  graphicsLayer.add(createBoundaryGraphic(polygonArray))
 
-  const myMap = new Map({
+  const myMap = new ArcGisMap({
     layers: [baseMapLayer, graphicsLayer]
   })
 
-  const polygonGraphic = new Graphic({
-    geometry: {
-      type: 'polygon',
-      rings: [polygonArray],
-      symbol: {
-        type: 'simple-line',
-        color: '#d4351c',
-        width: '2px',
-        cap: 'square'
-      },
-      spatialReference
-    }
-  })
-  graphicsLayer.add(polygonGraphic)
-  polygonGraphic.symbol = {
-    type: 'simple-line', // autocasts as new SimpleLineSymbol()
-    color: '#d4351c',
-    width: '3px',
-    style: 'solid'
-  }
+  const view = createMapView(myMap, polygonArray, { actionMap: { mouseWheel: 'none' } })
 
-  const { center, extent } = getCentreAndExtents(polygonArray)
-
-  const view = new MapView({
-    map: myMap,
-    container: 'map',
-    spatialReference,
-    center,
-    extent,
-    ui: { components: [] }, // Removes Zoom Buttons and attribution
-    navigation: {
-      actionMap: { mouseWheel: 'none' },
-      browserTouchPanEnabled: false
-    },
-    constraints: {
-      snapToZoom: false,
-      minZoom: 6,
-      maxZoom: 20,
-      lods: TileInfo.create({ spatialReference: { wkid: spatialReference } }).lods,
-      rotationEnabled: false
-    }
-  })
-  // Disable Zoom in its many forms.
-  view.on('key-down', (event) => event.stopPropagation())
-  view.on('drag', (event) => event.stopPropagation())
-  view.on('drag', ['Shift'], (event) => event.stopPropagation())
-  view.on('drag', ['Shift', 'Control'], (event) => event.stopPropagation())
-  view.on('double-click', (event) => event.stopPropagation())
-  view.on('double-click', ['Control'], (event) => event.stopPropagation())
-
-  // FCRM-5765: DAC accessibility audit: remove tabindex and role from map div
   view.whenLayerView(graphicsLayer).then((lyrView) => {
-    lyrView.watch('updating', (val) => {
+    watch(() => lyrView.updating, (val) => {
       if (!val) {
-        const mapDiv = document.getElementsByClassName('esri-view-surface')[0]
-        mapDiv.removeAttribute('tabindex')
-        mapDiv.removeAttribute('role')
+        removeMapAccessibilityAttributes()
       }
     })
+  }).catch(() => {
+    // Intentionally ignored: the accessibility tweak is best-effort and the map still works without it
   })
 
-  const scaleBar = new ScaleBar({ view, unit: 'metric', style: 'line' })
-  view.ui.add(scaleBar, { position: 'bottom-left' })
-  view.ui.padding.bottom = 2 // creates a small gap (rather than the default 14 px) below the scale bar.
   return view
 }
 
