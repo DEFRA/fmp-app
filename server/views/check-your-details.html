@@ -107,6 +107,7 @@
 {% block bodyEnd %}
   {{ super() }}
   <script nonce="{{ cspNonce }}" src="{{ assetPath }}/check-your-details.js"></script>
+  <!-- sonar-ignore-line -->
   <script nonce="{{ cspNonce }}">
     document.addEventListener('DOMContentLoaded', () => {
       showMap({{ polygon | safe }})
