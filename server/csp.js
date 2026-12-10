@@ -18,4 +18,4 @@ const csp = [
   "form-action 'self'"
 ].join('; ')
 
-module.exports = { csp }
+module.exports = { csp, nonce }

@@ -33,7 +33,7 @@ exports[`Feedback Should return feedback page with no userAgent 1`] = `
     
   </head>
   <body class="govuk-template__body">
-    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -391,8 +391,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="" src="/assets/core.js"></script>
-  <script type="module" nonce="">
+  <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==" src="/assets/core.js"></script>
+  <script type="module" nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -435,7 +435,7 @@ exports[`Feedback Should return feedback page with ref being set as feedback 1`]
     
   </head>
   <body class="govuk-template__body">
-    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -793,8 +793,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="" src="/assets/core.js"></script>
-  <script type="module" nonce="">
+  <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==" src="/assets/core.js"></script>
+  <script type="module" nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -837,7 +837,7 @@ exports[`Feedback Should return feedback page with ref being set without feedbac
     
   </head>
   <body class="govuk-template__body">
-    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -1195,8 +1195,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="" src="/assets/core.js"></script>
-  <script type="module" nonce="">
+  <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==" src="/assets/core.js"></script>
+  <script type="module" nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>
@@ -1239,7 +1239,7 @@ exports[`Feedback Should return feedback page with userAgent being set 1`] = `
     
   </head>
   <body class="govuk-template__body">
-    <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+    <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
     
   
     
@@ -1597,8 +1597,8 @@ data-module="govuk-service-navigation"
 
 
     
-  <script nonce="" src="/assets/core.js"></script>
-  <script type="module" nonce="">
+  <script nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==" src="/assets/core.js"></script>
+  <script type="module" nonce="MTIzNDU2Nzg5MDEyMzQ1Ng==">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
   </script>

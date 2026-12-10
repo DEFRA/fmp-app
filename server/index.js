@@ -1,9 +1,8 @@
 const hapi = require('@hapi/hapi')
-const { generateNonce } = require('./common/utils/generate-nonce')
 const { config } = require('./../config')
 const CatboxMemory = require('@hapi/catbox-memory')
 const { OS_ACCOUNT_NUMBER } = require('./constants')
-const { csp } = require('./csp')
+const { csp, nonce } = require('./csp')
 
 async function createServer () {
   // Create the hapi server
@@ -65,10 +64,7 @@ async function createServer () {
     if (!request.response.isBoom && request.response?.source?.context) {
       request.response.source.context.osAccountNumber = OS_ACCOUNT_NUMBER
       request.response.source.context.currentYear = new Date().getFullYear()
-
-      const nonce = generateNonce()
       request.response.source.context.cspNonce = nonce
-
       request.response.header('Content-Security-Policy', csp)
     }
 
