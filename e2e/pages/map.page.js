@@ -1,4 +1,4 @@
-import { mapButton, mapButtonById, mapButtonLink, mapMenuOption, mapSwitch, menuItemOption, menuRadioOption } from './.utils/map-controls.js'
+import { keyPanel as keyPanelControl, mapButton, mapButtonById, mapButtonLink, mapSwitch, menuGroup, menuItemOption, menuRadioOption, menuSection } from './.utils/map-controls.js'
 import { definePage } from './.utils/page.js'
 
 export const page = definePage({
@@ -7,10 +7,18 @@ export const page = definePage({
 })
 
 // Accordion sections
-export const layersSection = 'Layers'
-export const locationBoundarySection = 'Add location boundary'
-export const annualLikelihoodSection = 'Annual likelihood of flooding'
-export const depthSection = 'Depth in millimetres'
+export const layersSection = menuSection('Layers')
+export const locationBoundarySection = menuSection('Add location boundary')
+export const annualLikelihoodSection = menuSection('Annual likelihood of flooding')
+export const depthSection = menuSection('Depth in millimetres')
+
+// Panel groups
+export const datasetsGroup = menuGroup('Datasets')
+export const climateChangeGroup = menuGroup('Climate change')
+export const mapFeaturesGroup = menuGroup('Map features')
+
+// Dialogs
+export const keyPanel = keyPanelControl()
 
 // Location boundary controls
 export const addPolygonOption = menuItemOption('Add polygon')
@@ -62,12 +70,6 @@ export const zoomOutButton = mapButton('Zoom out')
 // Anchor has role="button" overriding its native link role
 export const helpLink = mapButtonLink('Help')
 export const searchButton = mapButton('Search')
-export const stylesButton = mapButton('Choose map style')
-
-// Map style options
-export const outdoorMapStyleOption = mapMenuOption('Outdoor')
-export const darkMapStyleOption = mapMenuOption('Dark')
-export const blackAndWhiteMapStyleOption = mapMenuOption('Black and white')
 
 // Grouped arrays
 export const datasetOptions = [floodZones2And3Option, surfaceWaterOption, noneOption]
@@ -75,7 +77,6 @@ export const annualLikelihoodOptions = [oneIn30Option, oneIn100Option, oneIn1000
 export const climateOptions = [presentDayOption, year2070To2125Option]
 export const climateOptionsSW = [presentDayOption, year2061To2125Option]
 export const mapFeatureSwitches = [waterStorageSwitch, floodDefenceSwitch, mainRiversSwitch]
-export const mapStyleOptions = [outdoorMapStyleOption, darkMapStyleOption, blackAndWhiteMapStyleOption]
 export const surfaceWaterDepthOptions = [
   allDepthsOption,
   fullExtentOfFloodingOption,
