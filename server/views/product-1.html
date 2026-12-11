@@ -205,14 +205,6 @@
     </div>
   </div>
   <script src="{{ assetPath }}/product-1-client.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('print-button').addEventListener('click', () => window.print())
-      document.getElementById('download-pdf-button').addEventListener('click', () => window.getPdf())
-      const { polygon } = document.getElementById('map--result').dataset
-      window.showMapAsImage(JSON.parse(polygon))
-    })
-  </script>
 </body>
 
 </html>

@@ -100,6 +100,59 @@ describe('check-your-details', () => {
     })
   })
 
+  describe('showMap on DOMContentLoaded', () => {
+    const polygonArray = [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]
+    let addEventListenerSpy
+
+    // Captures the handler so listeners registered by earlier module reloads don't also fire
+    const loadAndGetDomReadyHandler = (inputHtml) => {
+      addEventListenerSpy = jest.spyOn(document, 'addEventListener')
+      loadModule()
+      document.body.insertAdjacentHTML('beforeend', inputHtml)
+      return addEventListenerSpy.mock.calls.find(([name]) => name === 'DOMContentLoaded')[1]
+    }
+
+    afterEach(() => {
+      addEventListenerSpy.mockRestore()
+    })
+
+    it('should show the map using the polygon in the hidden input', async () => {
+      const handler = loadAndGetDomReadyHandler(`<input type="hidden" name="polygon" value="${JSON.stringify(polygonArray)}">`)
+      mockMapConstructor.mockClear()
+
+      handler()
+      await new Promise(process.nextTick)
+
+      expect(mockMapConstructor).toHaveBeenCalledTimes(1)
+      expect(mockGraphicConstructor).toHaveBeenCalledWith(expect.objectContaining({
+        geometry: expect.objectContaining({ rings: [polygonArray] })
+      }))
+    })
+
+    it('should not show the map when there is no polygon', async () => {
+      const handler = loadAndGetDomReadyHandler('<input type="hidden" name="polygon" value="">')
+      mockMapConstructor.mockClear()
+
+      handler()
+      await new Promise(process.nextTick)
+
+      expect(mockMapConstructor).not.toHaveBeenCalled()
+    })
+
+    it('should log an error when the map fails to show', async () => {
+      const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {})
+      const handler = loadAndGetDomReadyHandler(`<input type="hidden" name="polygon" value="${JSON.stringify(polygonArray)}">`)
+      const error = new Error('map failed')
+      mockMapConstructor.mockImplementationOnce(() => { throw error })
+
+      handler()
+      await new Promise(process.nextTick)
+
+      expect(consoleError).toHaveBeenCalledWith('Failed to show map', error)
+      consoleError.mockRestore()
+    })
+  })
+
   describe('product 4 submit button', () => {
     it('should disable the button when the form is submitted', () => {
       loadModule()
