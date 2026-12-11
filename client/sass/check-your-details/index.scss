@@ -138,8 +138,12 @@
         .value {
           display: flex;
           flex-direction: row;
+          align-items: center;
+          margin: 4px;
           .img {
             width: 10mm;
+            display: flex;
+            align-items: center;
           }
         }
       }
