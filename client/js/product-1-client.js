@@ -60,12 +60,12 @@ const getPdf = async () => {
   formData.append('files[]', new File([html], 'index.html', { type: 'text/html' }))
   formData.append('files[]', new File([applicationCss], 'application.css', { type: 'text/css' }))
   formData.append('files[]', new File([checkYourDetailsCss], 'check-your-details.css', { type: 'text/css' }))
-  const gotenburgUrl = '/proxy/gotenburg'
-  await doAxiosPost(gotenburgUrl, formData)
+  const gotenbergUrl = '/proxy/gotenberg'
+  await doAxiosPost(gotenbergUrl, formData)
 }
 
-const doAxiosPost = async (gotenburgUrl, formData) => {
-  await axios.post(gotenburgUrl, formData, { responseType: 'blob' })
+const doAxiosPost = async (gotenbergUrl, formData) => {
+  await axios.post(gotenbergUrl, formData, { responseType: 'blob' })
     .then((response) => {
       const url = window.URL.createObjectURL(new Blob([response.data]))
       const link = document.createElement('a')
@@ -88,7 +88,7 @@ const getHtmlForConversion = () => {
     if (element.getAttribute('href')?.match('node_modules')) {
       return true
     }
-    // Gotenburg requires all files to be at root level, so remove /assets/ from the paths
+    // Gotenberg requires all files to be at root level, so remove /assets/ from the paths
     element.setAttribute('href', element.getAttribute('href').replace('/assets/', ''))
     return false
   }).forEach((element) => element.remove())
@@ -102,9 +102,14 @@ const getCss = async (cssFilename) => {
   return contents
 }
 
-// Add these as globals so they can be called from the html page, which will inject the polygon.
-// This approach avoids the need to import this as a module, which limits browser compatibility.
-window.getPdf = getPdf
-window.showMapAsImage = showMapAsImage
+const initialisePage = () => {
+  document.getElementById('print-button').addEventListener('click', () => window.print())
+  document.getElementById('download-pdf-button').addEventListener('click', () => getPdf())
+  const { polygon } = document.getElementById('map--result').dataset
+  return showMapAsImage(JSON.parse(polygon))
+}
+
+document.addEventListener('DOMContentLoaded', initialisePage)
+
 // Also export the methods, so they can be used for unit testing
-export { showMapAsImage, getPdf }
+export { showMapAsImage, getPdf, initialisePage }
