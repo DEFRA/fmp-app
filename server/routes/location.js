@@ -14,8 +14,16 @@ const handlers = {
     // If any validation failed then return the location view with the captured validation error
     if (errorSummary.length > 0) {
       // Get the analytics object
+      const formData = {
+        findby: request.payload.findby,
+        placeOrPostcode: request.payload.placeOrPostcode,
+        nationalGridReference: request.payload.nationalGridReference,
+        easting: request.payload.easting,
+        northing: request.payload.northing
+      }
+
       return h.view(constants.views.LOCATION, {
-        ...request.payload,
+        ...formData,
         errorSummary,
         analyticsPageEvent: analyticsPageEvent(request.payload)
       })
