@@ -11,7 +11,7 @@ jest.mock('@arcgis/core/assets.js', () => ({}))
 jest.mock('axios', () => ({ post: jest.fn() }))
 
 const axios = require('axios')
-const { showMapAsImage, getPdf } = require('./product-1-client.js')
+const { showMapAsImage, getPdf, initialisePage } = require('./product-1-client.js')
 
 const flushPromises = () => new Promise((resolve) => setImmediate(resolve))
 
@@ -108,6 +108,24 @@ describe('product-1-client', () => {
     })
   })
 
+  describe('initialisePage', () => {
+    it('should wire up the print and pdf buttons and render the map from the polygon data attribute', async () => {
+      document.body.innerHTML = `
+        <button id="print-button"></button>
+        <button id="download-pdf-button"></button>
+        <div id="map--result" data-polygon="[[0,0],[10,0],[10,10],[0,0]]"></div>`
+      mockShowMap.mockResolvedValue({ map: { layers: { add: jest.fn() }, allLayers: { items: [{}, {}] }, reorder: jest.fn(), destroy: jest.fn() } })
+      mockConvertToImage.mockResolvedValue()
+      window.print = jest.fn()
+
+      await initialisePage()
+      document.getElementById('print-button').click()
+
+      expect(mockShowMap).toHaveBeenCalledWith([[0, 0], [10, 0], [10, 10], [0, 0]])
+      expect(window.print).toHaveBeenCalled()
+    })
+  })
+
   describe('getPdf', () => {
     let appendSpy
     let clickSpy
@@ -137,7 +155,7 @@ describe('product-1-client', () => {
       expect(globalThis.fetch).toHaveBeenCalledWith('/assets/check-your-details.css', { method: 'GET', cache: 'force-cache' })
       expect(getAppendedFiles().map((file) => file.name)).toEqual(['index.html', 'application.css', 'check-your-details.css'])
       expect(await readFile(getAppendedFiles()[1])).toBe('css from /assets/application.css')
-      expect(axios.post).toHaveBeenCalledWith('/proxy/gotenburg', expect.any(window.FormData), { responseType: 'blob' })
+      expect(axios.post).toHaveBeenCalledWith('/proxy/gotenberg', expect.any(window.FormData), { responseType: 'blob' })
     })
 
     it('should strip scripts and non-local stylesheets, and flatten stylesheet paths for gotenberg', async () => {

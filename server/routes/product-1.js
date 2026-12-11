@@ -2,6 +2,7 @@ const Boom = require('@hapi/boom')
 const Joi = require('joi')
 const { formatUKDateTimeToMinute } = require('@defra/fmp-utilities/dates')
 const { getFloodZones } = require('../services/agol/getFloodZones')
+const { isRiskAdminArea } = require('../services/riskAdmin/isRiskAdminArea')
 const {
   getCentreOfPolygon,
   checkParamsForPolygon,
@@ -14,38 +15,65 @@ const SCALE_10000 = 10000
 const SCALE_25000 = 25000
 const SCALE_50000 = 50000
 
-const validatePolygon = (polygon) => {
+// Accepts { polygon } or { encodedPolygon }, validates the coordinates and maps any failure to a 400
+const getValidatedPolygon = (params) => {
   try {
-    checkParamsForPolygon({ polygon })
+    const { polygon } = checkParamsForPolygon(params)
+    // Validate again so a decoded encodedPolygon is checked too
+    const { encodedPolygon } = checkParamsForPolygon({ polygon })
     // Re-serialise so only validated coordinates are rendered into the page
-    return JSON.stringify(polygonToArray(polygon))
+    return { polygon: JSON.stringify(polygonToArray(polygon)), encodedPolygon }
   } catch (err) {
     throw Boom.badRequest(err.message)
   }
 }
 
+const referenceSchema = Joi.string().allow('').max(MAX_REFERENCE_WIDTH).trim()
+const scaleSchema = Joi.number().valid(SCALE_2500, SCALE_10000, SCALE_25000, SCALE_50000).default(SCALE_2500)
+
 module.exports = [{
   method: 'POST',
   path: '/product-1',
   options: {
-    description: 'Get Product 1 page',
-    handler: async (request, h) => {
-      const { scale, reference } = request.payload
-      const polygon = validatePolygon(request.payload.polygon)
-      const isRiskAdminArea = request.payload.isRiskAdminArea === 'true'
-      const { floodZone, floodZoneLevel: riskLikelihood } = await getFloodZones({ geometryType: 'esriGeometryPolygon', polygon })
-      const coordinates = getCentreOfPolygon(polygon)
-      const location = `${Math.round(coordinates.x)}/${Math.round(coordinates.y)}`
-      const createdDate = formatUKDateTimeToMinute(Date.now())
-      return h.view('product-1', { polygon, scale, reference, isRiskAdminArea, floodZone, createdDate, location, riskLikelihood })
+    description: 'Redirect a Product 1 form submission to the Product 1 GET page',
+    handler: (request, h) => {
+      const { scale, reference, polygon } = request.payload
+      const { encodedPolygon } = getValidatedPolygon({ polygon })
+      const query = new URLSearchParams({ reference: reference ?? '', scale, encodedPolygon })
+      return h.redirect(`/product-1?${query}`)
     },
     validate: {
       payload: Joi.object().keys({
-        reference: Joi.string().allow('').max(MAX_REFERENCE_WIDTH).trim(),
-        scale: Joi.number().valid(SCALE_2500, SCALE_10000, SCALE_25000, SCALE_50000).default(SCALE_2500),
-        polygon: Joi.string().required(),
-        isRiskAdminArea: Joi.string().valid('true', 'false').default('false')
+        reference: referenceSchema,
+        scale: scaleSchema,
+        polygon: Joi.string().required()
       })
+    }
+  }
+}, {
+  method: 'GET',
+  path: '/product-1',
+  options: {
+    description: 'Get Product 1 page',
+    handler: async (request, h) => {
+      const { scale, reference } = request.query
+      const { polygon } = getValidatedPolygon(request.query)
+      const [{ isRiskAdminArea: isRiskAdmin }, { floodZone, floodZoneLevel: riskLikelihood }] = await Promise.all([
+        isRiskAdminArea(polygon),
+        getFloodZones({ geometryType: 'esriGeometryPolygon', polygon })
+      ])
+      const coordinates = getCentreOfPolygon(polygon)
+      const location = `${Math.round(coordinates.x)}/${Math.round(coordinates.y)}`
+      const createdDate = formatUKDateTimeToMinute(Date.now())
+      return h.view('product-1', { polygon, scale, reference, isRiskAdminArea: isRiskAdmin, floodZone, createdDate, location, riskLikelihood })
+    },
+    validate: {
+      query: Joi.object().keys({
+        reference: referenceSchema,
+        scale: scaleSchema,
+        polygon: Joi.string(),
+        encodedPolygon: Joi.string()
+      }).or('polygon', 'encodedPolygon')
     }
   }
 }]
