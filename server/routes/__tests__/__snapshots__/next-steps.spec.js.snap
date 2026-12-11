@@ -352,7 +352,6 @@ data-module="govuk-service-navigation"
     <form class="form" id="product-1-form" method="POST" action="/product-1">
       <input type="hidden" name="crumb" value="">
       <input name="polygon" type="hidden" value="[[309323,301323],[309323,301324],[309324,301324],[309324,301323],[309323,301323]]" />
-      <input name="isRiskAdminArea" type="hidden" value="false" />
 
       <div class="govuk-form-group">
         <h3 class="govuk-label-wrapper">
@@ -906,7 +905,6 @@ data-module="govuk-service-navigation"
     <form class="form" id="product-1-form" method="POST" action="/product-1">
       <input type="hidden" name="crumb" value="">
       <input name="polygon" type="hidden" value="[[309323,301323],[309323,301324],[309324,301324],[309324,301323],[309323,301323]]" />
-      <input name="isRiskAdminArea" type="hidden" value="false" />
 
       <div class="govuk-form-group">
         <h3 class="govuk-label-wrapper">
