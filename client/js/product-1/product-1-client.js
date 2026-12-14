@@ -78,9 +78,9 @@ const addFeatureLayerToMap = (view, url, id, renderer) => {
   return view
 }
 
-const showMapAsImage = async (polygonArray) => {
+const showMapAsImage = async (polygonArray, mapWidthInMetres) => {
   try {
-    const view = await showMap(polygonArray)
+    const view = await showMap(polygonArray, mapWidthInMetres)
     addVectorTileLayerToMap(view, '/proxy/esri-tiles/flood-zones', 'flood-zones')
     addFeatureLayerToMap(view, '/proxy/esri-service/main-rivers/FeatureServer', 'main-rivers', mainRiversRenderer)
     addFeatureLayerToMap(view, '/proxy/esri-service/flood-storage/FeatureServer', 'flood-storage', floodStorageRenderer)
@@ -150,8 +150,8 @@ const getCss = async (cssFilename) => {
 const initialisePage = () => {
   document.getElementById('print-button').addEventListener('click', () => window.print())
   document.getElementById('download-pdf-button').addEventListener('click', () => getPdf())
-  const { polygon } = document.getElementById('map--result').dataset
-  return showMapAsImage(JSON.parse(polygon))
+  const { polygon, mapWidth } = document.getElementById('map--result').dataset
+  return showMapAsImage(JSON.parse(polygon), Number(mapWidth))
 }
 
 document.addEventListener('DOMContentLoaded', initialisePage)

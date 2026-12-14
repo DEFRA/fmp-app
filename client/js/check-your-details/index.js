@@ -17,7 +17,7 @@ const showMap = async (polygonArray) => {
     layers: [baseMapLayer, graphicsLayer]
   })
 
-  const view = createMapView(myMap, polygonArray, { actionMap: { mouseWheel: 'none' } })
+  const view = createMapView(myMap, polygonArray)
 
   view.whenLayerView(graphicsLayer).then((lyrView) => {
     watch(() => lyrView.updating, (val) => {

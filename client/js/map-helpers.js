@@ -32,6 +32,21 @@ const getCentreAndExtents = (polygonArray) => {
   return { center, extent }
 }
 
+// The product-1 map container is 912 x 768px, so the extent keeps that aspect ratio to show exactly the requested width
+const PRODUCT_1_MAP_ASPECT_RATIO = 768 / 912 // NOSONAR
+
+const getFixedWidthExtent = (center, widthInMetres) => {
+  const halfWidth = widthInMetres / 2
+  const halfHeight = halfWidth * PRODUCT_1_MAP_ASPECT_RATIO
+  return new Extent({
+    xmin: center.x - halfWidth,
+    ymin: center.y - halfHeight,
+    xmax: center.x + halfWidth,
+    ymax: center.y + halfHeight,
+    spatialReference
+  })
+}
+
 // Builds a line symbol from stacked strokes. CIM draws the first stroke on top.
 export const createStackedLineSymbol = (strokes) => ({
   type: 'cim',
@@ -84,8 +99,9 @@ export const removeMapAccessibilityAttributes = () => {
   mapDiv.removeAttribute('role')
 }
 
-export const createMapView = (map, polygonArray, navigation = {}) => {
-  const { center, extent } = getCentreAndExtents(polygonArray)
+export const createMapView = (map, polygonArray, mapWidthInMetres) => {
+  const { center, extent: defaultExtent } = getCentreAndExtents(polygonArray)
+  const extent = mapWidthInMetres ? getFixedWidthExtent(center, mapWidthInMetres) : defaultExtent
 
   const view = new MapView({
     map,
@@ -95,7 +111,7 @@ export const createMapView = (map, polygonArray, navigation = {}) => {
     extent,
     ui: { components: [] }, // Removes Zoom Buttons and attribution
     navigation: {
-      ...navigation,
+      actionMap: { mouseWheel: 'none' },
       browserTouchPanEnabled: false
     },
     constraints: {
