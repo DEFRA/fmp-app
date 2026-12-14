@@ -1,7 +1,7 @@
-import { showMap, convertToImage } from './static-map.js'
+import { showMap, convertToImage } from '../static-map.js'
 import VectorTileLayer from '@arcgis/core/layers/VectorTileLayer.js'
 import FeatureLayer from '@arcgis/core/layers/FeatureLayer.js'
-import { createStackedLineSymbol } from './map-helpers.js'
+import { createStackedLineSymbol } from '../map-helpers.js'
 import axios from 'axios'
 import '@arcgis/core/assets.js'
 
@@ -16,19 +16,62 @@ const addVectorTileLayerToMap = (view, url, id) => {
   return view
 }
 
-const addFeatureLayerToMap = (view, url, id) => {
+const mainRiversRenderer = {
+  type: 'simple',
+  symbol: createStackedLineSymbol([
+    { width: 3, color: [18, 57, 61, 255], capStyle: 'Butt', joinStyle: 'Round' }, // NOSONAR
+    { width: 5, color: [255, 255, 255, 255], capStyle: 'Butt', joinStyle: 'Round' } // NOSONAR
+  ])
+}
+
+const HATCH_SEPARATION = 8
+const HATCH_ROTATIONS = [45, 135]
+
+const createHatchFill = (rotation, width, color) => ({
+  type: 'CIMHatchFill',
+  enable: true,
+  rotation,
+  separation: HATCH_SEPARATION,
+  lineSymbol: {
+    type: 'CIMLineSymbol',
+    symbolLayers: [{ type: 'CIMSolidStroke', enable: true, width, color, capStyle: 'Butt' }]
+  }
+})
+
+// CIM draws the first layer on top, so both hatch directions are drawn over both white halos
+const floodStorageRenderer = {
+  type: 'simple',
+  symbol: {
+    type: 'cim',
+    data: {
+      type: 'CIMSymbolReference',
+      symbol: {
+        type: 'CIMPolygonSymbol',
+        symbolLayers: [
+          { type: 'CIMSolidStroke', enable: true, width: 1, color: [18, 57, 61, 255] }, // NOSONAR
+          ...HATCH_ROTATIONS.map((rotation) => createHatchFill(rotation, 1, [18, 57, 61, 255])), // NOSONAR
+          ...HATCH_ROTATIONS.map((rotation) => createHatchFill(rotation, 2, [255, 255, 255, 255])) // NOSONAR
+        ]
+      }
+    }
+  }
+}
+
+const floodDefencesRenderer = {
+  type: 'simple',
+  symbol: {
+    type: 'simple-line',
+    width: '3px',
+    color: '#f47738'
+  }
+}
+
+const addFeatureLayerToMap = (view, url, id, renderer) => {
   const featureLayer = new FeatureLayer({
     id,
     url,
     opacity: 0.75,
-    renderer: {
-      type: 'simple',
-      symbol: createStackedLineSymbol([
-        { width: 3, color: [18, 57, 61, 255], capStyle: 'Butt', joinStyle: 'Round' }, // NOSONAR
-        { width: 5, color: [255, 255, 255, 255], capStyle: 'Butt', joinStyle: 'Round' } // NOSONAR
-      ])
-    },
-
+    renderer,
     visible: true
   })
   view.map.layers.add(featureLayer)
@@ -39,7 +82,9 @@ const showMapAsImage = async (polygonArray) => {
   try {
     const view = await showMap(polygonArray)
     addVectorTileLayerToMap(view, '/proxy/esri-tiles/flood-zones', 'flood-zones')
-    addFeatureLayerToMap(view, '/proxy/esri-service/main-rivers/FeatureServer', 'main-rivers')
+    addFeatureLayerToMap(view, '/proxy/esri-service/main-rivers/FeatureServer', 'main-rivers', mainRiversRenderer)
+    addFeatureLayerToMap(view, '/proxy/esri-service/flood-storage/FeatureServer', 'flood-storage', floodStorageRenderer)
+    addFeatureLayerToMap(view, '/proxy/esri-service/flood-defences/FeatureServer', 'flood-defences', floodDefencesRenderer)
     // Move the polygon to the top
     view.map.reorder(view.map.allLayers.items[1], view.map.allLayers.items.length - 1)
     await convertToImage(view)
