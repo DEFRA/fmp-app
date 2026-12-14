@@ -7,7 +7,7 @@ const {
 const constants = require('../../constants')
 const { encode } = require('@mapbox/polyline')
 jest.mock('../../services/pso-contact-by-polygon.js')
-
+const { getPsoContactsByPolygon } = require('../../services/pso-contact-by-polygon')
 const polygon = '[[300111,300111],[300111,300112],[300112,300112],[300112,300111],[300111,300111]]'
 const encodedPolygon = encode([[300111, 300111], [300111, 300112], [300112, 300112], [300112, 300111], [300111, 300111]])
 const overLimitPolygon = '[[300000,300000],[300000,302000],[302000,302000],[302000,300000],[300000,300000]]'
@@ -17,6 +17,14 @@ const queryParams = [
   ['encoded polygon', `encodedPolygon=${encodedPolygon}`]
 ]
 const url = constants.routes.CONTACT
+
+getPsoContactsByPolygon.mockResolvedValue({
+  isEngland: true,
+  EmailAddress: 'emdenquiries@environment-agency.gov.uk',
+  AreaName: 'East Midlands',
+  useAutomatedService: true,
+  LocalAuthorities: 'Derbyshire Dales'
+})
 
 const p4CustomerCookie = {
   fullName: 'John Smith',
