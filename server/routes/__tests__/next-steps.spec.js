@@ -5,6 +5,9 @@ const { getProductOnePause } = require('../../services/getProductOnePause')
 const { config } = require('../../../config')
 jest.mock('../../services/agol/getContacts')
 jest.mock('../../services/getProductOnePause')
+jest.mock('../../services/is-location-in-england')
+const { isInEngland } = require('../../services/is-location-in-england')
+const constants = require('../../constants')
 
 const url = '/next-steps'
 
@@ -16,6 +19,21 @@ const assertOrderFloodRiskDataButton = (expected = true) => {
 
 describe('next-steps on internal', () => {
   beforeAll(() => { config.appType = 'internal' })
+  beforeEach(() => {
+    isInEngland.mockResolvedValue(true)
+  })
+
+  afterEach(() => {
+    jest.clearAllMocks()
+  })
+
+  it('redirects to england-only when polygon is not in England', async () => {
+    isInEngland.mockResolvedValueOnce(false)
+
+    const response = await submitGetRequest({ url: `${url}?polygon=${mockPolygons.optedOut.fz3_only}` }, null, 302)
+    expect(response.headers.location).toEqual(constants.routes.ENGLAND_ONLY)
+  })
+
   it('should show the "Order flood risk data" for opted out areas on internal', async () => {
     getProductOnePause.mockReturnValueOnce({ dateWithinPausePeriod: null, pauseP1DownloadTo: null })
     const response = await submitGetRequest({ url: `${url}?polygon=${mockPolygons.optedOut.fz3_only}` })
@@ -36,6 +54,13 @@ describe('next-steps on internal', () => {
 describe('next-steps on public', () => {
   beforeAll(() => { config.appType = 'public' })
   afterAll(() => { config.appType = 'internal' })
+  beforeEach(() => {
+    isInEngland.mockResolvedValue(true)
+  })
+
+  afterEach(() => {
+    jest.clearAllMocks()
+  })
   it('should show the "Order flood risk data" for opted out areas on internal', async () => {
     getProductOnePause.mockReturnValueOnce({ dateWithinPausePeriod: false, pauseP1DownloadTo: null })
     const response = await submitGetRequest({ url: `${url}?polygon=${mockPolygons.optedOut.fz3_only}` })
