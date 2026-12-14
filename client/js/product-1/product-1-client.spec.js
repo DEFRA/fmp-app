@@ -1,14 +1,19 @@
 const mockShowMap = jest.fn()
 const mockConvertToImage = jest.fn()
-jest.mock('./static-map.js', () => ({ showMap: mockShowMap, convertToImage: mockConvertToImage }))
+jest.mock('../static-map.js', () => ({ showMap: mockShowMap, convertToImage: mockConvertToImage }))
 const mockVectorTileLayer = jest.fn()
 jest.mock('@arcgis/core/layers/VectorTileLayer.js', () => ({ __esModule: true, default: mockVectorTileLayer }))
 const mockFeatureLayer = jest.fn()
 jest.mock('@arcgis/core/layers/FeatureLayer.js', () => ({ __esModule: true, default: mockFeatureLayer }))
 const mockCreateStackedLineSymbol = jest.fn()
-jest.mock('./map-helpers.js', () => ({ createStackedLineSymbol: mockCreateStackedLineSymbol }))
+jest.mock('../map-helpers.js', () => ({ createStackedLineSymbol: mockCreateStackedLineSymbol }))
 jest.mock('@arcgis/core/assets.js', () => ({}))
 jest.mock('axios', () => ({ post: jest.fn() }))
+const mockCreateStackedLineSymbolCalls = []
+mockCreateStackedLineSymbol.mockImplementation((layers) => {
+  mockCreateStackedLineSymbolCalls.push(layers)
+  return 'stacked-line-symbol'
+})
 
 const axios = require('axios')
 const { showMapAsImage, getPdf, initialisePage } = require('./product-1-client.js')
@@ -49,10 +54,9 @@ describe('product-1-client', () => {
       mockConvertToImage.mockImplementation(async (v) => v)
       mockVectorTileLayer.mockImplementation(function (args) { Object.assign(this, args) })
       mockFeatureLayer.mockImplementation(function (args) { Object.assign(this, args) })
-      mockCreateStackedLineSymbol.mockReturnValue('stacked-line-symbol')
     })
 
-    it('should add the flood zones and main rivers layers to the map', async () => {
+    it('should add the flood zones, main rivers, flood storage and flood defences layers to the map', async () => {
       await showMapAsImage(polygonArray)
 
       expect(mockShowMap).toHaveBeenCalledWith(polygonArray)
@@ -64,17 +68,49 @@ describe('product-1-client', () => {
         url: '/proxy/esri-service/main-rivers/FeatureServer',
         renderer: { type: 'simple', symbol: 'stacked-line-symbol' }
       }))
+      expect(mockFeatureLayer).toHaveBeenCalledWith(expect.objectContaining({
+        id: 'flood-storage',
+        url: '/proxy/esri-service/flood-storage/FeatureServer',
+        renderer: expect.objectContaining({ type: 'simple' })
+      }))
+      expect(mockFeatureLayer).toHaveBeenCalledWith(expect.objectContaining({
+        id: 'flood-defences',
+        url: '/proxy/esri-service/flood-defences/FeatureServer',
+        renderer: {
+          type: 'simple',
+          symbol: { type: 'simple-line', width: '3px', color: '#f47738' }
+        }
+      }))
       expect(view.map.layers.add).toHaveBeenCalledWith(mockVectorTileLayer.mock.instances[0])
       expect(view.map.layers.add).toHaveBeenCalledWith(mockFeatureLayer.mock.instances[0])
+      expect(view.map.layers.add).toHaveBeenCalledWith(mockFeatureLayer.mock.instances[1])
+      expect(view.map.layers.add).toHaveBeenCalledWith(mockFeatureLayer.mock.instances[2])
     })
 
     it('should draw main rivers as a dark line over a wider white line', async () => {
       await showMapAsImage(polygonArray)
 
-      expect(mockCreateStackedLineSymbol).toHaveBeenCalledWith([
+      expect(mockCreateStackedLineSymbolCalls).toContainEqual([
         { width: 3, color: [18, 57, 61, 255], capStyle: 'Butt', joinStyle: 'Round' },
         { width: 5, color: [255, 255, 255, 255], capStyle: 'Butt', joinStyle: 'Round' }
       ])
+    })
+
+    it('should draw flood storage as crossed hatching with white halos', async () => {
+      await showMapAsImage(polygonArray)
+
+      const floodStorageCall = mockFeatureLayer.mock.calls.find(([args]) => args.id === 'flood-storage')
+      const symbolLayers = floodStorageCall[0].renderer.symbol.data.symbol.symbolLayers
+
+      expect(symbolLayers).toHaveLength(5)
+      expect(symbolLayers[0]).toEqual({
+        type: 'CIMSolidStroke',
+        enable: true,
+        width: 1,
+        color: [18, 57, 61, 255]
+      })
+      expect(symbolLayers.slice(1).map(({ rotation }) => rotation)).toEqual([45, 135, 45, 135])
+      expect(symbolLayers.slice(1).map((layer) => layer.lineSymbol.symbolLayers[0].width)).toEqual([1, 1, 2, 2])
     })
 
     it('should move the boundary to the top, convert the map to an image, then destroy the map', async () => {
@@ -123,6 +159,25 @@ describe('product-1-client', () => {
 
       expect(mockShowMap).toHaveBeenCalledWith([[0, 0], [10, 0], [10, 10], [0, 0]])
       expect(window.print).toHaveBeenCalled()
+    })
+
+    it('should download the pdf when the pdf button is clicked', async () => {
+      document.body.innerHTML = `
+        <button id="print-button"></button>
+        <button id="download-pdf-button"></button>
+        <div id="map--result" data-polygon="[[0,0],[10,0],[10,10],[0,0]]"></div>`
+      mockShowMap.mockResolvedValue({ map: { layers: { add: jest.fn() }, allLayers: { items: [{}, {}] }, reorder: jest.fn(), destroy: jest.fn() } })
+      mockConvertToImage.mockResolvedValue()
+      globalThis.fetch = jest.fn(() => Promise.resolve({ text: () => Promise.resolve('css') }))
+      axios.post.mockResolvedValue({ data: 'pdf-bytes' })
+      window.URL.createObjectURL = jest.fn(() => 'blob:pdf-url')
+      jest.spyOn(window.HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+
+      await initialisePage()
+      document.getElementById('download-pdf-button').click()
+      await flushPromises()
+
+      expect(axios.post).toHaveBeenCalledWith('/proxy/gotenberg', expect.any(window.FormData), { responseType: 'blob' })
     })
   })
 

@@ -32,7 +32,7 @@ export default {
       path.join(__dirname, 'client/js/core.js')
     ],
     'product-1-client': [
-      path.join(__dirname, 'client/js/product-1-client.js')
+      path.join(__dirname, 'client/js/product-1/product-1-client.js')
     ],
     'upload-shape-file': [
       path.join(__dirname, 'client/js/upload-file/upload-file-client.js')
