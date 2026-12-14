@@ -6,6 +6,7 @@ const {
 } = require('../../__test-helpers__/server')
 const constants = require('../../constants')
 const { encode } = require('@mapbox/polyline')
+jest.mock('../../services/pso-contact-by-polygon.js')
 
 const polygon = '[[300111,300111],[300111,300112],[300112,300112],[300112,300111],[300111,300111]]'
 const encodedPolygon = encode([[300111, 300111], [300111, 300112], [300112, 300112], [300112, 300111], [300111, 300111]])
@@ -22,7 +23,18 @@ const p4CustomerCookie = {
   recipientemail: 'john.smith@test.com'
 }
 
+jest.mock('../../services/is-location-in-england')
+const { isInEngland } = require('../../services/is-location-in-england')
+
 describe('contact', () => {
+  beforeEach(() => {
+    isInEngland.mockResolvedValue(true)
+  })
+
+  afterEach(() => {
+    jest.clearAllMocks()
+  })
+
   describe('GET', () => {
     queryParams.forEach((queryParam) => {
       it(`Should get contact page if ${queryParam[0]} query is present, with a backlink to results`, async () => {
@@ -86,6 +98,13 @@ describe('contact', () => {
       // The page should render without fullName/recipientemail from the cookie
       expect(response.result).not.toContain('John Smith')
       expect(response.result).not.toContain('injected')
+    })
+
+    it('redirects to england-only when polygon is not in England on GET', async () => {
+      isInEngland.mockResolvedValueOnce(false)
+
+      const response = await submitGetRequest({ url: `${url}?polygon=${polygon}` }, null, 302)
+      expect(response.headers.location).toEqual(constants.routes.ENGLAND_ONLY)
     })
   })
 
@@ -189,6 +208,21 @@ describe('contact', () => {
       })
 
       expect(response.headers.location).toEqual(`/results?encodedPolygon=${overLimitEncodedPolygon}`)
+    })
+
+    it('redirects to england-only when polygon is not in England on POST', async () => {
+      isInEngland.mockResolvedValueOnce(false)
+
+      const response = await submitPostRequest({
+        url,
+        payload: {
+          recipientemail: 'test@test.com',
+          fullName: 'John Smith',
+          polygon
+        }
+      }, 302)
+
+      expect(response.headers.location).toContain(constants.routes.ENGLAND_ONLY)
     })
   })
 })

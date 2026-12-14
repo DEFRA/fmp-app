@@ -6,6 +6,7 @@ const addressService = require('../services/address')
 const constants = require('../constants')
 const { validateContactData } = require('./validateContactData')
 const { isOverMaxArea } = require('../services/is-over-max-area')
+const { isInEngland } = require('../services/is-location-in-england')
 
 const getFunctionAppResponse = async (data) => {
   const payload = JSON.parse(data)
@@ -32,8 +33,12 @@ module.exports = [
       handler: async (request, h) => {
         const { fullName = '', recipientemail = '' } = request.query
         const { polygon, encodedPolygon } = checkParamsForPolygon(request.query)
+        const contactData = await request.server.methods.getPsoContactsByPolygon(polygon)
         if (isOverMaxArea(polygon)) {
           return h.redirect(`${constants.routes.RESULTS}?encodedPolygon=${encodedPolygon}`)
+        }
+        if (!await isInEngland(contactData, polygon)) {
+          return h.redirect(`${constants.routes.ENGLAND_ONLY}`)
         }
 
         const { errorSummary } = validateContactData({ fullName, recipientemail })
@@ -66,7 +71,10 @@ module.exports = [
         }
         const psoResults = await request.server.methods.getPsoContactsByPolygon(polygon)
         const canRequestP4 = config.appType === 'internal' || psoResults.useAutomatedService === true
-
+        // ← Add these lines
+        if (!await isInEngland(psoResults, polygon)) {
+          return h.redirect(`${constants.routes.ENGLAND_ONLY}?encodedPolygon=${encodeURIComponent(encodePolygon(polygon))}`)
+        }
         if (!canRequestP4) {
           return h.redirect(`${constants.routes.CANNOT_REQUEST_P4}?encodedPolygon=${encodeURIComponent(encodePolygon(polygon))}`)
         }
