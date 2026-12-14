@@ -16,6 +16,7 @@ jest.mock('@defra/fmp-map', () => ({
 
 const { FmpMap } = require('@defra/fmp-map')
 const { showMap, doScreenshot, convertToImage } = require('./static-map.js')
+const { createMapView } = require('./map-helpers.js')
 
 const mockMapConstructor = mockArcgisCoreMocks.Map.default
 const mockMapViewConstructor = mockArcgisCoreMocks.MapView.default
@@ -47,6 +48,12 @@ describe('static-map', () => {
   })
 
   describe('showMap', () => {
+    const expectedNavigationValues = {
+      actionMap: {
+        mouseWheel: 'none',
+      },
+      browserTouchPanEnabled: false
+    }
     it('should build a map with the base layer and a boundary graphics layer', async () => {
       await showMap(polygonArray)
 
@@ -59,11 +66,39 @@ describe('static-map', () => {
     it('should create a map view with default navigation and disable mouse-wheel zoom', async () => {
       const view = await showMap(polygonArray)
 
-      expect(view.config.navigation).toEqual({ browserTouchPanEnabled: false })
+      expect(view.config.navigation).toEqual(expectedNavigationValues)
       const [, handler] = view.on.mock.calls.find(([name]) => name === 'mouse-wheel')
       const event = { stopPropagation: jest.fn() }
       handler(event)
       expect(event.stopPropagation).toHaveBeenCalled()
+    })
+
+    it('should centre the map on the polygon and show exactly the requested width when one is given', async () => {
+      mockArcgisCoreMocks.Point.default.mockImplementation(function (args) { Object.assign(this, args) })
+      mockArcgisCoreMocks.Extent.default.mockImplementation(function (args) { Object.assign(this, args) })
+
+      const view = await showMap(polygonArray, 60)
+
+      const { xmin, xmax, ymin, ymax } = view.config.extent
+      expect(xmax - xmin).toBe(60)
+      expect((xmin + xmax) / 2).toBe(5)
+      expect((ymin + ymax) / 2).toBe(5)
+      expect((ymax - ymin) / (xmax - xmin)).toBeCloseTo(768 / 912)
+    })
+
+    it('should use the extent around the polygon when no width is given', async () => {
+      mockArcgisCoreMocks.Point.default.mockImplementation(function (args) { Object.assign(this, args) })
+      mockArcgisCoreMocks.Extent.default.mockImplementation(function (args) { Object.assign(this, args) })
+
+      const view = await showMap(polygonArray)
+
+      const { xmin, xmax, ymin, ymax } = view.config.extent
+      expect([xmin, ymin, xmax, ymax]).toEqual([-155, -125, 165, 135])
+    })
+
+    it('should default navigation the navigation values', () => {
+      const view = createMapView({}, polygonArray)
+      expect(view.config.navigation).toEqual(expectedNavigationValues)
     })
 
     it('should wait for the view to finish updating, then remove the map tabindex and role', async () => {

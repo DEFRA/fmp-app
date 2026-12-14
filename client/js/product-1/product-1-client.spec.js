@@ -57,9 +57,9 @@ describe('product-1-client', () => {
     })
 
     it('should add the flood zones, main rivers, flood storage and flood defences layers to the map', async () => {
-      await showMapAsImage(polygonArray)
+      await showMapAsImage(polygonArray, 240)
 
-      expect(mockShowMap).toHaveBeenCalledWith(polygonArray)
+      expect(mockShowMap).toHaveBeenCalledWith(polygonArray, 240)
       expect(mockVectorTileLayer).toHaveBeenCalledWith(expect.objectContaining({
         id: 'flood-zones', url: '/proxy/esri-tiles/flood-zones', opacity: 0.75
       }))
@@ -149,7 +149,7 @@ describe('product-1-client', () => {
       document.body.innerHTML = `
         <button id="print-button"></button>
         <button id="download-pdf-button"></button>
-        <div id="map--result" data-polygon="[[0,0],[10,0],[10,10],[0,0]]"></div>`
+        <div id="map--result" data-polygon="[[0,0],[10,0],[10,10],[0,0]]" data-map-width="600"></div>`
       mockShowMap.mockResolvedValue({ map: { layers: { add: jest.fn() }, allLayers: { items: [{}, {}] }, reorder: jest.fn(), destroy: jest.fn() } })
       mockConvertToImage.mockResolvedValue()
       window.print = jest.fn()
@@ -157,7 +157,7 @@ describe('product-1-client', () => {
       await initialisePage()
       document.getElementById('print-button').click()
 
-      expect(mockShowMap).toHaveBeenCalledWith([[0, 0], [10, 0], [10, 10], [0, 0]])
+      expect(mockShowMap).toHaveBeenCalledWith([[0, 0], [10, 0], [10, 10], [0, 0]], 600)
       expect(window.print).toHaveBeenCalled()
     })
 

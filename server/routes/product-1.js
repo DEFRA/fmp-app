@@ -15,6 +15,14 @@ const SCALE_10000 = 10000
 const SCALE_25000 = 25000
 const SCALE_50000 = 50000
 
+// Width in metres of the map shown in the report for each scale
+const MAP_WIDTH_BY_SCALE = {
+  [SCALE_2500]: 692.6,
+  [SCALE_10000]: 2770.4,
+  [SCALE_25000]: 6926,
+  [SCALE_50000]: 27704
+}
+
 // Accepts { polygon } or { encodedPolygon }, validates the coordinates and maps any failure to a 400
 const getValidatedPolygon = (params) => {
   try {
@@ -65,7 +73,7 @@ module.exports = [{
       const coordinates = getCentreOfPolygon(polygon)
       const location = `${Math.round(coordinates.x)}/${Math.round(coordinates.y)}`
       const createdDate = formatUKDateTimeToMinute(Date.now())
-      return h.view('product-1', { polygon, scale, reference, isRiskAdminArea: isRiskAdmin, floodZone, createdDate, location, riskLikelihood })
+      return h.view('product-1', { polygon, scale, mapWidth: MAP_WIDTH_BY_SCALE[scale], reference, isRiskAdminArea: isRiskAdmin, floodZone, createdDate, location, riskLikelihood })
     },
     validate: {
       query: Joi.object().keys({
