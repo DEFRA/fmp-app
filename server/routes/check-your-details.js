@@ -71,7 +71,6 @@ module.exports = [
         }
         const psoResults = await request.server.methods.getPsoContactsByPolygon(polygon)
         const canRequestP4 = config.appType === 'internal' || psoResults.useAutomatedService === true
-        // ← Add these lines
         if (!await isInEngland(psoResults, polygon)) {
           return h.redirect(`${constants.routes.ENGLAND_ONLY}?encodedPolygon=${encodeURIComponent(encodePolygon(polygon))}`)
         }
