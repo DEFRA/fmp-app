@@ -401,16 +401,12 @@ data-module="govuk-service-navigation"
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Quality</legend>
         <div class="govuk-radios quality-radios" data-module="govuk-radios">
           <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="quality-low" name="quality" type="radio" value="low" form="product-1-form" checked>
-            <label class="govuk-label govuk-radios__label" for="quality-low">Low</label>
+            <input class="govuk-radios__input" id="quality-screen" name="quality" type="radio" value="screen" form="product-1-form" checked>
+            <label class="govuk-label govuk-radios__label" for="quality-screen">Screen</label>
           </div>
           <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="quality-medium" name="quality" type="radio" value="medium" form="product-1-form">
-            <label class="govuk-label govuk-radios__label" for="quality-medium">Medium</label>
-          </div>
-          <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="quality-high" name="quality" type="radio" value="high" form="product-1-form">
-            <label class="govuk-label govuk-radios__label" for="quality-high">High</label>
+            <input class="govuk-radios__input" id="quality-print" name="quality" type="radio" value="print" form="product-1-form">
+            <label class="govuk-label govuk-radios__label" for="quality-print">Print</label>
           </div>
         </div>
       </fieldset>
@@ -979,16 +975,12 @@ data-module="govuk-service-navigation"
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Quality</legend>
         <div class="govuk-radios quality-radios" data-module="govuk-radios">
           <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="quality-low" name="quality" type="radio" value="low" form="product-1-form" checked>
-            <label class="govuk-label govuk-radios__label" for="quality-low">Low</label>
+            <input class="govuk-radios__input" id="quality-screen" name="quality" type="radio" value="screen" form="product-1-form" checked>
+            <label class="govuk-label govuk-radios__label" for="quality-screen">Screen</label>
           </div>
           <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="quality-medium" name="quality" type="radio" value="medium" form="product-1-form">
-            <label class="govuk-label govuk-radios__label" for="quality-medium">Medium</label>
-          </div>
-          <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="quality-high" name="quality" type="radio" value="high" form="product-1-form">
-            <label class="govuk-label govuk-radios__label" for="quality-high">High</label>
+            <input class="govuk-radios__input" id="quality-print" name="quality" type="radio" value="print" form="product-1-form">
+            <label class="govuk-label govuk-radios__label" for="quality-print">Print</label>
           </div>
         </div>
       </fieldset>
