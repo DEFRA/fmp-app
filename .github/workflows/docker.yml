@@ -70,6 +70,10 @@ jobs:
             GIT_COMMIT=${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.revision'] }}
             BUILD_VERSION=${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.version'] }}
           push: true
+          # Buildx attaches provenance/SBOM attestations by default, which turns the push into an
+          # image index plus an untagged attestation manifest. We only want the single tagged image.
+          provenance: false
+          sbom: false
           labels: ${{ steps.meta.outputs.labels }}
           tags: ${{ steps.meta.outputs.tags }}
 
