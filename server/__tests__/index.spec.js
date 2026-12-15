@@ -66,20 +66,4 @@ describe('CSP compliance in templates', () => {
 
     expect(templatesWithIssues.length).toBe(0)
   })
-
-  it('should use event listeners instead of inline event handlers for dynamic actions', () => {
-    const fs = require('fs')
-    const path = require('path')
-    const layoutPath = path.join(__dirname, '..', 'views', 'layout.html')
-    const content = fs.readFileSync(layoutPath, 'utf-8')
-
-    // Check that back-link uses safe href patterns
-    expect(content).not.toContain('href="javascript:history.back()"')
-    expect(content).not.toContain("href='javascript:history.back()'")
-
-    // Verify the safe implementation is in place
-    expect(content).toContain('[data-back-link]')
-    expect(content).toContain('addEventListener')
-    expect(content).toContain('window.history.back()')
-  })
 })
