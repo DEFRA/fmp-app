@@ -178,6 +178,10 @@ export class FormDriver {
     if (link.type === 'mapLink') {
       return this.page.getByRole('link', { name: link.text, exact })
     }
+    // The GOV.UK back link sits outside <main>
+    if (link.type === 'backLink') {
+      return this.page.locator('.govuk-back-link')
+    }
     if (link.type === 'mapButtonLink') {
       return this.page.getByRole('button', { name: link.text, exact })
     }

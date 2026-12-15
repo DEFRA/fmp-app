@@ -16,6 +16,16 @@ test.describe('Contact page', () => {
     await steps.expectOn(pages.checkYourDetails.page)
   })
 
+  test('returns to contact page when clicking back on check your details page', async ({ steps }) => {
+    await steps.type(pages.contact.fullNameInput, userData.name)
+    await steps.type(pages.contact.emailInput, userData.email)
+    await steps.submit()
+    await steps.expectOn(pages.checkYourDetails.page)
+
+    await steps.clickLink(pages.checkYourDetails.backLink)
+    await steps.expectOn(pages.contact.page)
+  })
+
   test('shows validation error when submitting without entering details', async ({ steps }) => {
     await steps.submit()
     await steps.expectErrorText(pages.contact.missingNameError)
