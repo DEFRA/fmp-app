@@ -54,6 +54,7 @@ module.exports = [{
       payload: Joi.object().keys({
         reference: referenceSchema,
         scale: scaleSchema,
+        quality: Joi.string().valid('low', 'medium', 'high').default('medium'),
         polygon: Joi.string().required()
       })
     }
