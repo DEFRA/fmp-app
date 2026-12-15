@@ -98,13 +98,9 @@ const showMapAsImage = async (polygonArray, mapWidthInMetres) => {
 }
 
 const getPdf = async () => {
-  const timings = { startedAt: Date.now() }
   const { html, images } = getHtmlForConversion()
-  timings.htmlMs = Date.now() - timings.startedAt
-  const cssStart = Date.now()
   const applicationCss = await getCss('application.css')
   const checkYourDetailsCss = await getCss('check-your-details.css')
-  timings.cssMs = Date.now() - cssStart
   const formData = new FormData()
   formData.append('files[]', new File([html], 'index.html', { type: 'text/html' }))
   formData.append('files[]', new File([applicationCss], 'application.css', { type: 'text/css' }))
@@ -112,42 +108,19 @@ const getPdf = async () => {
   images.forEach(({ name, blob }) => formData.append('files[]', new File([blob], name, { type: blob.type })))
   // Avoid waiting for the network idle event; everything needed is sent in the request
   formData.append('skipNetworkIdleEvent', 'true')
-  timings.payloadBytes = html.length + applicationCss.length + checkYourDetailsCss.length +
-    images.reduce((total, { blob }) => total + blob.size, 0)
-  timings.prepMs = Date.now() - timings.startedAt
   const gotenbergUrl = '/proxy/gotenberg'
-  await doAxiosPost(gotenbergUrl, formData, timings)
+  await doAxiosPost(gotenbergUrl, formData)
 }
 
-const doAxiosPost = async (gotenbergUrl, formData, timings = { startedAt: Date.now() }) => {
-  const postStart = Date.now()
-  const { startedAt, ...prepTimings } = timings
-  await axios.post(gotenbergUrl, formData, {
-    responseType: 'blob',
-    headers: { 'X-Client-Timings': JSON.stringify(prepTimings) }
-  })
+const doAxiosPost = async (gotenbergUrl, formData) => {
+  await axios.post(gotenbergUrl, formData, { responseType: 'blob' })
     .then((response) => {
-      const responseAt = Date.now()
       const url = window.URL.createObjectURL(new Blob([response.data]))
       const link = document.createElement('a')
       link.href = url
       link.setAttribute('download', 'file.pdf')
       document.body.appendChild(link)
       link.click()
-      let proxyTimings
-      try {
-        proxyTimings = JSON.parse(response.headers?.['x-proxy-timings'])
-      } catch {
-        proxyTimings = undefined
-      }
-      console.log('PDF timings', {
-        ...prepTimings,
-        postRoundTripMs: responseAt - postStart,
-        blobAndDownloadMs: Date.now() - responseAt,
-        totalMs: Date.now() - startedAt,
-        pdfBytes: response.data?.size,
-        proxyTimings
-      })
     }).catch((error) => {
       console.log(error.message)
     })
