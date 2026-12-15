@@ -67,7 +67,7 @@ module.exports = [{
     description: 'Get Product 1 page',
     handler: async (request, h) => {
       const { scale, reference } = request.query
-      const { polygon } = getValidatedPolygon(request.query)
+      const { encodedPolygon, polygon } = getValidatedPolygon(request.query)
       const [{ isRiskAdminArea: isRiskAdmin }, { floodZone, floodZoneLevel: riskLikelihood }] = await Promise.all([
         isRiskAdminArea(polygon),
         getFloodZones({ geometryType: 'esriGeometryPolygon', polygon })
@@ -75,7 +75,7 @@ module.exports = [{
       const coordinates = getCentreOfPolygon(polygon)
       const location = `${Math.round(coordinates.x)}/${Math.round(coordinates.y)}`
       const createdDate = formatUKDateTimeToMinute(Date.now())
-      return h.view('product-1', { polygon, scale, mapWidth: MAP_WIDTH_BY_SCALE[scale], reference, isRiskAdminArea: isRiskAdmin, floodZone, createdDate, location, riskLikelihood })
+      return h.view('product-1', { polygon, encodedPolygon, scale, mapWidth: MAP_WIDTH_BY_SCALE[scale], reference, isRiskAdminArea: isRiskAdmin, floodZone, createdDate, location, riskLikelihood })
     },
     validate: {
       query: Joi.object().keys({
