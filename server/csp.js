@@ -7,15 +7,15 @@ const { generateNonce } = require('./common/utils/generate-nonce')
 const getCSP = (nonce) => {
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'unsafe-eval' blob: https://*.arcgis.com https://is.arcgis.com https://www.googletagmanager.com`,
-    "worker-src 'self' blob:",
-    "style-src 'self' 'unsafe-inline' https://*.arcgis.com https://is.arcgis.com https://raw.githubusercontent.com",
-    "img-src 'self' data: blob: https:",
+    'frame-src https://www.smartsurvey.co.uk',
+    `script-src 'self' 'nonce-${nonce}' 'unsafe-eval' blob: https://*.arcgis.com https://is.arcgis.com https://www.googletagmanager.com https://www.smartsurvey.co.uk http://www.smartsurvey.co.uk`,
+    "style-src 'self' 'unsafe-inline' https://*.arcgis.com https://is.arcgis.com https://raw.githubusercontent.com https://www.smartsurvey.co.uk",
+    "img-src 'self' data: blob: https: https://www.smartsurvey.co.uk http://www.smartsurvey.co.uk",
     "font-src 'self'",
-    "connect-src 'self' https://*.arcgis.com https://is.arcgis.com https://raw.githubusercontent.com https://www.googletagmanager.com https://*.analytics.google.com https://stats.g.doubleclick.net",
+    "connect-src 'self' https://*.arcgis.com https://is.arcgis.com https://raw.githubusercontent.com https://www.googletagmanager.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.smartsurvey.co.uk",
     "frame-ancestors 'none'",
     "base-uri 'self'",
-    "form-action 'self'"
+    "form-action 'self' https://www.smartsurvey.co.uk"
   ].join('; ')
 }
 

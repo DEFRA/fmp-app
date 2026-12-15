@@ -252,8 +252,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -810,8 +809,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -1368,8 +1366,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -1926,8 +1923,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -2484,8 +2480,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -3042,8 +3037,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
