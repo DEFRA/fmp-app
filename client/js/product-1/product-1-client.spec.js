@@ -177,7 +177,7 @@ describe('product-1-client', () => {
       document.getElementById('download-pdf-button').click()
       await flushPromises()
 
-      expect(axios.post).toHaveBeenCalledWith('/proxy/gotenberg', expect.any(window.FormData), { responseType: 'blob' })
+      expect(axios.post).toHaveBeenCalledWith('/proxy/gotenberg', expect.any(window.FormData), { responseType: 'blob', headers: { 'X-Client-Timings': expect.any(String) } })
     })
   })
 
@@ -210,7 +210,7 @@ describe('product-1-client', () => {
       expect(globalThis.fetch).toHaveBeenCalledWith('/assets/check-your-details.css', { method: 'GET', cache: 'force-cache' })
       expect(getAppendedFiles().map((file) => file.name)).toEqual(['index.html', 'application.css', 'check-your-details.css'])
       expect(await readFile(getAppendedFiles()[1])).toBe('css from /assets/application.css')
-      expect(axios.post).toHaveBeenCalledWith('/proxy/gotenberg', expect.any(window.FormData), { responseType: 'blob' })
+      expect(axios.post).toHaveBeenCalledWith('/proxy/gotenberg', expect.any(window.FormData), { responseType: 'blob', headers: { 'X-Client-Timings': expect.any(String) } })
     })
 
     it('should strip scripts and non-local stylesheets, and flatten stylesheet paths for gotenberg', async () => {
