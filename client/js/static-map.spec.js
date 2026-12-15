@@ -113,6 +113,20 @@ describe('static-map', () => {
     })
   })
 
+  describe('doScreenshot options', () => {
+    afterEach(() => window.history.replaceState({}, '', '/'))
+
+    it('should use url params to choose format, quality and scale', async () => {
+      window.history.replaceState({}, '', '/?imageFormat=jpg&imageQuality=80&imageScale=0.5')
+      document.body.innerHTML = '<img id="screenshot-image-not-ready"><div class="esri-component esri-scale-bar esri-widget"></div>'
+      const view = { takeScreenshot: jest.fn().mockResolvedValue({ dataUrl: 'data:image/jpeg;base64,abc' }) }
+
+      await doScreenshot(view)
+
+      expect(view.takeScreenshot).toHaveBeenCalledWith({ format: 'jpg', width: 1128, height: 1003, quality: 80 })
+    })
+  })
+
   describe('doScreenshot', () => {
     beforeEach(() => {
       document.body.innerHTML = `

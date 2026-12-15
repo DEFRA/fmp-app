@@ -80,7 +80,11 @@ module.exports = [{
         reference: referenceSchema,
         scale: scaleSchema,
         polygon: Joi.string(),
-        encodedPolygon: Joi.string()
+        encodedPolygon: Joi.string(),
+        // Temporary screenshot timing switches, read client-side by static-map.js
+        imageFormat: Joi.string().valid('png', 'jpg'),
+        imageQuality: Joi.number().min(1).max(100),
+        imageScale: Joi.number().min(0.1).max(1)
       }).or('polygon', 'encodedPolygon')
     }
   }

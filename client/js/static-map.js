@@ -27,8 +27,23 @@ const showMap = async (polygonArray, mapWidthInMetres) => {
 }
 
 // 300dpi equivalent of the 722×642 map container (screen is 96dpi, scale factor = 300/96 ≈ 3.125)
+// Temporary switches for timing experiments, e.g. ?imageFormat=jpg&imageQuality=90&imageScale=0.5
+const getScreenshotOptions = () => {
+  const params = new URLSearchParams(globalThis.location.search)
+  const scale = Number(params.get('imageScale')) || 1
+  const options = {
+    format: params.get('imageFormat') === 'jpg' ? 'jpg' : 'png',
+    width: Math.round(2256 * scale),
+    height: Math.round(2006 * scale)
+  }
+  if (options.format === 'jpg') {
+    options.quality = Number(params.get('imageQuality')) || 90
+  }
+  return options
+}
+
 export const doScreenshot = (view) => {
-  return view.takeScreenshot({ format: 'png', width: 2256, height: 2006 }).then(function (screenshot) {
+  return view.takeScreenshot(getScreenshotOptions()).then(function (screenshot) {
     const imageElement = document.getElementById('screenshot-image-not-ready')
     imageElement.src = screenshot.dataUrl
     imageElement.id = 'screenshot-image'
