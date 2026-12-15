@@ -26,20 +26,17 @@ const showMap = async (polygonArray, mapWidthInMetres) => {
   })
 }
 
-// 300dpi equivalent of the 722×642 map container (screen is 96dpi, scale factor = 300/96 ≈ 3.125)
-// Temporary switches for timing experiments, e.g. ?imageFormat=jpg&imageQuality=90&imageScale=0.5
+// Base size is the 300dpi equivalent of the 722×642 map container. Smaller JPEGs make the PDF much faster to generate.
+const SCREENSHOT_OPTIONS_BY_QUALITY = {
+  high: { format: 'png', scale: 1 },
+  medium: { format: 'jpg', quality: 90, scale: 1 },
+  low: { format: 'jpg', quality: 80, scale: 0.75 }
+}
+
 const getScreenshotOptions = () => {
-  const params = new URLSearchParams(globalThis.location.search)
-  const scale = Number(params.get('imageScale')) || 1
-  const options = {
-    format: params.get('imageFormat') === 'jpg' ? 'jpg' : 'png',
-    width: Math.round(2256 * scale),
-    height: Math.round(2006 * scale)
-  }
-  if (options.format === 'jpg') {
-    options.quality = Number(params.get('imageQuality')) || 90
-  }
-  return options
+  const requested = new URLSearchParams(globalThis.location.search).get('quality')
+  const { scale, ...options } = SCREENSHOT_OPTIONS_BY_QUALITY[requested] ?? SCREENSHOT_OPTIONS_BY_QUALITY.medium
+  return { ...options, width: Math.round(2256 * scale), height: Math.round(2006 * scale) }
 }
 
 export const doScreenshot = (view) => {

@@ -37,6 +37,7 @@ const getValidatedPolygon = (params) => {
 }
 
 const referenceSchema = Joi.string().allow('').max(MAX_REFERENCE_WIDTH).trim()
+const qualitySchema = Joi.string().valid('low', 'medium', 'high').default('medium')
 const scaleSchema = Joi.number().valid(SCALE_2500, SCALE_10000, SCALE_25000, SCALE_50000).default(SCALE_2500)
 
 module.exports = [{
@@ -45,16 +46,16 @@ module.exports = [{
   options: {
     description: 'Redirect a Product 1 form submission to the Product 1 GET page',
     handler: (request, h) => {
-      const { scale, reference, polygon } = request.payload
+      const { scale, reference, quality, polygon } = request.payload
       const { encodedPolygon } = getValidatedPolygon({ polygon })
-      const query = new URLSearchParams({ reference: reference ?? '', scale, encodedPolygon })
+      const query = new URLSearchParams({ reference: reference ?? '', scale, quality, encodedPolygon })
       return h.redirect(`/product-1?${query}`)
     },
     validate: {
       payload: Joi.object().keys({
         reference: referenceSchema,
         scale: scaleSchema,
-        quality: Joi.string().valid('low', 'medium', 'high').default('medium'),
+        quality: qualitySchema,
         polygon: Joi.string().required()
       })
     }
@@ -82,10 +83,8 @@ module.exports = [{
         scale: scaleSchema,
         polygon: Joi.string(),
         encodedPolygon: Joi.string(),
-        // Temporary screenshot timing switches, read client-side by static-map.js
-        imageFormat: Joi.string().valid('png', 'jpg'),
-        imageQuality: Joi.number().min(1).max(100),
-        imageScale: Joi.number().min(0.1).max(1)
+        // Read client-side by static-map.js to choose the map image quality
+        quality: qualitySchema
       }).or('polygon', 'encodedPolygon')
     }
   }

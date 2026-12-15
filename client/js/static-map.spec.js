@@ -113,17 +113,22 @@ describe('static-map', () => {
     })
   })
 
-  describe('doScreenshot options', () => {
+  describe('doScreenshot quality', () => {
     afterEach(() => window.history.replaceState({}, '', '/'))
 
-    it('should use url params to choose format, quality and scale', async () => {
-      window.history.replaceState({}, '', '/?imageFormat=jpg&imageQuality=80&imageScale=0.5')
+    it.each([
+      ['low', { format: 'jpg', quality: 80, width: 1692, height: 1505 }],
+      ['medium', { format: 'jpg', quality: 90, width: 2256, height: 2006 }],
+      ['high', { format: 'png', width: 2256, height: 2006 }],
+      [undefined, { format: 'jpg', quality: 90, width: 2256, height: 2006 }]
+    ])('should take a screenshot for quality %s', async (quality, expected) => {
+      window.history.replaceState({}, '', quality ? `/?quality=${quality}` : '/')
       document.body.innerHTML = '<img id="screenshot-image-not-ready"><div class="esri-component esri-scale-bar esri-widget"></div>'
-      const view = { takeScreenshot: jest.fn().mockResolvedValue({ dataUrl: 'data:image/jpeg;base64,abc' }) }
+      const view = { takeScreenshot: jest.fn().mockResolvedValue({ dataUrl: 'data:image/png;base64,abc' }) }
 
       await doScreenshot(view)
 
-      expect(view.takeScreenshot).toHaveBeenCalledWith({ format: 'jpg', width: 1128, height: 1003, quality: 80 })
+      expect(view.takeScreenshot).toHaveBeenCalledWith(expected)
     })
   })
 
@@ -141,7 +146,7 @@ describe('static-map', () => {
       const result = await doScreenshot(view)
 
       expect(result).toBe(view)
-      expect(view.takeScreenshot).toHaveBeenCalledWith({ format: 'png', width: 2256, height: 2006 })
+      expect(view.takeScreenshot).toHaveBeenCalledWith({ format: 'jpg', quality: 90, width: 2256, height: 2006 })
       const image = document.getElementById('screenshot-image')
       expect(image.src).toBe('data:image/png;base64,abc')
       expect(document.getElementById('screenshot-image-not-ready')).toBeNull()
