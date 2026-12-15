@@ -99,7 +99,7 @@ const showMapAsImage = async (polygonArray, mapWidthInMetres) => {
 
 const getPdf = async () => {
   const timings = { startedAt: Date.now() }
-  const html = getHtmlForConversion()
+  const { html, images } = getHtmlForConversion()
   timings.htmlMs = Date.now() - timings.startedAt
   const cssStart = Date.now()
   const applicationCss = await getCss('application.css')
@@ -109,7 +109,11 @@ const getPdf = async () => {
   formData.append('files[]', new File([html], 'index.html', { type: 'text/html' }))
   formData.append('files[]', new File([applicationCss], 'application.css', { type: 'text/css' }))
   formData.append('files[]', new File([checkYourDetailsCss], 'check-your-details.css', { type: 'text/css' }))
-  timings.payloadBytes = html.length + applicationCss.length + checkYourDetailsCss.length
+  images.forEach(({ name, blob }) => formData.append('files[]', new File([blob], name, { type: blob.type })))
+  // Avoid waiting for the network idle event; everything needed is sent in the request
+  formData.append('skipNetworkIdleEvent', 'true')
+  timings.payloadBytes = html.length + applicationCss.length + checkYourDetailsCss.length +
+    images.reduce((total, { blob }) => total + blob.size, 0)
   timings.prepMs = Date.now() - timings.startedAt
   const gotenbergUrl = '/proxy/gotenberg'
   await doAxiosPost(gotenbergUrl, formData, timings)
@@ -149,6 +153,29 @@ const doAxiosPost = async (gotenbergUrl, formData, timings = { startedAt: Date.n
     })
 }
 
+const dataUrlToBlob = (dataUrl) => {
+  const [header, base64] = dataUrl.split(',')
+  const type = header.match(/^data:([^;]+)/)[1]
+  const binary = atob(base64)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.codePointAt(i)
+  }
+  return new Blob([bytes], { type })
+}
+
+// Send inline base64 images as binary files rather than inflating the html by a third
+const extractInlineImages = (clone) => {
+  return Array.from(clone.getElementsByTagName('img'))
+    .filter((element) => element.getAttribute('src')?.startsWith('data:'))
+    .map((element, index) => {
+      const blob = dataUrlToBlob(element.getAttribute('src'))
+      const name = `image-${index}.${blob.type.split('/')[1]}`
+      element.setAttribute('src', name)
+      return { name, blob }
+    })
+}
+
 const getHtmlForConversion = () => {
   const clone = document.getElementsByTagName('html')[0].cloneNode(true)
   Array.from(clone.getElementsByTagName('script')).forEach((element) => element.remove())
@@ -164,7 +191,8 @@ const getHtmlForConversion = () => {
     return false
   }).forEach((element) => element.remove())
   // outerHTML excludes the doctype, which Gotenberg needs to render in standards mode
-  return `<!DOCTYPE html>\n${clone.outerHTML}`
+  const images = extractInlineImages(clone)
+  return { html: `<!DOCTYPE html>\n${clone.outerHTML}`, images }
 }
 
 const getCss = async (cssFilename) => {
