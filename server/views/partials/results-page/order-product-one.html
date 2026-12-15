@@ -45,7 +45,28 @@
     </form>
   </div>
 </details>
-<button href="#" form="product-1-form" id="product-1-button" type="submit" class="govuk-button govuk-button--secondary"
-  draggable="false">
-  View or download a flood map for this location
-</button>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+      <button href="#" form="product-1-form" id="product-1-button" type="submit" class="govuk-button govuk-button--secondary"
+        draggable="false">
+        View or download a flood map for this location
+      </button>
+  </div>
+  <div class="govuk-grid-column-one-third">
+    <div class="govuk-form-group">
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Quality</legend>
+        <div class="govuk-radios quality-radios" data-module="govuk-radios">
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="quality-screen" name="quality" type="radio" value="screen" form="product-1-form" checked>
+            <label class="govuk-label govuk-radios__label" for="quality-screen">Screen</label>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="quality-print" name="quality" type="radio" value="print" form="product-1-form">
+            <label class="govuk-label govuk-radios__label" for="quality-print">Print</label>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</div>

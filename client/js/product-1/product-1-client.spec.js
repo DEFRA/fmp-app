@@ -213,6 +213,19 @@ describe('product-1-client', () => {
       expect(axios.post).toHaveBeenCalledWith('/proxy/gotenberg', expect.any(window.FormData), { responseType: 'blob' })
     })
 
+    it('should send inline images as separate binary files and skip the network idle wait', async () => {
+      document.body.innerHTML = '<img id="map" src="data:image/png;base64,iVBORw0KGgo=">'
+
+      await getPdf()
+      await flushPromises()
+
+      const html = await readFile(getAppendedFiles()[0])
+      expect(html).toContain('src="image-0.png"')
+      expect(html).not.toContain('base64')
+      expect(appendSpy.mock.calls.map(([, file]) => file.name).filter(Boolean)).toContain('image-0.png')
+      expect(appendSpy).toHaveBeenCalledWith('skipNetworkIdleEvent', 'true')
+    })
+
     it('should strip scripts and non-local stylesheets, and flatten stylesheet paths for gotenberg', async () => {
       await getPdf()
       await flushPromises()

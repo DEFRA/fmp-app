@@ -142,6 +142,17 @@ h1.heading-xlarge {
       clear: both;
   }
   
+  // The global small-radio override floats items left, so stack the quality radios one per row
+  .quality-radios .govuk-radios__item {
+    float: none;
+    margin-right: 0;
+  }
+
+  .quality-radios .govuk-radios__label {
+    float: none;
+    display: block;
+  }
+
   .govuk-form-group.markerRadiosContainer .govuk-radios--small {
     display: inline-block;
   }
