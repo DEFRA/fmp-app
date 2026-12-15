@@ -252,8 +252,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -279,7 +278,7 @@ data-module="govuk-service-navigation"
           data-journey-click="England-Only:External-Link:Northern-Ireland">flood risk in Northern Ireland</a>
       </li>
     </ul>
-    <p>If you want to search for a different location in England, <a href="javascript:history.back()"
+    <p>If you want to search for a different location in England, <a href="#" data-back-england
         data-journey-click="England-Only:Internal-Link:England">return to the flood map for planning</a>
     </p>
   </div>
