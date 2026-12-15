@@ -118,7 +118,7 @@ const doAxiosPost = async (gotenbergUrl, formData) => {
       const url = window.URL.createObjectURL(new Blob([response.data]))
       const link = document.createElement('a')
       link.href = url
-      link.setAttribute('download', 'file.pdf')
+      link.download = 'file.pdf'
       document.body.appendChild(link)
       link.click()
     }).catch((error) => {
@@ -146,7 +146,7 @@ const extractInlineImages = (clone) => {
       const name = `image-${index}.${blob.type.split('/')[1]}`
       // Setting src on the clone would make the browser request the file; swap the attribute after serialising
       element.removeAttribute('src')
-      element.setAttribute('data-inline-image', name)
+      element.dataset.inlineImage = name
       return { name, blob }
     })
 }
