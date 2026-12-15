@@ -26,9 +26,28 @@ const showMap = async (polygonArray, mapWidthInMetres) => {
   })
 }
 
-// 300dpi equivalent of the 722×642 map container (screen is 96dpi, scale factor = 300/96 ≈ 3.125)
+// Base size is the 300dpi equivalent of the 722×642 map container. Smaller JPEGs make the PDF much faster to generate.
+const MAP_CONTAINER_WIDTH_PX = 722 // NOSONAR
+const MAP_CONTAINER_HEIGHT_PX = 642 // NOSONAR
+const CSS_DPI = 96 // NOSONAR
+const PRINT_DPI = 300 // NOSONAR
+const PRINT_RESOLUTION_FACTOR = PRINT_DPI / CSS_DPI
+const SCREENSHOT_BASE_WIDTH_PX = Math.round(MAP_CONTAINER_WIDTH_PX * PRINT_RESOLUTION_FACTOR) // 2256
+const SCREENSHOT_BASE_HEIGHT_PX = Math.round(MAP_CONTAINER_HEIGHT_PX * PRINT_RESOLUTION_FACTOR) // 2006
+
+const SCREENSHOT_OPTIONS_BY_QUALITY = {
+  print: { format: 'png', scale: 1 },
+  screen: { format: 'jpg', quality: 80, scale: 0.75 }
+}
+
+const getScreenshotOptions = () => {
+  const requested = new URLSearchParams(globalThis.location.search).get('quality')
+  const { scale, ...options } = SCREENSHOT_OPTIONS_BY_QUALITY[requested] ?? SCREENSHOT_OPTIONS_BY_QUALITY.screen
+  return { ...options, width: Math.round(SCREENSHOT_BASE_WIDTH_PX * scale), height: Math.round(SCREENSHOT_BASE_HEIGHT_PX * scale) }
+}
+
 export const doScreenshot = (view) => {
-  return view.takeScreenshot({ format: 'png', width: 2256, height: 2006 }).then(function (screenshot) {
+  return view.takeScreenshot(getScreenshotOptions()).then(function (screenshot) {
     const imageElement = document.getElementById('screenshot-image-not-ready')
     imageElement.src = screenshot.dataUrl
     imageElement.id = 'screenshot-image'

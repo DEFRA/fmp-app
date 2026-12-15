@@ -37,6 +37,7 @@ const getValidatedPolygon = (params) => {
 }
 
 const referenceSchema = Joi.string().allow('').max(MAX_REFERENCE_WIDTH).trim()
+const qualitySchema = Joi.string().valid('screen', 'print').default('screen')
 const scaleSchema = Joi.number().valid(SCALE_2500, SCALE_10000, SCALE_25000, SCALE_50000).default(SCALE_2500)
 
 module.exports = [{
@@ -45,15 +46,16 @@ module.exports = [{
   options: {
     description: 'Redirect a Product 1 form submission to the Product 1 GET page',
     handler: (request, h) => {
-      const { scale, reference, polygon } = request.payload
+      const { scale, reference, quality, polygon } = request.payload
       const { encodedPolygon } = getValidatedPolygon({ polygon })
-      const query = new URLSearchParams({ reference: reference ?? '', scale, encodedPolygon })
+      const query = new URLSearchParams({ reference: reference ?? '', scale, quality, encodedPolygon })
       return h.redirect(`/product-1?${query}`)
     },
     validate: {
       payload: Joi.object().keys({
         reference: referenceSchema,
         scale: scaleSchema,
+        quality: qualitySchema,
         polygon: Joi.string().required()
       })
     }
@@ -65,7 +67,7 @@ module.exports = [{
     description: 'Get Product 1 page',
     handler: async (request, h) => {
       const { scale, reference } = request.query
-      const { polygon } = getValidatedPolygon(request.query)
+      const { encodedPolygon, polygon } = getValidatedPolygon(request.query)
       const [{ isRiskAdminArea: isRiskAdmin }, { floodZone, floodZoneLevel: riskLikelihood }] = await Promise.all([
         isRiskAdminArea(polygon),
         getFloodZones({ geometryType: 'esriGeometryPolygon', polygon })
@@ -73,14 +75,16 @@ module.exports = [{
       const coordinates = getCentreOfPolygon(polygon)
       const location = `${Math.round(coordinates.x)}/${Math.round(coordinates.y)}`
       const createdDate = formatUKDateTimeToMinute(Date.now())
-      return h.view('product-1', { polygon, scale, mapWidth: MAP_WIDTH_BY_SCALE[scale], reference, isRiskAdminArea: isRiskAdmin, floodZone, createdDate, location, riskLikelihood })
+      return h.view('product-1', { polygon, encodedPolygon, scale, mapWidth: MAP_WIDTH_BY_SCALE[scale], reference, isRiskAdminArea: isRiskAdmin, floodZone, createdDate, location, riskLikelihood })
     },
     validate: {
       query: Joi.object().keys({
         reference: referenceSchema,
         scale: scaleSchema,
         polygon: Joi.string(),
-        encodedPolygon: Joi.string()
+        encodedPolygon: Joi.string(),
+        // Read client-side by static-map.js to choose the map image quality
+        quality: qualitySchema
       }).or('polygon', 'encodedPolygon')
     }
   }

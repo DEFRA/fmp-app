@@ -98,13 +98,16 @@ const showMapAsImage = async (polygonArray, mapWidthInMetres) => {
 }
 
 const getPdf = async () => {
-  const html = getHtmlForConversion()
+  const { html, images } = getHtmlForConversion()
   const applicationCss = await getCss('application.css')
   const checkYourDetailsCss = await getCss('check-your-details.css')
   const formData = new FormData()
   formData.append('files[]', new File([html], 'index.html', { type: 'text/html' }))
   formData.append('files[]', new File([applicationCss], 'application.css', { type: 'text/css' }))
   formData.append('files[]', new File([checkYourDetailsCss], 'check-your-details.css', { type: 'text/css' }))
+  images.forEach(({ name, blob }) => formData.append('files[]', new File([blob], name, { type: blob.type })))
+  // Avoid waiting for the network idle event; everything needed is sent in the request
+  formData.append('skipNetworkIdleEvent', 'true')
   const gotenbergUrl = '/proxy/gotenberg'
   await doAxiosPost(gotenbergUrl, formData)
 }
@@ -115,11 +118,36 @@ const doAxiosPost = async (gotenbergUrl, formData) => {
       const url = window.URL.createObjectURL(new Blob([response.data]))
       const link = document.createElement('a')
       link.href = url
-      link.setAttribute('download', 'file.pdf')
+      link.download = 'file.pdf'
       document.body.appendChild(link)
       link.click()
     }).catch((error) => {
       console.log(error.message)
+    })
+}
+
+const dataUrlToBlob = (dataUrl) => {
+  const [header, base64] = dataUrl.split(',')
+  const type = header.match(/^data:([^;]+)/)[1]
+  const binary = atob(base64)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.codePointAt(i)
+  }
+  return new Blob([bytes], { type })
+}
+
+// Send inline base64 images as binary files rather than inflating the html by a third
+const extractInlineImages = (clone) => {
+  return Array.from(clone.getElementsByTagName('img'))
+    .filter((element) => element.getAttribute('src')?.startsWith('data:'))
+    .map((element, index) => {
+      const blob = dataUrlToBlob(element.getAttribute('src'))
+      const name = `image-${index}.${blob.type.split('/')[1]}`
+      // Setting src on the clone would make the browser request the file; swap the attribute after serialising
+      element.removeAttribute('src')
+      element.dataset.inlineImage = name
+      return { name, blob }
     })
 }
 
@@ -138,7 +166,12 @@ const getHtmlForConversion = () => {
     return false
   }).forEach((element) => element.remove())
   // outerHTML excludes the doctype, which Gotenberg needs to render in standards mode
-  return `<!DOCTYPE html>\n${clone.outerHTML}`
+  const images = extractInlineImages(clone)
+  const html = images.reduce(
+    (markup, { name }) => markup.replace(`data-inline-image="${name}"`, `src="${name}"`),
+    `<!DOCTYPE html>\n${clone.outerHTML}`
+  )
+  return { html, images }
 }
 
 const getCss = async (cssFilename) => {
