@@ -2,18 +2,31 @@
 
 {% set pageTitle = 'Feedback' %}
 
+{% set surveyDomain = "https://www.smartsurvey.co.uk" %}
+{% set surveyPath = "/s/Z2P1D5/" %}
+{% set surveyUrl = surveyDomain + surveyPath + "?ref=" + (ref | urlencode) + "&useragent=" + (userAgent | urlencode) %}
 {% block beforeContent %}
   <a href="{{ href }}" class="govuk-back-link">Exit survey</a>
 {% endblock %}
 
 {% block content %}
 <div id="feedback-page">
-  <script id="ss-embed-2065538">(function(d,w){var s,ss;ss=d.createElement('script');ss.type='text/javascript';ss.async=true;ss.src=('https:'==d.location.protocol?'https://':'http://')+'www.smartsurvey.co.uk/s/r/embed.aspx?i=1009099&c=2065538&ref={{ref}}&useragent={{userAgent}}';s=d.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ss, s);})(document,window);</script>
+<iframe
+  title="FMfP beta banner survey v3 (Live 25/04/25 for NaFRA2]"
+  id="ss-embed-frame-2065538"
+  src="{{ surveyUrl }}"
+  style="width:100%;height:600px;border:0px;padding-bottom:4px;"
+  frameborder="0">
+  <a href="{{ surveyUrl }}">Please take our survey</a>
+</iframe>
+
+  <noscript>
   <div class="noscript-iframe text">
     <h1 class="heading-xlarge">There was a problem displaying the feedback form</h1>
     <p>We can&#39;t display the feedback form. This is usually because JavaScript is turned off in your browser (for example Chrome, Explorer, Firefox or Safari).</p>
     <p>Turn JavaScript on in your &#39;Preferences&#39; menu if you would like to try again.</p>
     <p>Alternatively <a href="https://www.gov.uk/government/organisations/environment-agency#org-contacts">you can contact us</a></p>
   </div>
+  </noscript>
 </div>
 {% endblock %}

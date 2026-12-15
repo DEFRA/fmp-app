@@ -129,8 +129,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -271,6 +270,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -791,6 +801,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -1311,6 +1332,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -1831,6 +1863,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -2351,6 +2394,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -2875,6 +2929,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -3399,6 +3464,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -3661,8 +3737,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -3957,6 +4032,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -4219,8 +4305,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -4515,6 +4600,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -4777,8 +4873,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -5073,6 +5168,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -5335,8 +5441,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -5631,6 +5736,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -5893,8 +6009,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -6189,6 +6304,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
@@ -6451,8 +6577,7 @@ data-module="govuk-service-navigation"
     
       <div class="govuk-width-container">
         
-    <a href="javascript:history.back()" class="govuk-back-link">Back</a>
-
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   
         <main class="govuk-main-wrapper" id="main-content">
           
@@ -6747,6 +6872,17 @@ data-module="govuk-service-navigation"
 
     
   <script nonce="" src="/assets/core.js"></script>
+    <script nonce="">
+    document.addEventListener('DOMContentLoaded', function() {
+      const backLinks = document.querySelectorAll('[data-back-link], [data-back-england]')
+      backLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault()
+          window.history.back()
+        })
+      })
+    })
+  </script>
   <script type="module" nonce="">
     import { initAll } from '/assets/govuk-frontend.min.js'
     initAll()
