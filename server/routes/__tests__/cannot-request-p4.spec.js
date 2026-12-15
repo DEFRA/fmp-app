@@ -4,10 +4,19 @@ const constants = require('../../constants')
 const { mockPolygons } = require('../../services/__tests__/__mocks__/floodZoneByPolygonMock')
 const { encodePolygon } = require('../../services/shape-utils')
 jest.mock('../../services/agol/getContacts')
-
+jest.mock('../../services/is-location-in-england')
+const { isInEngland } = require('../../services/is-location-in-england')
 const url = constants.routes.CANNOT_REQUEST_P4
 
 describe('cannot-request-p4', () => {
+  beforeEach(() => {
+    isInEngland.mockResolvedValue(true)
+  })
+
+  afterEach(() => {
+    jest.clearAllMocks()
+  })
+
   it('shows cannot request p4 page with PSO contact details looked up from encoded polygon', async () => {
     const polygon = mockPolygons.optedOut.fz1_only
     const encodedPolygon = encodePolygon(polygon)
@@ -47,5 +56,15 @@ describe('cannot-request-p4', () => {
   it('returns 400 error when no encoded polygon is provided', async () => {
     const response = await submitGetRequest({ url }, '', 400)
     expect(response.result).toMatchSnapshot()
+  })
+
+  it('redirects to england-only when polygon is not in England', async () => {
+    const polygon = mockPolygons.optedOut.fz1_only
+    const encodedPolygon = encodePolygon(polygon)
+
+    isInEngland.mockResolvedValueOnce(false)
+
+    const response = await submitGetRequest({ url: `${url}?encodedPolygon=${encodedPolygon}` }, null, 302)
+    expect(response.headers.location).toEqual(constants.routes.ENGLAND_ONLY)
   })
 })

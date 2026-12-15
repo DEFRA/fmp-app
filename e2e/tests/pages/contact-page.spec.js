@@ -23,7 +23,7 @@ test.describe('Contact page', () => {
   })
 
   for (const invalidEmail of invalidEmails) {
-    test(`shows validation error when entering invalid email '${invalidEmail}'`, { tag: '@noDeps' }, async ({ steps }) => {
+    test(`shows validation error when entering invalid email '${invalidEmail}'`, async ({ steps }) => {
       await steps.type(pages.contact.fullNameInput, userData.name)
       await steps.type(pages.contact.emailInput, invalidEmail)
       await steps.submit()

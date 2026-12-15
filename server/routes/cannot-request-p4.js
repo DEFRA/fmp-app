@@ -1,6 +1,7 @@
 const Joi = require('joi')
 const constants = require('../constants')
 const { checkParamsForPolygon } = require('../services/shape-utils')
+const { isInEngland } = require('../services/is-location-in-england')
 
 module.exports = {
   method: 'GET',
@@ -11,6 +12,9 @@ module.exports = {
       const { polygon } = checkParamsForPolygon({ encodedPolygon })
       const tryAgainURL = `${constants.routes.RESULTS}?encodedPolygon=${encodeURIComponent(encodedPolygon)}`
       const psoResults = await request.server.methods.getPsoContactsByPolygon(polygon)
+      if (!await isInEngland(psoResults, polygon)) {
+        return h.redirect(`${constants.routes.ENGLAND_ONLY}`)
+      }
       const areaName = psoResults.AreaName || ''
       const psoEmailAddress = psoResults.EmailAddress || ''
       return h.view(constants.views.CANNOT_REQUEST_P4, { tryAgainURL, areaName, psoEmailAddress })

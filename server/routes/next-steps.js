@@ -8,6 +8,7 @@ const {
   checkParamsForPolygon
 } = require('../services/shape-utils')
 const { getProductOnePause } = require('../services/getProductOnePause')
+const { isInEngland } = require('../services/is-location-in-england')
 
 module.exports = [
   {
@@ -22,6 +23,9 @@ module.exports = [
           request.server.methods.getFloodZoneByPolygon(polygon),
           isRiskAdminArea(polygon)]
         )
+        if (!await isInEngland(contactData, polygon)) {
+          return h.redirect(`${constants.routes.ENGLAND_ONLY}`)
+        }
         const pauseP1Data = await getProductOnePause(pauseP1URL)
         const showOrderProduct4Button = config.appType === 'internal' || contactData.useAutomatedService === true
         floodData.centreOfPolygon = getCentreOfPolygon(polygon)
