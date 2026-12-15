@@ -171,7 +171,9 @@ const extractInlineImages = (clone) => {
     .map((element, index) => {
       const blob = dataUrlToBlob(element.getAttribute('src'))
       const name = `image-${index}.${blob.type.split('/')[1]}`
-      element.setAttribute('src', name)
+      // Setting src on the clone would make the browser request the file; swap the attribute after serialising
+      element.removeAttribute('src')
+      element.setAttribute('data-inline-image', name)
       return { name, blob }
     })
 }
@@ -192,7 +194,11 @@ const getHtmlForConversion = () => {
   }).forEach((element) => element.remove())
   // outerHTML excludes the doctype, which Gotenberg needs to render in standards mode
   const images = extractInlineImages(clone)
-  return { html: `<!DOCTYPE html>\n${clone.outerHTML}`, images }
+  const html = images.reduce(
+    (markup, { name }) => markup.replace(`data-inline-image="${name}"`, `src="${name}"`),
+    `<!DOCTYPE html>\n${clone.outerHTML}`
+  )
+  return { html, images }
 }
 
 const getCss = async (cssFilename) => {
