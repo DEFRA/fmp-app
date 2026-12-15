@@ -37,7 +37,7 @@ const getValidatedPolygon = (params) => {
 }
 
 const referenceSchema = Joi.string().allow('').max(MAX_REFERENCE_WIDTH).trim()
-const qualitySchema = Joi.string().valid('low', 'medium', 'high').default('medium')
+const qualitySchema = Joi.string().valid('screen', 'print').default('screen')
 const scaleSchema = Joi.number().valid(SCALE_2500, SCALE_10000, SCALE_25000, SCALE_50000).default(SCALE_2500)
 
 module.exports = [{

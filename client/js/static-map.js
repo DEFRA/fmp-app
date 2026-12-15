@@ -28,14 +28,13 @@ const showMap = async (polygonArray, mapWidthInMetres) => {
 
 // Base size is the 300dpi equivalent of the 722×642 map container. Smaller JPEGs make the PDF much faster to generate.
 const SCREENSHOT_OPTIONS_BY_QUALITY = {
-  high: { format: 'png', scale: 1 },
-  medium: { format: 'jpg', quality: 90, scale: 1 },
-  low: { format: 'jpg', quality: 80, scale: 0.75 }
+  print: { format: 'png', scale: 1 },
+  screen: { format: 'jpg', quality: 80, scale: 0.75 }
 }
 
 const getScreenshotOptions = () => {
   const requested = new URLSearchParams(globalThis.location.search).get('quality')
-  const { scale, ...options } = SCREENSHOT_OPTIONS_BY_QUALITY[requested] ?? SCREENSHOT_OPTIONS_BY_QUALITY.medium
+  const { scale, ...options } = SCREENSHOT_OPTIONS_BY_QUALITY[requested] ?? SCREENSHOT_OPTIONS_BY_QUALITY.screen
   return { ...options, width: Math.round(2256 * scale), height: Math.round(2006 * scale) }
 }
 

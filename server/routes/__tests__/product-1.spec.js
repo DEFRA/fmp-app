@@ -16,8 +16,8 @@ describe('product-1 request', () => {
 
   describe('POST', () => {
     it('Should redirect to the GET route with reference, scale, quality and encodedPolygon', async () => {
-      const response = await submitPostRequest({ url, payload: { reference: 'test', scale: 10000, quality: 'low', polygon } })
-      expect(response.headers.location).toEqual(`${url}?${new URLSearchParams({ reference: 'test', scale: 10000, quality: 'low', encodedPolygon })}`)
+      const response = await submitPostRequest({ url, payload: { reference: 'test', scale: 10000, quality: 'print', polygon } })
+      expect(response.headers.location).toEqual(`${url}?${new URLSearchParams({ reference: 'test', scale: 10000, quality: 'print', encodedPolygon })}`)
       expect(isRiskAdminArea).not.toHaveBeenCalled()
     })
 
