@@ -23,8 +23,8 @@ export class MapDriver extends FormDriver {
     await this.page.waitForLoadState('networkidle')
   }
 
-  async expandSection (name) {
-    const button = this.page.getByRole('button', { name: new RegExp(`^${name}$`) }).first()
+  async expandSection (section) {
+    const button = this.#sectionButton(section)
     const expanded = await button.getAttribute('aria-expanded')
     if (expanded !== 'true') {
       await button.click()
@@ -62,12 +62,8 @@ export class MapDriver extends FormDriver {
     await this.page.waitForLoadState('networkidle')
   }
 
-  async dismissPanel (name) {
-    await this.page.getByRole('dialog', { name }).getByRole('button', { name: /close/i }).click()
-  }
-
-  async dismissKeyPanel () {
-    await this.dismissPanel('Key')
+  async dismissPanel (panel) {
+    await this.#panel(panel).getByRole('button', { name: /close/i }).click()
   }
 
   async zoomIn (times = 3) {
@@ -93,18 +89,20 @@ export class MapDriver extends FormDriver {
 
   // ---- Assertions ---- //
 
-  async expectSectionVisible (name) {
-    await expect(this.page.getByRole('button', { name: new RegExp(name) }).first()).toBeVisible()
+  async expectSectionVisible (section) {
+    await expect(this.#sectionButton(section)).toBeVisible()
   }
 
-  async expectVisible (role, name) {
-    const opts = name instanceof RegExp ? { name } : { name, exact: true }
-    await expect(this.page.getByRole(role, opts).first()).toBeVisible()
+  async expectGroupVisible (group) {
+    await expect(this.page.getByRole('group', { name: group.text, exact: true }).first()).toBeVisible()
   }
 
-  async expectHidden (role, name) {
-    const opts = name instanceof RegExp ? { name } : { name, exact: true }
-    await expect(this.page.getByRole(role, opts).first()).toBeHidden()
+  async expectPanelVisible (panel) {
+    await expect(this.#panel(panel)).toBeVisible()
+  }
+
+  async expectPanelHidden (panel) {
+    await expect(this.#panel(panel)).toBeHidden()
   }
 
   async expectEnabled (element) {
@@ -142,14 +140,6 @@ export class MapDriver extends FormDriver {
     return this.page.url()
   }
 
-  async expectKeyPanelVisible () {
-    await expect(this.#keyPanel()).toBeVisible()
-  }
-
-  async expectKeyPanelHidden () {
-    await expect(this.#keyPanel()).toBeHidden()
-  }
-
   async expectSearchReady () {
     await expect(this.page.getByRole('combobox')).toBeVisible()
   }
@@ -161,9 +151,9 @@ export class MapDriver extends FormDriver {
 
   async expectMapPanelReady () {
     await this.expectMapReady()
-    await this.expectVisible('group', 'Datasets')
-    await this.expectVisible('group', 'Climate change')
-    await this.expectVisible('group', 'Map features')
+    await this.expectGroupVisible(mapPage.datasetsGroup)
+    await this.expectGroupVisible(mapPage.climateChangeGroup)
+    await this.expectGroupVisible(mapPage.mapFeaturesGroup)
   }
 
   // ---- Composite assertions ---- //
@@ -188,7 +178,7 @@ export class MapDriver extends FormDriver {
   }
 
   async assertSwitchUpdatesKey (element) {
-    const keyDialog = this.#keyPanel()
+    const keyDialog = this.#panel(mapPage.keyPanel)
     await expect(keyDialog).toBeVisible()
 
     const toggle = await this.getFeatureToggle(element)
@@ -204,7 +194,11 @@ export class MapDriver extends FormDriver {
 
   // ---- Private ---- //
 
-  #keyPanel () {
-    return this.page.getByRole('dialog', { name: /^key$/i })
+  #sectionButton (section) {
+    return this.page.getByRole('button', { name: new RegExp(`^${section.text}$`) }).first()
+  }
+
+  #panel (panel) {
+    return this.page.getByRole('dialog', { name: new RegExp(`^${panel.text}$`, 'i') })
   }
 }
