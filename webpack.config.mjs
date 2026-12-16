@@ -37,6 +37,9 @@ export default {
     'product-1-client': [
       path.join(__dirname, 'client/js/product-1/product-1-client.js')
     ],
+    'product-1': [
+      path.join(__dirname, 'client/sass/product-1/index.scss'),
+    ],
     'upload-shape-file': [
       path.join(__dirname, 'client/js/upload-file/upload-file-client.js')
     ]
