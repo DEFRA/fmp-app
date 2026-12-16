@@ -71,6 +71,15 @@ export class FormDriver {
     await locator.first().click()
   }
 
+  // The GOV.UK back link sits outside <main> and is the same on every page that has one.
+  async clickBackLink () {
+    // The back link behaviour is attached by script on load; clicking earlier follows the plain '#' href.
+    await this.page.waitForLoadState('load')
+    const backLink = this.page.locator('.govuk-back-link')
+    await expect(backLink).toBeVisible()
+    await backLink.click()
+  }
+
   async clickLinkContainingText (element) {
     const locator = this.#getLinkLocator(element, false)
     await expect(locator.first()).toBeVisible()
@@ -177,10 +186,6 @@ export class FormDriver {
     }
     if (link.type === 'mapLink') {
       return this.page.getByRole('link', { name: link.text, exact })
-    }
-    // The GOV.UK back link sits outside <main>
-    if (link.type === 'backLink') {
-      return this.page.locator('.govuk-back-link')
     }
     if (link.type === 'mapButtonLink') {
       return this.page.getByRole('button', { name: link.text, exact })

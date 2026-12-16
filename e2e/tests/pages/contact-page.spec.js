@@ -22,7 +22,7 @@ test.describe('Contact page', () => {
     await steps.submit()
     await steps.expectOn(pages.checkYourDetails.page)
 
-    await steps.clickLink(pages.checkYourDetails.backLink)
+    await steps.clickBackLink()
     await steps.expectOn(pages.contact.page)
   })
 
