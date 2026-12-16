@@ -5,12 +5,6 @@
   height: 768px;
 }
 
-@media print {
-  html, body {
-    height: 100%;
-  }
-}
-
 @page {
   size: a4 portrait;
   margin: 10mm;
@@ -20,8 +14,22 @@
   size: a4 landscape;
   margin: 0;
 }
-.print-page {
-  page-break-after: always;
+// Only break between pages. A break after the last page produces a trailing blank page
+.print-page:not(:last-child) {
+  break-after: page;
+}
+
+@media print {
+  // Trailing padding/margins can overflow a full first page by a few pixels, leaving a blank page after it
+  .print-page {
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  // The hidden esri map is only needed to take the screenshot, so it must never take up space when printing
+  .map--result {
+    display: none;
+  }
 }
 
 .map-container.product-1-map {
@@ -42,6 +50,7 @@
   page: map-page;
   position: relative;
   padding: 0;
+  break-inside: avoid;
 
   .govuk-grid-row  {
     margin: 0;
