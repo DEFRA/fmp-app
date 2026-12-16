@@ -50,13 +50,10 @@
   {% if backLinkUrl %}
     <a href="{{backLinkUrl}}" class="govuk-back-link">Back</a>
   {% else %}
-    {{ govukBackLink({
-      text: "Back",
-      href: "javascript:history.back()"
-    }) }}
+    <a href="#" class="govuk-back-link" data-back-link>Back</a>
   {% endif %}  
 {%- endif -%}
-{% endblock %}  
+{% endblock %}
 
 {% block content %} 
 {% endblock %} 
