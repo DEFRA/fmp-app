@@ -157,6 +157,18 @@ describe('Check your details page', () => {
       expect(response.headers.location).toEqual(`${constants.routes.ENGLAND_ONLY}?encodedPolygon=${encodeURIComponent(encodePolygon(polygon))}`)
     })
 
+    // Must run before the tests below, which add onPreHandler extensions that always set a p4Request cookie
+    it('Happy post: stores the application reference in a new p4Request cookie when none was sent', async () => {
+      const polygon = mockPolygons.fz1_only
+      const response = await submitPostRequest({
+        url,
+        payload: { recipientemail: user.email, fullName: user.fullName, polygon }
+      })
+
+      expect(wreck.post).toHaveBeenCalledTimes(1)
+      expect(response.headers['set-cookie'].join(';')).toContain('p4Request=')
+    })
+
     // Makes a first request with no cookie
     const postTests = [
       {

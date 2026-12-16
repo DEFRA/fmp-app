@@ -28,11 +28,17 @@ export default {
       path.join(__dirname, 'client/js/check-your-details/index.js'),
       path.join(__dirname, 'client/sass/check-your-details/index.scss')
     ],
+    results: [
+      path.join(__dirname, 'client/sass/results/index.scss')
+    ],
     core: [
       path.join(__dirname, 'client/js/core.js')
     ],
     'product-1-client': [
       path.join(__dirname, 'client/js/product-1/product-1-client.js')
+    ],
+    'product-1': [
+      path.join(__dirname, 'client/sass/product-1/index.scss'),
     ],
     'upload-shape-file': [
       path.join(__dirname, 'client/js/upload-file/upload-file-client.js')

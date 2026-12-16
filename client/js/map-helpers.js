@@ -124,7 +124,7 @@ export const createMapView = (map, polygonArray, mapWidthInMetres) => {
   })
   disableZoomInteractions(view)
 
-  const scaleBar = new ScaleBar({ view, unit: 'metric', style: 'line' }) // NOSONAR
+  const scaleBar = new ScaleBar({ view, unit: 'metric', style: 'ruler' }) // NOSONAR
   view.ui.add(scaleBar, { position: 'bottom-left' })
   view.ui.padding.bottom = 2 // NOSONAR - creates a small gap (rather than the default 14 px) below the scale bar.
   return view

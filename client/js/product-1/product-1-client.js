@@ -100,14 +100,16 @@ const showMapAsImage = async (polygonArray, mapWidthInMetres) => {
 const getPdf = async () => {
   const { html, images } = getHtmlForConversion()
   const applicationCss = await getCss('application.css')
-  const checkYourDetailsCss = await getCss('check-your-details.css')
+  const product1Css = await getCss('product-1.css')
   const formData = new FormData()
   formData.append('files[]', new File([html], 'index.html', { type: 'text/html' }))
   formData.append('files[]', new File([applicationCss], 'application.css', { type: 'text/css' }))
-  formData.append('files[]', new File([checkYourDetailsCss], 'check-your-details.css', { type: 'text/css' }))
+  formData.append('files[]', new File([product1Css], 'product-1.css', { type: 'text/css' }))
   images.forEach(({ name, blob }) => formData.append('files[]', new File([blob], name, { type: blob.type })))
   // Avoid waiting for the network idle event; everything needed is sent in the request
   formData.append('skipNetworkIdleEvent', 'true')
+  // Use the @page sizes in the CSS (A4); Gotenberg otherwise defaults to US Letter
+  formData.append('preferCssPageSize', 'true')
   const gotenbergUrl = '/proxy/gotenberg'
   await doAxiosPost(gotenbergUrl, formData)
 }

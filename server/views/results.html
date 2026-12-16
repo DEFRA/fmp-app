@@ -2,6 +2,10 @@
 {% from "radios/macro.njk" import govukRadios %}
 
 {% set pageTitle = 'This location is in flood zone ' + floodData.floodZone %}
+{% block head %}
+  {{ super() }}
+  <link href="{{ assetPath }}/results.css" rel="stylesheet"/>
+{% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">

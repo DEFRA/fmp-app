@@ -1,0 +1,13 @@
+@import '../../../node_modules/@arcgis/core/assets/esri/themes/light/main.css';
+
+.esri-attribution {
+  display: none !important;
+}
+
+.esri-ui-inner-container {
+  inset: 5px 15px !important;
+}
+
+.map-container {
+  margin-bottom: 0 !important;
+}
