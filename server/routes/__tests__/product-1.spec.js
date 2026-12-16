@@ -57,6 +57,7 @@ describe('product-1 request', () => {
       expect(isRiskAdminArea).toHaveBeenCalledWith(polygon)
       expect(response.payload).toContain('test')
       expect(response.payload).toContain('data-map-width="2770.4"')
+      expect(response.payload).toContain('1:10,000')
       expect(response.payload).toContain(`data-polygon="${polygon}"`)
     })
 
