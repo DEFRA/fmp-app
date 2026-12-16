@@ -13,7 +13,7 @@
 
 @page {
   size: a4 portrait;
-  margin: 10mm 10mm 10mm 10mm;
+  margin: 10mm;
 }
 
 @page map-page {
@@ -26,12 +26,10 @@
 
 .map-container.product-1-map {
   position: relative;
-  &.product-1-map {
-    .map--result {
-      // Make the esri map invisible, to avoid flickering
-      // while the map is converted to an image
-      visibility: hidden;
-    }
+  .map--result {
+    // Make the esri map invisible, to avoid flickering
+    // while the map is converted to an image
+    visibility: hidden;
   }
 }
 
