@@ -123,8 +123,16 @@
           transform: translateX(-50%);
           .esri-scale-bar__ruler {
             height: 30px;
+            border: 1px solid black;
+            box-shadow: none;
           }
-
+          // Centre the first and last labels on the left and right edges of the ruler
+          .esri-scale-bar__label:first-child {
+            transform: translateX(-50%);
+          }
+          .esri-scale-bar__label:last-child {
+            transform: translateX(50%);
+          }
         }
         .value {
           display: flex;

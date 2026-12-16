@@ -331,7 +331,7 @@ describe('check-your-details', () => {
 
       const view = await showMap(polygonArray)
 
-      expect(mockScaleBarConstructor).toHaveBeenCalledWith(expect.objectContaining({ unit: 'metric', style: 'line' }))
+      expect(mockScaleBarConstructor).toHaveBeenCalledWith(expect.objectContaining({ unit: 'metric', style: 'ruler' }))
       expect(view.ui.add).toHaveBeenCalledWith(
         mockScaleBarConstructor.mock.instances[0],
         { position: 'bottom-left' }
