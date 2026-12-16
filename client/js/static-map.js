@@ -52,10 +52,10 @@ export const doScreenshot = (view) => {
     imageElement.src = screenshot.dataUrl
     imageElement.id = 'screenshot-image'
     // The screenshot image does not have a scaleBar.
-    // So, we move the scaleBar out of the map and into the legend (or after the image if there is
+    // So, we move the scaleBar out of the map and into the legend values (or after the image if there is
     // no legend) and use css to place it
     const scaleBarClone = document.querySelector('.esri-component.esri-scale-bar.esri-widget').cloneNode(true)
-    const legend = document.querySelector('.map-legend')
+    const legend = document.querySelector('.map-legend-values')
     if (legend) {
       legend.append(scaleBarClone)
     } else {

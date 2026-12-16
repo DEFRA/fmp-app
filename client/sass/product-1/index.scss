@@ -112,14 +112,20 @@
           }
         }
       }
-      // The scale bar's width varies, so let it size itself and centre it in the legend
-      .esri-scale-bar {
-        position: static;
-        align-self: center;
-        margin: 4px 0 8px;
-      }
       .map-legend-values {
         flex-basis: 100%;
+        position: relative;
+        // The scale bar's width varies, so centre it with a transform rather than a fixed offset
+        .esri-scale-bar {
+          position: absolute;
+          bottom: 15px;
+          left: 50%;
+          transform: translateX(-50%);
+          .esri-scale-bar__ruler {
+            height: 30px;
+          }
+
+        }
         .value {
           display: flex;
           flex-direction: row;
@@ -152,6 +158,9 @@
         line-height: 8mm;
       }
       .map-legend {
+        .map-legend-values .esri-scale-bar {
+          bottom: 4mm;
+        }
         border-width: 1mm;
         border-left-width: 0;
         width: 53mm;

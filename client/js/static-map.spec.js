@@ -153,13 +153,13 @@ describe('static-map', () => {
       expect(document.querySelectorAll('.esri-scale-bar')).toHaveLength(2)
     })
 
-    it('should put the copy of the scale bar inside the legend when there is one', async () => {
-      document.body.insertAdjacentHTML('beforeend', '<div class="map-legend"></div>')
+    it('should put the copy of the scale bar inside the legend values when there is one', async () => {
+      document.body.insertAdjacentHTML('beforeend', '<div class="map-legend-values"></div>')
       const view = { takeScreenshot: jest.fn().mockResolvedValue({ dataUrl: 'data:image/png;base64,abc' }) }
 
       await doScreenshot(view)
 
-      expect(document.querySelector('.map-legend > .esri-scale-bar')).not.toBeNull()
+      expect(document.querySelector('.map-legend-values > .esri-scale-bar')).not.toBeNull()
     })
 
     it('should take the screenshot only once the view has finished updating', async () => {
