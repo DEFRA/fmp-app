@@ -108,6 +108,8 @@ const getPdf = async () => {
   images.forEach(({ name, blob }) => formData.append('files[]', new File([blob], name, { type: blob.type })))
   // Avoid waiting for the network idle event; everything needed is sent in the request
   formData.append('skipNetworkIdleEvent', 'true')
+  // Use the @page sizes in the CSS (A4); Gotenberg otherwise defaults to US Letter
+  formData.append('preferCssPageSize', 'true')
   const gotenbergUrl = '/proxy/gotenberg'
   await doAxiosPost(gotenbergUrl, formData)
 }

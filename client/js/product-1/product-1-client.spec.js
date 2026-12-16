@@ -207,8 +207,8 @@ describe('product-1-client', () => {
       await flushPromises()
 
       expect(globalThis.fetch).toHaveBeenCalledWith('/assets/application.css', { method: 'GET', cache: 'force-cache' })
-      expect(globalThis.fetch).toHaveBeenCalledWith('/assets/check-your-details.css', { method: 'GET', cache: 'force-cache' })
-      expect(getAppendedFiles().map((file) => file.name)).toEqual(['index.html', 'application.css', 'check-your-details.css'])
+      expect(globalThis.fetch).toHaveBeenCalledWith('/assets/product-1.css', { method: 'GET', cache: 'force-cache' })
+      expect(getAppendedFiles().map((file) => file.name)).toEqual(['index.html', 'application.css', 'product-1.css'])
       expect(await readFile(getAppendedFiles()[1])).toBe('css from /assets/application.css')
       expect(axios.post).toHaveBeenCalledWith('/proxy/gotenberg', expect.any(window.FormData), { responseType: 'blob' })
     })
@@ -224,6 +224,7 @@ describe('product-1-client', () => {
       expect(html).not.toContain('base64')
       expect(appendSpy.mock.calls.map(([, file]) => file.name).filter(Boolean)).toContain('image-0.png')
       expect(appendSpy).toHaveBeenCalledWith('skipNetworkIdleEvent', 'true')
+      expect(appendSpy).toHaveBeenCalledWith('preferCssPageSize', 'true')
     })
 
     it('should strip scripts and non-local stylesheets, and flatten stylesheet paths for gotenberg', async () => {
