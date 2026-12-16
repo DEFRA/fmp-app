@@ -28,6 +28,9 @@ export default {
       path.join(__dirname, 'client/js/check-your-details/index.js'),
       path.join(__dirname, 'client/sass/check-your-details/index.scss')
     ],
+    results: [
+      path.join(__dirname, 'client/sass/results/index.scss')
+    ],
     core: [
       path.join(__dirname, 'client/js/core.js')
     ],
