@@ -4,7 +4,7 @@
 
 {% set surveyDomain = "https://www.smartsurvey.co.uk" %}
 {% set surveyPath = "/s/Z2P1D5/" %}
-{% set surveyUrl = surveyDomain + surveyPath + "?ref=" + (ref | urlencode) + "&useragent=" + (userAgent | urlencode) %}
+{% set surveyUrl = surveyDomain + surveyPath + "?ref=" + ref + "&useragent=" + userAgent %}
 {% block beforeContent %}
   <a href="{{ href }}" class="govuk-back-link">Exit survey</a>
 {% endblock %}
