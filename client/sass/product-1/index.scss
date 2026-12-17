@@ -20,6 +20,17 @@
 }
 
 @media print {
+  // Print as Arial 12pt rather than the GOV.UK print default
+  .print-page,
+  .print-page .govuk-body,
+  .print-page .govuk-heading-s,
+  .print-page .govuk-list,
+  .print-page .govuk-link,
+  .print-page .govuk-notification-banner__content {
+    font-family: Arial, sans-serif;
+    font-size: 12pt;
+  }
+
   // Trailing padding/margins can overflow a full first page by a few pixels, leaving a blank page after it
   .print-page {
     padding-bottom: 0;
@@ -102,8 +113,12 @@
         flex-direction: column;
       }
       .map-legend-logo {
-        h2 {
-          color: green;
+        .map-legend-logo__image {
+          display: block;
+          width: 100%;
+          max-height: 16mm;
+          object-fit: cover;
+          object-position: center;
         }
       }
       .map-legend-parameters {
@@ -186,8 +201,32 @@
   }
 }
 
+.print-only {
+  display: none;
+}
+
 @media print {
+  .print-only {
+    display: block;
+  }
+
   .no-print {
     display: none;
   }
+}
+
+.product-1-header {
+  display: flex;
+  align-items: center;
+  gap: 5mm;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.product-1-header__logo {
+  width: 47mm;
+  height: 18mm;
+  object-fit: contain;
 }

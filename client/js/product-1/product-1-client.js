@@ -97,8 +97,12 @@ const showMapAsImage = async (polygonArray, mapWidthInMetres) => {
   }
 }
 
+const LOGO_PATH = '/assets/images/ea-logo.svg'
+const LOGO_FILENAME = 'ea-logo.svg'
+
 const getPdf = async () => {
-  const { html, images } = getHtmlForConversion()
+  const { html: rawHtml, images } = getHtmlForConversion()
+  const html = rawHtml.replaceAll(`src="${LOGO_PATH}"`, `src="${LOGO_FILENAME}"`)
   const applicationCss = await getCss('application.css')
   const product1Css = await getCss('product-1.css')
   const formData = new FormData()
@@ -106,6 +110,14 @@ const getPdf = async () => {
   formData.append('files[]', new File([applicationCss], 'application.css', { type: 'text/css' }))
   formData.append('files[]', new File([product1Css], 'product-1.css', { type: 'text/css' }))
   images.forEach(({ name, blob }) => formData.append('files[]', new File([blob], name, { type: blob.type })))
+  // Gotenberg cannot reach the site, so send the logo with the request
+  const logoResponse = await globalThis.fetch(LOGO_PATH)
+  if (logoResponse.ok) {
+    const logoBlob = await logoResponse.blob()
+    formData.append('files[]', new File([logoBlob], LOGO_FILENAME, { type: logoBlob.type }))
+  } else {
+    console.log(`Unable to load ${LOGO_PATH}: ${logoResponse.status}`)
+  }
   // Avoid waiting for the network idle event; everything needed is sent in the request
   formData.append('skipNetworkIdleEvent', 'true')
   // Use the @page sizes in the CSS (A4); Gotenberg otherwise defaults to US Letter

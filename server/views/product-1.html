@@ -25,9 +25,12 @@
       <!-- HEADING -->
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
-          <h1 class="govuk-heading-l">
-            Flood map for planning
-          </h1>
+          <div class="product-1-header">
+            <img class="product-1-header__logo print-only" src="/assets/images/ea-logo.svg" alt="Environment Agency">
+            <h1 class="govuk-heading-l">
+              Flood map for planning
+            </h1>
+          </div>
         </div>
       </div>
       <div class="no-print govuk-grid-row">
@@ -159,9 +162,13 @@
             <img id="screenshot-image-not-ready" class="screenshot-image" alt="A map showing your site boundary"/>
             <div class="map-legend">
               <div class="map-legend-logo">
-                <h2 class="govuk-heading-s">Environment Agency</h2>
+                <img class="map-legend-logo__image" src="/assets/images/ea-logo.svg" alt="Environment Agency">
               </div>
               <div class="map-legend-parameters">
+                <!-- TITLE -->
+                <div class="parameter">
+                  <h3 class="govuk-heading-s"> Flood map for planning </h3>
+                </div>
                 <div class="parameter">
                   <h3 class="govuk-heading-s"> Your reference </h3>
                   <p class="govuk-body"> {{ reference }} </p>
