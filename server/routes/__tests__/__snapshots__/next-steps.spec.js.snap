@@ -340,78 +340,10 @@ data-module="govuk-service-navigation"
         Download a flood map for this location
       </h3>
 
-      <details class="govuk-details govuk-!-margin-bottom-1" data-module="govuk-details"
-  data-journey-click="Flood-Zone-Results:DETAIL-CLICK:Add-A-Reference">
-  <summary class="govuk-details__summary">
-    <span class="govuk-details__summary-text">
-      Add a reference to the flood map and set the scale
-    </span>
-  </summary>
-  <div class="govuk-details__text">
-    <form class="form" id="product-1-form" method="POST" action="/product-1">
-      <input type="hidden" name="crumb" value="">
-      <input name="polygon" type="hidden" value="[[309323,301323],[309323,301324],[309324,301324],[309324,301323],[309323,301323]]" />
-
-      <div class="govuk-form-group">
-        <h3 class="govuk-label-wrapper">
-          <label class="govuk-label--m" for="reference">
-            Add a reference
-          </label>
-        </h3>
-        <p class="govuk-body">
-          <span id="reference-hint" class="govuk-hint govuk-hint--block">
-            Optional. This is chosen by you to help you find the report
-            later and should be less than 25 characters.
-          </span>
-        </p>
-        <input class="govuk-input form-control govuk-input--width-20" id="reference" name="reference" type="text"
-          maxlength="25" aria-describedby="reference-hint" />
-      </div>
-
-      <div class="govuk-form-group">
-        <h3 class="govuk-label-wrapper">
-          <label class="govuk-label--m" for="scale"> Scale </label>
-        </h3>
-        <p class="govuk-body">
-          <span id="scale-hint" class="govuk-hint govuk-hint--block">
-            Select the scale of the map shown in the report
-          </span>
-        </p>
-        <select class="govuk-select" id="scale" name="scale" aria-describedby="scale-hint">
-          <option value="2500">1:2500</option>
-          <option value="10000">1:10000</option>
-          <option value="25000">1:25000</option>
-          <option value="50000">1:50000</option>
-        </select>
-      </div>
-    </form>
-  </div>
-</details>
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-      <button href="#" form="product-1-form" id="product-1-button" type="submit" class="govuk-button govuk-button--secondary"
-        draggable="false">
-        View or download a flood map for this location
-      </button>
-  </div>
-  <div class="govuk-grid-column-one-third">
-    <div class="govuk-form-group">
-      <fieldset class="govuk-fieldset">
-        <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Quality</legend>
-        <div class="govuk-radios quality-radios" data-module="govuk-radios">
-          <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="quality-screen" name="quality" type="radio" value="screen" form="product-1-form" checked>
-            <label class="govuk-label govuk-radios__label" for="quality-screen">Screen</label>
-          </div>
-          <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="quality-print" name="quality" type="radio" value="print" form="product-1-form">
-            <label class="govuk-label govuk-radios__label" for="quality-print">Print</label>
-          </div>
-        </div>
-      </fieldset>
-    </div>
-  </div>
-</div>
+      <a href="/flood-map-options?encodedPolygon=_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?" role="button" id="product-1-button"
+  class="govuk-button govuk-button--secondary" data-module="govuk-button" draggable="false">
+  View or download a flood map for this location
+</a>
 
 
       <h3 class="govuk-heading-m">
@@ -913,78 +845,10 @@ data-module="govuk-service-navigation"
         Download a flood map for this location
       </h3>
 
-      <details class="govuk-details govuk-!-margin-bottom-1" data-module="govuk-details"
-  data-journey-click="Flood-Zone-Results:DETAIL-CLICK:Add-A-Reference">
-  <summary class="govuk-details__summary">
-    <span class="govuk-details__summary-text">
-      Add a reference to the flood map and set the scale
-    </span>
-  </summary>
-  <div class="govuk-details__text">
-    <form class="form" id="product-1-form" method="POST" action="/product-1">
-      <input type="hidden" name="crumb" value="">
-      <input name="polygon" type="hidden" value="[[309323,301323],[309323,301324],[309324,301324],[309324,301323],[309323,301323]]" />
-
-      <div class="govuk-form-group">
-        <h3 class="govuk-label-wrapper">
-          <label class="govuk-label--m" for="reference">
-            Add a reference
-          </label>
-        </h3>
-        <p class="govuk-body">
-          <span id="reference-hint" class="govuk-hint govuk-hint--block">
-            Optional. This is chosen by you to help you find the report
-            later and should be less than 25 characters.
-          </span>
-        </p>
-        <input class="govuk-input form-control govuk-input--width-20" id="reference" name="reference" type="text"
-          maxlength="25" aria-describedby="reference-hint" />
-      </div>
-
-      <div class="govuk-form-group">
-        <h3 class="govuk-label-wrapper">
-          <label class="govuk-label--m" for="scale"> Scale </label>
-        </h3>
-        <p class="govuk-body">
-          <span id="scale-hint" class="govuk-hint govuk-hint--block">
-            Select the scale of the map shown in the report
-          </span>
-        </p>
-        <select class="govuk-select" id="scale" name="scale" aria-describedby="scale-hint">
-          <option value="2500">1:2500</option>
-          <option value="10000">1:10000</option>
-          <option value="25000">1:25000</option>
-          <option value="50000">1:50000</option>
-        </select>
-      </div>
-    </form>
-  </div>
-</details>
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-      <button href="#" form="product-1-form" id="product-1-button" type="submit" class="govuk-button govuk-button--secondary"
-        draggable="false">
-        View or download a flood map for this location
-      </button>
-  </div>
-  <div class="govuk-grid-column-one-third">
-    <div class="govuk-form-group">
-      <fieldset class="govuk-fieldset">
-        <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Quality</legend>
-        <div class="govuk-radios quality-radios" data-module="govuk-radios">
-          <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="quality-screen" name="quality" type="radio" value="screen" form="product-1-form" checked>
-            <label class="govuk-label govuk-radios__label" for="quality-screen">Screen</label>
-          </div>
-          <div class="govuk-radios__item">
-            <input class="govuk-radios__input" id="quality-print" name="quality" type="radio" value="print" form="product-1-form">
-            <label class="govuk-label govuk-radios__label" for="quality-print">Print</label>
-          </div>
-        </div>
-      </fieldset>
-    </div>
-  </div>
-</div>
+      <a href="/flood-map-options?encodedPolygon=_mwturx@_msx_cw@?_ibE_ibE??~hbE~hbE?" role="button" id="product-1-button"
+  class="govuk-button govuk-button--secondary" data-module="govuk-button" draggable="false">
+  View or download a flood map for this location
+</a>
 
 
       <h3 class="govuk-heading-m">

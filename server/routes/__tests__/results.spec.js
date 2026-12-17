@@ -85,6 +85,15 @@ describe('Results page', () => {
     expect(polygonSpy).toHaveBeenCalled()
   })
 
+  it('should link to the flood map options page with the encoded polygon', async () => {
+    const encodedPolygon = encode([[300111, 300111], [300111, 300113], [300113, 300112], [300112, 300111], [300111, 300111]])
+    const response = await submitGetRequest({ url: `${url}?encodedPolygon=${encodedPolygon}` })
+    document.body.innerHTML = response.payload
+
+    expect(document.querySelector('#product-1-button').getAttribute('href')).toBe(`/flood-map-options?encodedPolygon=${encodedPolygon}`)
+    expect(document.querySelector('#product-1-form')).toBeNull()
+  })
+
   // Checking to ensure both standard polygons and encoded polygons work in query params.
   it.each(queryParams)('should return page if query includes %s', async (desc, queryParam) => {
     getPsoContactsByPolygon.mockResolvedValue({

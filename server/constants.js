@@ -20,6 +20,7 @@ const CANNOT_REQUEST_P4 = 'cannot-request-p4'
 const OS_TERMS = 'os-terms'
 const TERMS_AND_CONDITIONS = 'terms-and-conditions'
 const UPLOAD = 'upload'
+const FLOOD_MAP_OPTIONS = 'flood-map-options'
 
 const views = {
   HOME,
@@ -41,7 +42,8 @@ const views = {
   CANNOT_REQUEST_P4,
   OS_TERMS,
   TERMS_AND_CONDITIONS,
-  UPLOAD
+  UPLOAD,
+  FLOOD_MAP_OPTIONS
 }
 
 const routes = {
