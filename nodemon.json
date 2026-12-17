@@ -1,0 +1,6 @@
+{
+  "watch": ["server", "config", "index.js"],
+  "ext": "js,json,html,css",
+  "ignore": ["server/**/*.spec.js", "server/**/__tests__", "server/public/assets", "server/public/files", "**/*.map"],
+  "delay": 1
+}

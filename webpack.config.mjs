@@ -1,5 +1,6 @@
 import MiniCssExtractPlugin from 'mini-css-extract-plugin'
 import path from 'path'
+import { fileURLToPath } from 'url'
 import webpack from 'webpack'
 import dotenv from 'dotenv'
 
@@ -46,6 +47,11 @@ export default {
   },
   devtool: 'source-map',
   mode: 'development',
+  // Persist the module cache so only changed files are rebuilt, including across restarts of the watcher
+  cache: {
+    type: 'filesystem',
+    buildDependencies: { config: [fileURLToPath(import.meta.url)] }
+  },
   output: {
     filename: (pathData) => pathData.chunk.name === 'map' ? 'map/[name].js' : '[name].js',
     // async chunks pulled in by the map entry (e.g. dynamic imports) also land in map/
