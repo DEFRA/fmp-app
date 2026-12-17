@@ -168,7 +168,7 @@ describe('product-1-client', () => {
         <div id="map--result" data-polygon="[[0,0],[10,0],[10,10],[0,0]]"></div>`
       mockShowMap.mockResolvedValue({ map: { layers: { add: jest.fn() }, allLayers: { items: [{}, {}] }, reorder: jest.fn(), destroy: jest.fn() } })
       mockConvertToImage.mockResolvedValue()
-      globalThis.fetch = jest.fn(() => Promise.resolve({ text: () => Promise.resolve('css') }))
+      globalThis.fetch = jest.fn(() => Promise.resolve({ ok: true, text: () => Promise.resolve('css'), blob: () => Promise.resolve(new Blob(['png'], { type: 'image/png' })) }))
       axios.post.mockResolvedValue({ data: 'pdf-bytes' })
       window.URL.createObjectURL = jest.fn(() => 'blob:pdf-url')
       jest.spyOn(window.HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
@@ -192,8 +192,8 @@ describe('product-1-client', () => {
         <link rel="icon" href="/assets/favicon.ico">
         <script src="/assets/product-1-client.js"></script>
       `
-      document.body.innerHTML = '<h1>Flood map</h1><script>window.showMapAsImage()</script>'
-      globalThis.fetch = jest.fn((url) => Promise.resolve({ text: () => Promise.resolve(`css from ${url}`) }))
+      document.body.innerHTML = '<h1>Flood map</h1><img src="/assets/images/ea-logo.svg"><script>window.showMapAsImage()</script>'
+      globalThis.fetch = jest.fn((url) => Promise.resolve({ ok: true, text: () => Promise.resolve(`css from ${url}`), blob: () => Promise.resolve(new Blob(['png'], { type: 'image/png' })) }))
       window.URL.createObjectURL = jest.fn(() => 'blob:pdf-url')
       axios.post.mockResolvedValue({ data: 'pdf-bytes' })
       appendSpy = jest.spyOn(window.FormData.prototype, 'append')
@@ -208,7 +208,8 @@ describe('product-1-client', () => {
 
       expect(globalThis.fetch).toHaveBeenCalledWith('/assets/application.css', { method: 'GET', cache: 'force-cache' })
       expect(globalThis.fetch).toHaveBeenCalledWith('/assets/product-1.css', { method: 'GET', cache: 'force-cache' })
-      expect(getAppendedFiles().map((file) => file.name)).toEqual(['index.html', 'application.css', 'product-1.css'])
+      expect(getAppendedFiles().map((file) => file.name)).toEqual(['index.html', 'application.css', 'product-1.css', 'ea-logo.svg'])
+      expect(await readFile(getAppendedFiles()[0])).toContain('src="ea-logo.svg"')
       expect(await readFile(getAppendedFiles()[1])).toBe('css from /assets/application.css')
       expect(axios.post).toHaveBeenCalledWith('/proxy/gotenberg', expect.any(window.FormData), { responseType: 'blob' })
     })
@@ -260,6 +261,19 @@ describe('product-1-client', () => {
 
       expect(console.log).toHaveBeenCalledWith('gotenberg unavailable')
       expect(clickSpy).not.toHaveBeenCalled()
+    })
+
+    it('should still send the pdf request, without the logo, if the logo cannot be loaded', async () => {
+      globalThis.fetch = jest.fn((url) => Promise.resolve(
+        url.endsWith('.svg') ? { ok: false, status: 404 } : { ok: true, text: () => Promise.resolve('css') }
+      ))
+
+      await getPdf()
+      await flushPromises()
+
+      expect(console.log).toHaveBeenCalledWith('Unable to load /assets/images/ea-logo.svg: 404')
+      expect(getAppendedFiles().map((file) => file.name)).not.toContain('ea-logo.svg')
+      expect(axios.post).toHaveBeenCalled()
     })
   })
 })
