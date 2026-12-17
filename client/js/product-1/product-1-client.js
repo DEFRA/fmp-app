@@ -88,6 +88,11 @@ const showMapAsImage = async (polygonArray, mapWidthInMetres) => {
     // Move the polygon to the top
     view.map.reorder(view.map.allLayers.items[1], view.map.allLayers.items.length - 1)
     await convertToImage(view)
+    document.querySelector('.please-wait')?.remove()
+    document.querySelectorAll('#print-button, #download-pdf-button').forEach((button) => {
+      button.disabled = false
+      button.removeAttribute('aria-disabled')
+    })
     // Destroy the map to free up resources
     view.map.destroy()
     // Remove the map's container element

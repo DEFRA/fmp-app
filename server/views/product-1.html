@@ -35,12 +35,15 @@
       </div>
       <div class="no-print govuk-grid-row">
         <div class="govuk-grid-column-one-third">
-          <button type="button" id="print-button" class="govuk-button" data-module="govuk-button">
-            Print this page
-          </button>
-          <button type="button" id="download-pdf-button" class="govuk-button" data-module="govuk-button">
-            Download PDF
-          </button>
+            <button disabled aria-disabled="true" type="button" id="print-button" class="govuk-button govuk-!-margin-bottom-1" data-module="govuk-button">
+              Print this page
+            </button>
+            <button disabled aria-disabled="true" type="button" id="download-pdf-button" class="govuk-button govuk-!-margin-bottom-1" data-module="govuk-button">
+              Download PDF
+            </button>
+            <p class="govuk-body please-wait govuk-!-margin-top-1">
+              Please wait while the map loads
+            </p>
         </div>
         <div class="govuk-grid-column-two-thirds">
           <a href="/results?encodedPolygon={{encodedPolygon}}">View on results page</a>

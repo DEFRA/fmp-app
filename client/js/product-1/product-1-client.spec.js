@@ -124,6 +124,23 @@ describe('product-1-client', () => {
       expect(document.getElementById('map--result')).toBeNull()
     })
 
+    it('should remove the please wait message and enable the buttons once the image is ready', async () => {
+      document.body.innerHTML += `
+        <p class="please-wait">Please wait</p>
+        <button id="print-button" disabled aria-disabled="true"></button>
+        <button id="download-pdf-button" disabled aria-disabled="true"></button>`
+      mockShowMap.mockResolvedValue(view)
+
+      await showMapAsImage(polygonArray)
+
+      expect(document.querySelector('.please-wait')).toBeNull()
+      ;['print-button', 'download-pdf-button'].forEach((id) => {
+        const button = document.getElementById(id)
+        expect(button.disabled).toBe(false)
+        expect(button.hasAttribute('aria-disabled')).toBe(false)
+      })
+    })
+
     it('should log, and not throw, if the map cannot be created', async () => {
       const error = new Error('map failed')
       mockShowMap.mockRejectedValue(error)
