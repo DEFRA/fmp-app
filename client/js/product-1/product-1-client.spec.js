@@ -61,7 +61,7 @@ describe('product-1-client', () => {
 
       expect(mockShowMap).toHaveBeenCalledWith(polygonArray, 240)
       expect(mockVectorTileLayer).toHaveBeenCalledWith(expect.objectContaining({
-        id: 'flood-zones', url: '/proxy/esri-tiles/flood-zones', opacity: 0.75
+        id: 'flood-zones', url: '/proxy/esri-tiles/flood-zones', opacity: 0.5
       }))
       expect(mockFeatureLayer).toHaveBeenCalledWith(expect.objectContaining({
         id: 'main-rivers',

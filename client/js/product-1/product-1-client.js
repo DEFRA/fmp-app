@@ -9,7 +9,7 @@ const addVectorTileLayerToMap = (view, url, id) => {
   const vectorTileLayer = new VectorTileLayer({
     id,
     url,
-    opacity: 0.75,
+    opacity: 0.5,
     visible: true
   })
   view.map.layers.add(vectorTileLayer)
